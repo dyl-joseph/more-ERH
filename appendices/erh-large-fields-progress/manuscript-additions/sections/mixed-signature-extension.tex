@@ -1,0 +1,196 @@
+\Needspace{15\baselineskip}
+\subsection{Mixed signatures with two real embeddings and height \texorpdfstring{\(3/5\)}{3/5}}
+\label{subsec:mixed-signature-extension}
+
+For an odd negative fundamental discriminant \(D\), let
+\(k_D=\Q(\sqrt D)\), let \(H_D/k_D\) be its Hilbert class field, and
+let \(E_D=H_D^{\langle c\rangle}\subset\R\), with \(c\) complex
+conjugation at a fixed embedding. The assertion \(E_D\subset\R\)
+concerns that embedding; it does not make the other embeddings real.
+
+\begin{theorem}[Bounded-height extension for six class-field pairs]
+\label{thm:mixed-signature-three-fifths}
+For every \(D\) in the table below, all zeros of \(\zeta_{E_D}\) and
+\(\zeta_{H_D}\) in \(0<\Rea s<1,\ |\operatorname{Im}s|\le 3/5\)
+lie on \(\Rea s=1/2\). The last column counts distinct
+positive-height zeros in each field. They are simple in \(E_D\) and
+double in \(H_D\); the negative-height zeros are their conjugates.
+There is no real zero in the open strip.
+\[
+\begin{array}{r|r|c|c|r}
+D & [E_D:\Q] & \operatorname{sig} E_D & \operatorname{sig} H_D
+  & \text{positive-height zeros}\\ \hline
+-39   &4   &(2,1)&(0,4)&0\\
+-87   &6   &(2,2)&(0,6)&0\\
+-95   &8   &(2,3)&(0,8)&0\\
+-335  &18  &(2,8)&(0,18)&0\\
+-3863 &61  &(1,30)&(0,61)&4\\
+-5879 &101 &(1,50)&(0,101)&12
+\end{array}
+\]
+\end{theorem}
+
+The last row strengthens Theorem~\ref{thm:large-finite-rh}. The
+four even-degree examples extend the range of signatures, not merely
+the degrees. No assertion is made above the stated height.
+
+\smallskip
+\noindent\textit{Fields and factors.}
+Exact reduced-form enumeration, followed by reduction of the coherent
+powers of the split prime above \(2\), verifies that the class group in
+each row is cyclic of the displayed order \(h\). The powers exhaust
+the reduced forms and return to the principal form at step \(h\).
+Proposition~\ref{prop:large-general-class-group} supplies the signatures,
+normal closures and factorization. In the even rows, the decompositions
+\(D=d_-d_+\) into prime discriminants are
+\((-3,13),(-3,29),(-19,5),(-67,5)\), respectively. The genus field is
+\(B=\Q(\sqrt{d_-},\sqrt{d_+})\) and \(E_0=\Q(\sqrt{d_+})\);
+see Cox~\cite[Theorem~6.1]{CoxGenus}. Thus the quadratic base
+characters needed for \(H_D\) have discriminants \(d_-,d_+,D\).
+In the odd rows the bases are \(\Q\) and \(k_D\). In both cases the
+other factors are indexed by \(1\le j<h/2\), one for each pair of
+non-self-inverse class characters.
+
+\smallskip
+\noindent\textit{The class-character factors.}
+With \(a=2\pi/\sqrt{|D|}\), construct the kernels \(F_j\) from the
+reduced forms and the cosines of the character values. As in
+Equation~\eqref{eq:large-imaginary-quotient}, the imaginary-part
+quotient is
+\[
+ Q_j(\eta,v)=2\int_1^\infty F_j(t)t^{-1/2}u^2
+        \operatorname{sinhc}(\eta u)\operatorname{sinc}(vu)\,dt,
+        \qquad u=\log t .
+\]
+We use the completed functions and the split Mellin formula of
+Duke, Friedlander and Iwaniec~\cite[(1.5)--(1.8)]{DFI1995}.
+For \(x\in[0,\pi]\), Taylor's theorem at zero for \(\sin x\), through
+degree seven, gives
+\[
+ \operatorname{sinc}x\ \ge\ P(x^2),\qquad
+ P(z)=1-\frac z6+\frac{z^2}{120}-\frac{z^3}{5040}.
+\]
+The Lagrange remainder before division by \(x\) is
+\(\sin(\xi)x^8/8!\), with \(0<\xi<x\). At zero the inequality follows
+by continuity, and evenness handles negative \(x\).
+The polynomial \(P\) decreases on \([0,196/25]\) and is greater than
+\(1/10\) there: \(P'(z)=-1/6+z/60-z^2/1680<0\) on that interval,
+and \(P(196/25)>1/10\).
+
+The finite integration endpoint \(U\) is the first node of mesh
+ratio \(1+1/m\) at or above the requested cutoff. The certificate checks
+\(\log U<5\) and \((3/5)\log U<14/5\).
+For \(|\eta|\le 1/2,\ |v|\le 3/5\), the quotient's weight on
+\([1,U]\) is between
+\[
+ A(t)=2t^{-1/2}u^2 P(9u^2/25),\qquad B(t)=2u(1-1/t).
+\]
+For the lower bound use \(P\)'s monotonicity and
+\(\operatorname{sinhc}(\eta u)\ge1\); for the upper bound use
+\(\operatorname{sinc}(vu)\le1\) and maximize \(\operatorname{sinhc}\)
+at \(|\eta|=1/2\). Integrate the signed envelope
+\(\min\{A F_j,B F_j\}\), not \(A F_j\) alone.
+Here \(0\le A,B\le10\), \(t|B'|<12\), and \(t|A'|<113\):
+on \(0\le x\le14/5\) the derivative of \(P(x^2)\) has
+absolute value at most \(x/3+x^3/30+x^5/840<2\).
+Consequently the variation, Fourier-tail and Mellin-tail bounds used
+for Equation~\eqref{eq:large-quotient-positive} apply unchanged.
+
+On the real axis integrate the signed envelope between the weights
+\(2t^{-1/2}\) and \(1+t^{-1}\); the remaining tail is positive
+since \(q=e^{-at}<1/4\) there and \(F_j(t)\ge
+2q-q/(1-q)^2>0\). For the real-axis weighted quadrature bound use
+\(2D_0+2D_1/a\), with \(D_i\) as in the preceding subsection.
+The checker verifies the following lower bounds (rounded down):
+\[
+\begin{array}{r|r|r|l}
+D&\Lambda_j(\sigma),\ 0\le \sigma\le1&Q_j(\eta,v)&
+              j\text{ with negative value at height }3/5\\ \hline
+-39&.514&.189&\varnothing\\
+-87&.853&.503&\varnothing\\
+-95&.839&.530&\varnothing\\
+-335&1.119&1.583&\varnothing\\
+-3863&.366&3.904&9,16,24,27\\
+-5879&.219&2.592&11,18,23,24,26,31,33,39,40,41,43,48
+\end{array}
+\]
+At the critical endpoint the weight \(w(t)=2t^{-1/2}\cos(v\log t)\)
+has \(|w^{(i)}(t)|\le C_it^{-1/2-i}\) for \(i=0,1,2\) with
+\((C_0,C_1,C_2)=(2,8/5,13/5)\), by differentiating
+\(2\Rea(t^{-1/2+iv})\). Integration of the product rule as in
+Section~\ref{subsec:large-zero-brackets} gives the bound
+\(2aD_{+1}+8D_0+10D_1/a\) on the weighted second derivative,
+where \(D_{+1}\le q_0(1+q_0)/(1-q_0)^3\), \(q_0=e^{-a}\).
+The midpoint error is that bound divided by \(8m^2\).
+Real-axis positivity excludes central zeros. Off-axis zeros are
+excluded by \(\operatorname{Im}\Lambda_j=\eta v Q_j\);
+on the critical line, the derivative is \(-vQ_j(0,v)<0\) at
+positive height, so exactly the negative-endpoint factors have
+one simple positive-height zero each. Direct interval checks separate
+the new locations:
+\[
+\begin{array}{r|r|c@{\quad\quad}r|r|c}
+D&j&\text{height}&D&j&\text{height}\\ \hline
+-3863&16&(.303,.305)&-5879&39&(.539,.542)\\
+-3863&24&(.330,.332)&-5879&26&(.573,.576)\\
+-3863&27&(.554,.556)&-5879&41&(.581,.584)\\
+-3863&9 &(.586,.588)&-5879&18&(.598,.600)
+\end{array}
+\]
+All endpoints are rational, and the four new heights for \(D=-5879\)
+are disjoint from the eight previous brackets.
+
+\smallskip
+\noindent\textit{Base factors.}
+On \(1/2\le \sigma\le1,\ |v|\le3/5,\ s\ne1\), the
+Euler summation formula from Section~\ref{subsec:large-certificates}
+can be integrated by parts using \(B_2(x)=x^2-x+1/6\):
+\[
+ \zeta(s)=\frac1{s-1}+\frac12+\frac{s}{12}
+  -\frac{s(s+1)}2\int_1^\infty B_2(\{t\})t^{-s-2}\,dt .
+\]
+The last three terms have combined modulus less than \(3/4\):
+use \(|B_2|\le1/6\), \(|s|<6/5\), \(|s+1|<21/10\),
+and \(1+\sigma\ge3/2\). But \(|s-1|<1\). Reflection by the
+functional equation covers the left half of the open strip.
+
+For a primitive real quadratic character of conductor \(d=|D|\)
+and parity \(\kappa\in\{0,1\}\), set \(a_0=\pi/d\) and
+\(\Theta(t)=\sum_{n\ge1}n^\kappa\chi_D(n)e^{-a_0n^2 t}\).
+The standard theta transformation and split Mellin integral
+\cite[Sections~7--12]{ShurmanFE} express the real part as
+the integral of this kernel against
+\[
+ 2t^{\kappa/2-3/4}\cosh(\eta\log(t)/2)\cos(v\log(t)/2).
+\]
+On each parameter box, take the two endpoint amplitudes and cosines
+and minimize the four products with \(\Theta(t)\).
+The cosine is monotone on the relevant phase range, which the checker
+bounds by \(\pi\). Each branch has modulus at most \(2\) and
+\(t\) times its derivative has modulus at most \(3\), as follows
+from the two powers \(t^{\kappa/2-3/4\pm\eta/2}\) and the cosine.
+Thus the weighted variation for truncation at \(N\) is at most
+\(\sum_{n\le N} e^{-a_0 n^2}(2n+5/(a_0n))\), including the
+case of a change of minimizing branch. The Fourier and integration
+tails are at most \(e^{-a_0N^2}/(a_0^2N^2)\) and
+\(2 e^{-a_0U}/(a_0(1-e^{-a_0U}))\), respectively, by the same
+decreasing-integral and geometric comparisons as before.
+The checker obtains strictly positive real parts for all required
+quadratic base factors on the whole rectangle. The smallest lower
+bound is greater than $0.0234$ (for conductor $67$). As an independent
+reference for bounded-height criticality (not the zero count here),
+Platt's theorem covers these primitive conductors~\cite{PlattGRH}.
+Now the base factors contribute no zeros, and the class factors
+appear once in \(\zeta_{E_D}\) and twice in \(\zeta_{H_D}\).
+This completes the proof.
+
+\smallskip
+\noindent\textit{Formal scope.}
+\texttt{MixedSignatureHeight.lean} formalizes the bounded-strip
+product equivalence, passage from a completion and positive quotient
+to criticality, the sine-polynomial lower bound via Taylor's theorem,
+and the reduced-form bound and numerical counts in the table.
+The interval programs, composition of form classes, and the
+classical identification of the field factorizations are outside Lean. Thus the
+field theorem is an unconditional computer-assisted result, not an
+end-to-end kernel-checked theorem for these Dedekind zeta functions.

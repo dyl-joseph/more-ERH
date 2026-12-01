@@ -1,0 +1,14 @@
+import New.GeneralNumberFields.MixedSignatureHeight
+
+#print axioms GeneralNumberFields.MixedSignatureHeight.rhThrough_mono
+#print axioms GeneralNumberFields.MixedSignatureHeight.rhThrough_of_completion
+#print axioms GeneralNumberFields.MixedSignatureHeight.rhThrough_class_factor
+#print axioms GeneralNumberFields.MixedSignatureHeight.rhThrough_factorization_iff
+#print axioms GeneralNumberFields.MixedSignatureHeight.rhThrough_pair_of_factors
+#print axioms GeneralNumberFields.MixedSignatureHeight.sincLowerSquared_antitone
+#print axioms GeneralNumberFields.MixedSignatureHeight.sincLower_bounds
+#print axioms GeneralNumberFields.MixedSignatureHeight.sincLower_le_sin_div
+#print axioms GeneralNumberFields.MixedSignatureHeight.sinc_positive_lower
+#print axioms GeneralNumberFields.MixedSignatureHeight.sincLower_le_sincWithOrigin
+#print axioms GeneralNumberFields.MixedSignatureHeight.reduced_form_a_bound
+#print axioms GeneralNumberFields.MixedSignatureHeight.reduced_form_counts

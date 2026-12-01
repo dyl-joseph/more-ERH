@@ -1,0 +1,636 @@
+\subsection{Signed theta kernels and a certified analytic region}
+\label{subsec:large-certificates}
+
+We now prove an unconditional finite-region theorem for the actual
+degree-$101$ field and its degree-$202$ normal closure. The computation
+uses exact integer interval arithmetic, not floating-point sampling.
+The class-field and theta identifications are mathematical inputs from
+the cited literature; they are not asserted to have been formalized in Lean.
+
+\begin{theorem}[Certified rectangle for the class-field pair]
+\label{thm:large-certified-rectangle}
+For $E,H$ of Section~\ref{subsec:large-101-target},
+\[
+ \zeta_E(s)\ne0,\quad \zeta_H(s)\ne0
+ \qquad\left(0<\Rea s<1,\quad |\operatorname{Im}s|\le\frac1{5}\right).
+\]
+Both functions are negative on the real interval $(0,1)$. Moreover,
+for every $1\le j\le50$,
+\begin{align}
+ \Lambda_j(\sigma)&>\frac{1419}{10000}
+                  &&(0\le\sigma\le1,\ \sigma\in\R),\label{eq:large-real-lower}\\
+ \Rea\Lambda_j(s)&>\frac{707}{10000}
+                  &&(0\le\Rea s\le1,\ |\operatorname{Im}s|\le1/10).
+                  \label{eq:large-complex-lower}
+\end{align}
+The $L_j$ are positive on the entire positive real axis and have
+exactly the simple real zeros $0,-1,-2,\ldots$.
+\end{theorem}
+
+\begin{theorem}[Certified RH through height $1/2$]
+\label{thm:large-finite-rh}
+Every zero of $\zeta_E$ or $\zeta_H$ in
+\[
+ 0<\Rea s<1,\qquad |\operatorname{Im}s|\le\frac12
+\]
+lies on $\Rea s=1/2$. In the upper half of this rectangle there
+are exactly eight distinct zero locations. Each zero is simple for
+$\zeta_E$ and has multiplicity exactly two for $\zeta_H$.
+They occur in precisely the factors with indices
+$11,23,24,31,33,40,43,48$ and are separated by the disjoint rational
+intervals in Table~\ref{tab:large-zero-brackets}.
+This statement makes no assertion at heights greater than $1/2$.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/certified-region.pdf}
+\caption{The certified region for the degree-$101$ field $E$ and its
+degree-$202$ normal closure $H$. Red segments display rational brackets,
+not exact zero positions. The assertion concerns the open critical
+strip; the boundary point $s=1$ is a pole of the zeta functions.}
+\label{fig:large-certified-region}
+\end{figure}
+
+\subsubsection{The Mellin identity and its signed lower envelope}
+
+Write
+\[
+ f_j(iy)=\sum_{n\ge1}a_j(n)e^{-2\pi ny},\qquad
+ a=\frac{2\pi}{\sqrt{5879}},\qquad
+ F_j(t)=f_j(it/\sqrt{5879}).
+\]
+Conjugation pairs ideals of the same norm, so the coefficients are real.
+They satisfy $a_j(1)=1$ and $|a_j(n)|\le d(n)\le n$, where $d(n)$ is
+the divisor function. The latter follows by comparing the split, inert
+and ramified quadratic Euler factors. The character-weighted theta
+series gives each coefficient as one half of the weighted number of
+representations by the $101$ reduced forms. Hecke's split Mellin
+identity is
+\begin{equation}\label{eq:large-split-mellin}
+ \Lambda_j(s)=\int_1^\infty F_j(t)
+                         \bigl(t^{s-1}+t^{-s}\bigr)\,dt,
+ \qquad \Lambda_j(s)=\Lambda_j(1-s).
+\end{equation}
+This normalization, including the vanishing principal-character correction,
+is given in \cite[Equations~(1.5)--(1.8)]{DFI1995}.
+
+Pointwise positivity of $F_j$ would be sufficient for real-axis
+nonvanishing, but it is false here. An independent exact certificate gives
+\begin{equation}\label{eq:large-negative-kernel}
+ -3.011863<f_{11}(i/75)<-3.011862.
+\end{equation}
+It sums $512$ Fourier coefficients and bounds the rest by
+\[
+ \sum_{n>N}nq^n
+   =\frac{q^{N+1}((N+1)-Nq)}{(1-q)^2},\qquad q=e^{-2\pi/75}.
+\]
+The tail is below $1.414\cdot10^{-15}$. This is a negative theta value,
+not a zero of an $L$-function or a counterexample to RH.
+
+For $t\ge1$ and $0\le\sigma\le1$,
+\begin{equation}\label{eq:large-weight-bounds}
+ \frac2{\sqrt t}\le t^{\sigma-1}+t^{-\sigma}\le1+\frac1t.
+\end{equation}
+For example the middle expression is
+$2t^{-1/2}\cosh((\sigma-1/2)\log t)$, which proves both bounds.
+Define
+\[
+ G_j(t)=\min\left\{\frac{2F_j(t)}{\sqrt t},
+                        \left(1+\frac1t\right)F_j(t)\right\}.
+\]
+The minimum handles either sign of $F_j$. Thus
+$\Lambda_j(\sigma)\ge\int_1^\infty G_j(t)dt$ simultaneously for
+every real $\sigma\in[0,1]$. This is the step that permits a signed kernel.
+
+\subsubsection{A finite calculation with a proved error bound}
+
+Use the Fourier polynomial $F_{j,N}(t)=\sum_{n=1}^N a_j(n)e^{-ant}$
+with $N=256$, and let $G_{j,N}$ be its lower envelope. Put
+$q_0=e^{-a}$, $t_i=(1001/1000)^i$, and stop at the first $K$ for which
+$T=t_K\ge100$. Then $K=4608$. Use arithmetic midpoints
+$m_i=t_i(2001/2000)$ and widths $\Delta_i=t_i/1000$.
+
+The map $x\mapsto\min(c_1x,c_2x)$ is Lipschitz with constant at
+most $2$ when $0\le c_1\le c_2\le2$. Therefore the Fourier error is
+\begin{equation}\label{eq:large-fourier-error}
+ \int_1^T|G_j-G_{j,N}|\,dt
+ \le\frac2a\frac{q_0^{N+1}}{1-q_0}<2.215\cdot10^{-7}.
+\end{equation}
+For an absolutely continuous function $G$, the midpoint error is
+\[
+ \left|\int_{t_i}^{t_{i+1}}G(t)dt-\Delta_iG(m_i)\right|
+ \le\frac{\Delta_i}{2}\int_{t_i}^{t_{i+1}}|G'(t)|dt.
+\]
+Hence the sum of these errors is bounded by
+\begin{equation}\label{eq:large-mesh-error}
+ \frac1{2000}\int_1^T t|G'(t)|dt.
+\end{equation}
+This quadrature estimate is applied to the \emph{truncated}
+$G_{j,N}$; equation~\eqref{eq:large-fourier-error} then compares its
+integral with the infinite-series integral.
+
+The minimum of two smooth functions is absolutely continuous, and its
+derivative almost everywhere is that of an active branch. Differentiating
+the branches and using $2\sqrt t\le t+1$ gives
+\[
+ t|G_{j,N}'(t)|\le
+   \sum_{n\le N}d(n)e^{-ant}
+   +a(t+1)\sum_{n\le N}n d(n)e^{-ant}.
+\]
+Consequently a uniform weighted-variation bound is
+\begin{equation}\label{eq:large-variation}
+ V=2\sum_{n\ge1}d(n)q_0^n\left(1+\frac1{an}\right)<207.
+\end{equation}
+The first $256$ divisor counts are exact integers; the remaining terms
+are bounded by $d(n)\le n$ and geometric sums. The interval computation
+gives $V/2000<0.103161131$.
+
+For $t\ge T$ the Fourier series is positive. Indeed $q=e^{-at}<1/4$,
+and
+\[
+ F_j(t)\ge q-\sum_{n\ge2}nq^n
+          =2q-\frac{q}{(1-q)^2}>0.
+\]
+Thus this real tail can be discarded in a lower bound. Exact midpoint
+sums, minus \eqref{eq:large-fourier-error} and
+\eqref{eq:large-mesh-error}, give a minimum over all $50$ characters of
+\[
+ 0.14192370972960628527\ldots>0.1419,
+\]
+attained at $j=40$. The decimal is a presentation of a rational lower
+endpoint; the assertions in the checker use integer inequalities.
+
+\subsubsection{Extension to a complex rectangle}
+
+Put $\tau=1/10$. On $1\le t\le T$, the angle
+$\tau\log t$ is less than $\pi/2$. For
+$s=\sigma+iv$ with $0\le\sigma\le1$ and $|v|\le\tau$, the real
+part of the integrand in \eqref{eq:large-split-mellin} is bounded below by
+\[
+ G_{j,\tau}(t)=\min\left\{
+ \frac{2\cos(\tau\log t)}{\sqrt t}F_j(t),
+                  \left(1+\frac1t\right)F_j(t)\right\}.
+\]
+The same Fourier error applies. Differentiating the cosine adds at most
+\[
+ \frac{2\tau}{a}\sum_{n\ge1}\frac{d(n)q_0^n}{n}
+\]
+to the bound $V$, so the complex quadrature error is below
+$0.109695062$. The absolute Mellin tail is now bounded rather than
+discarded:
+\begin{equation}\label{eq:large-complex-tail}
+ \left|\int_T^\infty F_j(t)(t^{s-1}+t^{-s})dt\right|
+ \le\frac{1+1/T}{a}\frac{e^{-aT}}{1-e^{-aT}}
+ <0.003389694.
+\end{equation}
+Here $|a_j(n)|\le n$ was integrated termwise. The exact minimum
+lower endpoint after all three errors is
+\[
+ 0.07070883983399538437\ldots>0.0707.
+\]
+This proves \eqref{eq:large-complex-lower}. The gamma and exponential
+normalizing factors in \eqref{eq:large-Lj} have no zeros or poles in the
+open critical strip, so the finite $L_j$ have no zeros in that rectangle.
+At $s=0$ the completed factor is positive but the finite $L_j$ has its
+trivial zero; the distinction matters at the boundary.
+
+\subsubsection{The quadratic base factor}
+
+To include $H$ unconditionally, its quadratic base also needs control.
+Let $\chi(n)=(n/5879)$, the primitive odd quadratic character of
+discriminant $-5879$, and put
+\[
+ a_0=\frac{\pi}{5879},\qquad
+ \Theta(t)=\sum_{n\ge1}n\chi(n)e^{-a_0n^2t},\qquad
+ \Lambda_\chi(s)=\left(\frac{5879}{\pi}\right)^{(s+1)/2}
+       \Gamma\!\left(\frac{s+1}2\right)L(s,\chi).
+\]
+The quadratic Gauss sum gives root number $+1$. The theta transformation
+and split Mellin identity are
+\begin{equation}\label{eq:large-quadratic-mellin}
+ \Theta(1/t)=t^{3/2}\Theta(t),\qquad
+ \Lambda_\chi(s)=\int_1^\infty\Theta(t)
+             \bigl(t^{(s-1)/2}+t^{-s/2}\bigr)dt.
+\end{equation}
+For these normalizations see \cite[Sections~7--12]{ShurmanFE}; the
+Dirichlet functional equation is also recorded in
+\cite[Section~25.15]{DLMFDirichlet}.
+
+An exact Legendre-symbol calculation verifies
+\[
+ S_r:=\sum_{n=1}^r n\chi(n)\ge1\qquad(1\le r\le200).
+\]
+Abel summation with the decreasing weights $e^{-a_0n^2t}$ yields
+\[
+ \sum_{n=1}^{200}n\chi(n)e^{-a_0n^2t}\ge e^{-a_0t}.
+\]
+Since $x e^{-a_0 x^2t}$ is decreasing for $x\ge200,t\ge1$, its tail
+is at most $e^{-a_0 200^2t}/(2a_0t)$. Therefore
+\begin{equation}\label{eq:large-theta-positive}
+ \Theta(t)\ge e^{-a_0t}(1-\delta)>0\quad(t\ge1),\qquad
+ \delta=\frac{e^{-a_0(200^2-1)}}{2a_0}<4.879\cdot10^{-7}.
+\end{equation}
+The transformation extends positivity to all $t>0$. In particular
+$L(x,\chi)>0$ for every real $x>0$.
+
+For the same complex rectangle, split
+\eqref{eq:large-quadratic-mellin} at $T_0=2^{16}$. On $[1,T_0]$,
+the cosine of the phase $v\log(t)/2$ is greater than $1/2$,
+since $|v|\log(T_0)/2<4/5$. The real weight is at least
+$2t^{-1/4}>1$ on $[1,2]$. Keeping only this interval and bounding
+the remaining tail in absolute value gives
+\[
+ \Rea\Lambda_\chi(s)\ge
+ \tfrac12e^{-2a_0}(1-\delta)
+ -\frac2{a_0}\frac{e^{-a_0T_0}}{1-e^{-a_0T_0}}
+ >0.49.
+\]
+The last inequality is another exact interval computation. This
+establishes nonvanishing of the quadratic factor in the rectangle.
+
+\subsubsection{The Riemann factor and the field conclusion}
+
+For $\Rea s>0$, Euler summation gives
+\[
+ \zeta(s)=\frac1{s-1}+\frac12
+          -s\int_1^\infty(\{x\}-1/2)x^{-s-1}dx.
+\]
+If $1/2\le\sigma\le1$, $|\operatorname{Im}s|\le1/10$ and $s\ne1$,
+then $|s|<11/10$ and $|s-1|<3/5$. The last two terms have total
+modulus less than $1/2+|s|/(2\sigma)<8/5$, while
+$|1/(s-1)|>5/3$. Thus $|\zeta(s)|>1/15$. Its functional equation
+reflects nonvanishing to $0<\sigma<1/2$.
+
+Combining these results with
+\[
+ \zeta_E=\zeta\prod_{j=1}^{50}L_j,\qquad
+ \zeta_H=\zeta L(\,\cdot\,,\chi)\prod_{j=1}^{50}L_j^2
+\]
+proves the height-$1/10$ case of
+Theorem~\ref{thm:large-certified-rectangle}; the enlargement to $1/5$
+is proved below.
+The sign on $(0,1)$ follows from $\zeta(x)<0$ and the positivity of
+all the other factors. Euler products give $L_j(x)>0$ for $x>1$;
+the completed functional equation then gives exactly the simple real
+zeros of $L_j$ at the nonpositive integers. No statement here controls
+nonreal zeros of arbitrarily large height.
+
+% Ready-to-integrate additions; uses the notation and labels of
+% erh-preprint/sections/larger-certificates.tex.
+
+\subsubsection{A larger zero-free rectangle}
+
+The positive-real-part argument can be sharpened by dividing the
+parameter rectangle into sixteen boxes. Set $m=2000$, keep $N=256$, and
+use endpoints $t_i=(2001/2000)^i$, arithmetic midpoints
+$m_i=t_i(4001/4000)$, and widths $\Delta_i=t_i/2000$.
+The first endpoint $T\ge100$ occurs after $K=9213$ cells. For
+$0\le i,k\le3$, consider the parameter box
+\[
+ \frac i8\le |\sigma-1/2|\le\frac{i+1}8,
+ \qquad \frac k{20}\le |v|\le\frac{k+1}{20}.
+\]
+Writing $u=\log t$, define
+\[
+ A_{ik}(t)=2t^{-1/2}\cosh(iu/8)\cos((k+1)u/20),\qquad
+ B_{ik}(t)=2t^{-1/2}\cosh((i+1)u/8)\cos(ku/20).
+\]
+On $1\le t\le T$, all these cosines are positive. Monotonicity of
+$\cosh$ and $\cos$ gives a simultaneous lower envelope for the real
+Mellin integrand on the box:
+\[
+ G_{j,ik}(t)=\min\{A_{ik}(t)F_j(t),B_{ik}(t)F_j(t)\}.
+\]
+For a branch $w(t)=2t^{-1/2}\cosh(\alpha\log t)
+\cos(\beta\log t)$ with $0\le\alpha\le1/2$ and
+$0\le\beta\le1/5$, one has $|w|\le1+1/t$ and
+$t|w'|\le1+2/5$. Indeed,
+$-\tfrac12\cosh(\alpha u)+\alpha\sinh(\alpha u)\le0$,
+and each derivative term is bounded using
+$t^{-1/2}\cosh(\alpha u)\le1$. Consequently, with
+\[
+ D_0=\sum_{n\ge1}d(n)e^{-an},\qquad
+ D_1=\sum_{n\ge1}\frac{d(n)e^{-an}}n,
+\]
+the weighted variation of each truncated envelope is at most
+\[
+ V_{1/5}=2D_0+\frac{12}{5a}D_1<233.
+\]
+The exact upper bounds for the quadrature, integrated Fourier remainder,
+and infinite Mellin tail are respectively
+\[
+ 0.058114497,\qquad 0.000000221485,\qquad 0.003399414.
+\]
+All $50\cdot16=800$ midpoint lower inequalities are checked. Their
+minimum, at character $j=40$ and the box
+$|\sigma-1/2|\le1/8$, $3/20\le|v|\le1/5$, is
+\[
+ 0.05742805633880115320\ldots>\frac{574}{10000}.
+\]
+Thus
+\begin{equation}\label{eq:large-height-fifth}
+ \Rea\Lambda_j(s)>\frac{574}{10000}
+ \quad(0\le\Rea s\le1,\ |\operatorname{Im}s|\le1/5).
+\end{equation}
+The quadratic base factor has a matching elementary enlargement.
+The convexity trapezoid bound for $1/x$ on $[1,2]$ gives
+$\log2<3/4$, hence $|v|\log(2^{16})/2<6/5$ for $|v|\le1/5$.
+On this phase interval,
+$\cos x\ge1-x^2/2>7/25>1/4$. The previously proved theta lower
+bound and the same absolute tail therefore give
+\[
+ \Rea\Lambda_\chi(s)\ge
+ \frac14e^{-2a_0}(1-\delta)
+ -\frac2{a_0}\frac{e^{-a_0 2^{16}}}{1-e^{-a_0 2^{16}}}
+ >0.2497328332153>\frac{24}{100}.
+\]
+Together with the Euler-summation bound for $\zeta$, this proves
+zero-freeness of $\zeta_E$ and $\zeta_H$ in the open critical strip
+up to height $1/5$.
+
+\subsubsection{A finite-height RH criterion from the imaginary part}
+
+Actual critical zeros occur above this zero-free region. They can be
+controlled without a numerical argument-principle contour. For
+$s=1/2+\eta+iv$ put
+\[
+ Q_j(\eta,v)=\frac{\operatorname{Im}\Lambda_j(1/2+\eta+iv)}{\eta v},
+\]
+using the continuous extension when $\eta v=0$. Absolute exponential
+decay of $F_j$ justifies this extension and differentiation under the
+Mellin integral. With $u=\log t$, define
+$\operatorname{sinhc}x=\sinh(x)/x$ and
+$\operatorname{sinc}x=\sin(x)/x$, with value $1$ at zero. Then
+\begin{equation}\label{eq:large-imaginary-quotient}
+ Q_j(\eta,v)=2\int_1^\infty F_j(t)t^{-1/2}u^2
+             \operatorname{sinhc}(\eta u)
+             \operatorname{sinc}(vu)\,dt.
+\end{equation}
+This identity is an elementary deduction from the split Mellin identity
+\eqref{eq:large-split-mellin}; it introduces no additional conjecture.
+
+Assume $|\eta|,|v|\le1/2$. On $1\le t\le T$, the exact check
+$(\log T)^2<24$ and the elementary inequality
+$\sin x/x\ge1-x^2/6$ give
+\[
+ A(t):=2t^{-1/2}u^2(1-u^2/24)
+ \le 2t^{-1/2}u^2\operatorname{sinhc}(\eta u)
+                        \operatorname{sinc}(vu)
+ \le B(t):=2u(1-1/t).
+\]
+Here $\operatorname{sinhc}$ is increasing on the nonnegative real
+axis, and its maximum at $|\eta|=1/2$ gives the stated expression
+for $B$. Both bounds are nonnegative. Consequently
+\[
+ G^Q_j(t)=\min\{A(t)F_j(t),B(t)F_j(t)\}
+\]
+is a uniform lower envelope for \eqref{eq:large-imaginary-quotient}.
+
+The same mesh and Fourier polynomial give a finite certificate for
+this envelope. On $1\le t\le T$ one has $u<5$,
+$0\le A\le B\le10$, and
+\[
+ t|A'|\le
+ 2\left(2u+\frac{u^3}6+\frac{u^2}2+\frac{u^4}{48}\right)<113,
+ \qquad t|B'|\le2(1+u)<12.
+\]
+Thus, for the \emph{truncated} envelope,
+\[
+ \int_1^Tt|(G^Q_{j,N})'|dt
+ \le10D_0+\frac{123}{a}D_1.
+\]
+Its midpoint error is at most this bound divided by $4000$.
+The map defining the envelope is Lipschitz with constant at most
+$2\log t\le2(t-1)$. Therefore its integrated Fourier error is at most
+\[
+ \frac2{a^2}\sum_{n>N}\frac{e^{-an}}n
+ \le\frac2{a^2(N+1)}\frac{e^{-a(N+1)}}{1-e^{-a}}.
+\]
+For the infinite tail, uniformly also as either parameter tends to zero,
+\[
+ \left|\frac{\sinh(\eta u)}\eta\right|\le2\sinh(u/2),
+ \qquad \left|\frac{\sin(vu)}v\right|\le u.
+\]
+The absolute quotient weight is consequently at most $2\log t$.
+Using $\log t\le\log T+(t-T)/T$ for $t\ge T$ and $|a_j(n)|\le n$
+gives the explicit tail bound
+\[
+ E^Q_\infty\le
+ 2\left(\frac{\log T}{a}+\frac1{a^2T}\right)
+       \frac{e^{-aT}}{1-e^{-aT}}.
+\]
+The exact quadrature and tail error bounds are respectively
+$2.103738311$ and $0.031822326$; the integrated Fourier error is
+smaller still. After subtracting all errors, the minimum over the
+fifty characters is
+\begin{equation}\label{eq:large-quotient-positive}
+ Q_j(\eta,v)>2.4114160335566>2
+ \quad (|\eta|,|v|\le1/2).
+\end{equation}
+The minimum occurs at $j=48$. The executable checker verifies all
+inequalities with integers.
+
+For $\eta v\ne0$, \eqref{eq:large-quotient-positive} makes the
+imaginary part nonzero, excluding every off-critical zero in this
+rectangle. On the critical line the same identity gives
+\[
+ \frac{d}{dv}\Lambda_j(1/2+iv)=-vQ_j(0,v)<0
+ \qquad(0<v\le1/2).
+\]
+The certified positive central values therefore imply that each factor
+has at most one positive-height critical zero below $1/2$. Evaluation
+at height $1/2$, with the same Fourier tail and a weighted-variation
+bound $2D_0+3D_1/a$, gives negative signs precisely for
+\[
+ j\in\{11,23,24,31,33,40,43,48\}.
+\]
+Every other factor has positive endpoint value. The smallest certified
+distance of any endpoint value from zero is greater than $0.0769$.
+The intermediate value theorem and strict derivative sign show that
+each listed factor has exactly one such zero, and that zero is simple.
+There are eight positive-height zeros in the product, counted with
+multiplicity. This is verification of RH in a finite rectangle, not a
+proof at arbitrary height.
+
+\subsubsection{The quadratic base up to height $1/2$}
+
+The positivity of $\Theta$ already proved from the $200$ weighted
+Legendre prefix sums permits a particularly simple uniform envelope for
+the quadratic factor. Write $s=1/2+\eta+iv$, so that the real part of
+its Mellin weight is
+\[
+ 2t^{-1/4}\cosh(\eta\log(t)/2)\cos(v\log(t)/2).
+\]
+For $|\eta|,|v|\le1/2$, truncate at the first geometric endpoint
+$T_0=(101/100)^K\ge2^{16}$. The checker finds $K=1115$ and verifies
+$\log T_0<4\pi$. Hence $\cos(v\log(t)/2)\ge\cos(\log(t)/4)$
+on $[1,T_0]$. The following lower weight handles both signs of this
+last cosine:
+\[
+ w(t)=\min\left\{
+    2t^{-1/4}\cos(\log(t)/4),
+    (1+t^{-1/2})\cos(\log(t)/4)\right\}.
+\]
+If the cosine is nonnegative, its minimum is obtained with the smallest
+hyperbolic cosine; if it is negative, the largest hyperbolic cosine
+gives the lower bound. Thus $w(t)\Theta(t)$ is a uniform lower
+integrand for $\Rea\Lambda_\chi(s)$.
+
+For either smooth branch of $w$, one has $|w|\le2$ and
+$t|w'|\le1$. Set
+\[
+ \Theta_N(t)=\sum_{n=1}^{200}n\chi(n)e^{-a_0n^2t}.
+\]
+The weighted variation of the truncated lower integrand is at most
+\[
+ \int_1^{T_0}t|(w\Theta_N)'|dt
+ \le\sum_{n=1}^{200}e^{-a_0n^2}
+            \left(2n+\frac3{a_0n}\right).
+\]
+The geometric midpoint error is one two-hundredth of this bound.
+The comparison of the truncated and infinite Fourier integrals uses
+\[
+ \int_1^{T_0}|w(t)(\Theta(t)-\Theta_N(t))|dt
+ \le\frac2{a_0}\sum_{n>N}\frac{e^{-a_0n^2}}n
+ \le\frac{e^{-a_0N^2}}{a_0^2N^2}.
+\]
+The last inequality follows by comparison with the decreasing integral
+and $1/x\le x/N^2$ for $x\ge N$. Finally,
+\[
+ \left|\int_{T_0}^{\infty}\Theta(t)
+       (t^{(s-1)/2}+t^{-s/2})dt\right|
+ \le\frac2{a_0}\frac{e^{-a_0T_0}}{1-e^{-a_0T_0}}.
+\]
+The exact upper bounds for the three errors are $123.204470$,
+$4.563\cdot10^{-8}$ and $1.990\cdot10^{-12}$, respectively.
+After subtracting them, the uniform lower endpoint is
+\begin{equation}\label{eq:large-quadratic-half}
+ \Rea\Lambda_\chi(s)>2460.1004850692>2400
+ \qquad(0\le\Rea s\le1,\ |\operatorname{Im}s|\le1/2).
+\end{equation}
+All $200$ prefix checks and every interval evaluation are included in
+the independent quadratic checker. The theta and Mellin identities
+remain the cited classical inputs \cite[Sections~7--12]{ShurmanFE}.
+
+For completeness the Riemann factor needs no zero table at this height.
+For $1/2\le\sigma\le1$, $|v|\le1/2$, the Euler-summation remainder
+has modulus at most
+\[
+ \frac12+\frac{|s|}{2\sigma}\le\frac12+\frac{\sqrt2}{2}<\frac54,
+\]
+whereas $|1/(s-1)|\ge\sqrt2>7/5$. Thus
+$|\zeta(s)|>3/20$ for $s\ne1$ in this right half-rectangle; its
+functional equation reflects nonvanishing to the rest of the open strip.
+
+This proves Theorem~\ref{thm:large-finite-rh}: every nontrivial zero
+of $\zeta_E$ or $\zeta_H$
+with $|\operatorname{Im}s|\le1/2$ lies on $\Rea s=1/2$.
+In the upper half of this rectangle, $\zeta_E$ has eight zeros and
+$\zeta_H$ has sixteen, counted with multiplicity, because
+\[
+ \zeta_E=\zeta\prod_{j=1}^{50}L_j,\qquad
+ \zeta_H=\zeta L(s,\chi)\left(\prod_{j=1}^{50}L_j\right)^2.
+\]
+The statement is unconditional but explicitly restricted to a finite
+height. The aggregate prime-sum estimate needed for RH at all heights
+has not been established.
+
+\subsubsection{Disjoint rational brackets and multiplicities}
+\label{subsec:large-zero-brackets}
+
+The eight zeros can also be separated by short rational intervals. This
+requires only the signs at sixteen additional critical-line points. For
+these smooth integrands a second derivative midpoint bound is much
+sharper than the first derivative bound used for a minimum of branches.
+If $g$ has an absolutely continuous first derivative on a cell of width
+$\Delta$ and arithmetic midpoint $m$, its Peano kernel satisfies
+\[
+ \left|\int_{\mathrm{cell}}g(t)dt-\Delta g(m)\right|
+ \le\frac{\Delta^2}{8}\int_{\mathrm{cell}}|g''(t)|dt.
+\]
+On the geometric mesh with ratio $1+1/m_0$, summing gives
+\[
+ \left|\int_1^Tg(t)dt-\sum_i\Delta_i g(m_i)\right|
+ \le\frac1{8m_0^2}\int_1^Tt^2|g''(t)|dt.
+\]
+Here $m_0=2000$, and $g(t)=w_v(t)F_{j,N}(t)$ with
+$w_v(t)=2t^{-1/2}\cos(v\log t)$ and $|v|\le1/2$.
+Writing $\alpha=-1/2+iv$ gives
+$|\alpha|<3/4$ and $|\alpha-1|<8/5$, hence
+\[
+ |w_v|\le2t^{-1/2},\qquad
+ |w_v'|<\tfrac32t^{-3/2},\qquad
+ |w_v''|<\tfrac52t^{-5/2}.
+\]
+Termwise integration, using $t^{1/2}\le t$ and $t^{3/2}\le t^2$,
+therefore yields
+\[
+ \int_1^Tt^2|g''(t)|dt
+ \le2aD_{+1}+7D_0+\frac{19}{2a}D_1,
+ \qquad D_{+1}=\sum_{n\ge1}n d(n)e^{-an}.
+\]
+For the last moment the elementary upper bound
+$D_{+1}\le q_0(1+q_0)/(1-q_0)^3$ suffices. The exact midpoint error
+is less than $0.000046286$. The earlier Fourier error and absolute
+Mellin tail bounds remain valid.
+
+The checker proves a positive value at each left endpoint and a
+negative value at each right endpoint in the following table. Every
+displayed decimal is an exact terminating rational number, and every
+interval is open.
+The minimum certified endpoint sign margin is greater than
+$0.0035770307653$.
+\begin{table}[H]
+\centering
+\caption{Disjoint open rational intervals for the eight positive-height zeros.}
+\label{tab:large-zero-brackets}
+\begin{tabular}{ccc}
+\toprule
+$j$ & Lower height & Upper height \\ \midrule
+ 40&0.250&0.260\\
+ 24&0.310&0.318\\
+ 23&0.318&0.323\\
+ 11&0.323&0.330\\
+ 33&0.350&0.360\\
+ 43&0.360&0.370\\
+ 31&0.430&0.440\\
+ 48&0.440&0.450\\
+\bottomrule
+\end{tabular}
+\end{table}
+Strict critical-line decrease gives exactly one
+zero per listed interval. The intervals have disjoint interiors, and
+their shared endpoints are nonzeros. Consequently the eight
+positive-height zeros of $\zeta_E$ are distinct and simple; the same
+eight locations are zeros of $\zeta_H$ of multiplicity exactly two.
+Complex conjugation gives the corresponding eight negative-height
+locations and the same multiplicities.
+
+\subsubsection{Reproducibility and the numerical trust boundary}
+
+The finite certificates use outward intervals with denominator $10^{80}$.
+Every addition, multiplication, positive reciprocal and division rounds
+outward using integers. Square roots use integer square roots. Machin's
+formula and alternating series enclose $\pi$, cosine, exponential and
+the small logarithms used for the geometric mesh. Exponential arguments
+are halved and then squared back when needed.
+
+Fourier coefficients use exact quadratic-form representation counts
+and cosine intervals. Horner evaluation uses denominator $10^{30}$,
+with an explicit error of at most
+\[
+ 10^{-30}\left(3(N+1)+2\sum_{n=1}^N n^2+1\right).
+\]
+This accounts for coefficient, argument and multiply-round errors before
+forming each midpoint interval. The recurrences enclose the exact
+geometric endpoints, so endpoint uncertainty is included too.
+All $50$ character bounds and all $200$ quadratic prefix sums are
+included in the JSON output, rather than only their minima.
+
+These are computer-assisted proofs from the stated analytic identities
+and explicit error estimates. They are stronger than an approximate
+zero scan, but are not a Lean verification of the whole analytic
+theorem. The independent Lean comparison lemma, the class-field
+identification, the quadrature proof, and the exact integer computations
+are separate parts of the verification record.

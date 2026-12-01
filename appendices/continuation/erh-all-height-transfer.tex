@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{An all-height ERH transfer for symmetric splitting fields}
+\author{AI-assisted research addendum}
+\date{30 November 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\setcounter{page}{27}
+\maketitle
+\begin{abstract}
+Let \(L/\mathbb Q\) be Galois with group \(S_n\), and let \(F\) be the
+fixed field of complex conjugation. Assuming quadratic Dirichlet GRH,
+every off-line zero of \(\zeta_L\) in the critical strip is already a zero of
+\(\zeta_F\). This is an all-height reduction to a field with a real
+embedding and does not require Artin holomorphy for \(S_n\). It does not
+prove ERH for \(F\), for all fields with a real embedding, or globally.
+\end{abstract}
+
+\section{What can be transferred to a field with a real embedding?}
+Put \(S=\{s:0<\operatorname{Re}s<1\}\). For a finite Galois extension
+\(L/\mathbb Q\) in \(\mathbb C\), write \(G=\Gal(L/\mathbb Q)\), let
+\(c\in G\) be complex conjugation, and set \(F=L^{\langle c\rangle}\).
+Then \(F\subseteq\mathbb R\), which does not imply it is totally real.
+If \(c\) is not central, some conjugate of \(c\) is not in
+\(\langle c\rangle\); the corresponding embedding of \(F\) is nonreal.
+Numerical certificates in the preceding manuscript do not address unbounded
+heights. The following statements do.
+
+\begin{proposition}[Three conjugate involutions]\label{v4}
+Suppose there are distinct conjugates \(a,b,d\) of \(c\) with
+\(a b=d\) and \(a b=b a\). Then, at every point \(s_0\in S\),
+\[
+  \ord_{s_0}\zeta_L \le 3\,\ord_{s_0}\zeta_F .
+\]
+\end{proposition}
+\begin{proof}
+Set \(V=\{1,a,b,d\}\). The regular character of \(V\) plus twice
+the trivial character equals the sum of its three order-two coset
+permutation characters. Artin formalism over \(L^V\) therefore gives
+\[
+ \zeta_L\,\zeta_{L^V}^{\,2}
+ =\zeta_{L^{\langle a\rangle}}\,
+   \zeta_{L^{\langle b\rangle}}\,
+   \zeta_{L^{\langle d\rangle}}
+ =\zeta_F^{\,3}.
+\]
+Taking orders, \(\ord_{s_0}\zeta_{L^V}\geq 0\) because a Dedekind zeta
+function has no pole in the open strip.
+\end{proof}
+
+\begin{theorem}[Symmetric splitting fields]\label{sn}
+Suppose \(G\simeq S_n\), \(n\geq2\), and let
+\(Q_2=L^{A_n}\) for this identification. At any \(s_0\in S\),
+\[
+ \zeta_F(s_0)\ne0\ \text{ and }\ \zeta_{Q_2}(s_0)\ne0
+ \quad\Longrightarrow\quad
+ \zeta_L(s_0)\ne0.
+\]
+If \(c=1\) or \(c\) is even, the second hypothesis is unnecessary.
+Subject to RH for quadratic Dedekind zeta functions, ERH for the single
+field \(F\) is thus equivalent to ERH for \(L\).
+\end{theorem}
+
+\paragraph{Local positivity.}
+For the proof use Heilbronn's virtual character
+\[
+ \Theta=\sum_{\rho\in\operatorname{Irr}G}
+   \bigl(\ord_{s_0} L(s,\rho;L/\mathbb Q)\bigr)\chi_\rho,
+ \qquad D=\Theta(1)=\ord_{s_0}\zeta_L .
+\]
+Artin induction formalism and Frobenius reciprocity identify the
+inner product \(\langle\Theta,\operatorname{Ind}_H^G\mathbf1\rangle\)
+with \(\ord_{s_0}\zeta_{L^H}\). Also \(\Theta|_H\) is a genuine
+character when \(H\) is abelian or dihedral: each irreducible character
+then has dimension one or is induced from a linear character of the
+cyclic rotation subgroup. All corresponding orders are nonnegative
+since the inducing Hecke functions have no pole in \(S\).
+The same holds if the dihedral presentation degenerates to a cyclic
+group. An element of order two with trace \(D\) or \(-D\) in one
+of these restrictions acts by \(+I\) or \(-I\), respectively.
+More generally a finite-order operator with trace \(\lambda D\),
+\(|\lambda|=1\), acts by \(\lambda I\): its eigenvalues have modulus
+one and equality in the triangle inequality forces them all to agree.
+This argument invokes meromorphic Artin continuation, not Artin
+holomorphy. See Stark \cite{stark} and Liu, \S26 \cite{liu} for the
+order-of-vanishing formalism.
+
+\begin{proof}[Proof of Theorem~\ref{sn}]
+If \(c=1\), then \(F=L\). Otherwise let \(k\) be the number of
+disjoint transpositions in \(c\). For even \(k\), partition its
+\(2k\) moved symbols into blocks of four. On each block the three
+double transpositions form the nonidentity elements of a Klein four
+group. Taking the same three choices on every block produces three
+permutations of cycle type \(2^k1^{n-2k}\) satisfying
+Proposition~\ref{v4}.
+
+Suppose now that \(k\) is odd and \(\zeta_F(s_0)\ne0\). Averaging
+\(\Theta\) over \(\langle c\rangle\) gives zero, so
+\(\Theta(c)=-D\). If \(k=1\), every transposition has trace \(-D\).
+For \(k\geq3\), take two disjoint transpositions \(t,u\). On
+their four symbols, their product is the product of the two other
+nonidentity elements \(a,b\) in the Klein four group of pairings.
+Choose \(k-2\) disjoint transpositions outside those four symbols,
+with product \(r\). This is possible as \(n\ge 2k\).
+The two commuting elements \(ra,rb\) are conjugate to \(c\). In a
+genuine restriction to their abelian subgroup they are both \(-I\).
+Thus \(\Theta(tu)=D\). On the elementary abelian subgroup generated
+by the \(k\) transpositions of \(c\), every pair product acts by \(+I\).
+The individual signs on each common eigenline are therefore all equal;
+their product is \(-1\), and \(k\) is odd, so all are \(-1\).
+This proves \(\Theta(t)=-D\) for every transposition by conjugacy.
+
+If \(v\) is any involution in \(S_n\), restrict to the abelian subgroup
+generated by its disjoint transpositions to obtain
+\(\Theta(v)=D\sgn(v)\). For a cycle \(g\) label its letters by
+\(\mathbb Z/m\mathbb Z\) so it acts by addition of \(1\). It is the
+product of the reflections \(x\mapsto1-x\) and \(x\mapsto-x\).
+The restriction to the dihedral subgroup they generate is genuine,
+and both involutions are scalars there by their traces.
+So \(\Theta(g)=D\sgn(g)\). Finally, the disjoint cycles in an arbitrary
+permutation generate an abelian subgroup. Each is scalar in that
+restriction, so the product has trace \(D\) times its sign. We have
+proved the class-function identity \(\Theta=D\sgn\).
+
+The order of \(\zeta_{Q_2}\) is
+\(\langle\Theta,1+\sgn\rangle=D\). Its stipulated nonvanishing
+gives \(D=0\). Conversely, for ERH descent use
+\(\zeta_L=\zeta_F L_F(s,\eta)\) if \(c\ne1\), where \(\eta\)
+is the quadratic Hecke character of \(L/F\), holomorphic in \(S\).
+\end{proof}
+
+\section{The remaining gap}
+Axiom Math's endpoints apply to the totally real and CM cases subject
+to their stated arithmetic inputs \cite{axiom}. A noncentral \(c\)
+in Theorem~\ref{sn} leaves a mixed-signature field \(F\); the theorem
+does not move that input into Axiom Math's scope. For example,
+\(x^3-x-1\) has discriminant \(-23\) and yields \(S_3\) with \(c\)
+a transposition. The real cubic is still the missing case, equivalently
+the level-23 weight-one factor already isolated in the companion cubic
+note. The cubic preprint of Jaswal \cite{jaswal} treats
+discriminant \(+148\) instead, where its auxiliary field containing the
+normal closure can be CM. A mixed-signature field cannot embed in
+a CM field: for a normal CM closure the central conjugation element
+either fixes a subfield pointwise, making it totally real, or lies
+outside its stabilizer and all conjugate stabilizers, leaving no real
+embeddings. The normal closure of a CM field is CM, since it is a
+compositum of conjugate CM fields and complex conjugation acts
+compatibly and centrally on each one.
+
+\begin{proposition}[Obstruction to a transfer using only old endpoints]
+Let \(K\) have both real and nonreal embeddings. Its unramified Euler
+factors cannot be obtained as a finite product of integer powers of
+Dedekind zeta functions of totally real and CM fields.
+\end{proposition}
+\begin{proof}
+Put the normal closures of all fields in the proposed identity in a
+single finite Galois field \(M/\mathbb Q\), let \(G'=\Gal(M/\mathbb Q)\),
+and write \(P_E\) for the permutation representation on embeddings
+of a field \(E\). Let \(c'\) denote complex conjugation on \(M\).
+For every old endpoint \(E\), complex conjugation is central on its
+normal closure; thus every commutator \([c',g]\), \(g\in G'\), acts
+trivially in \(P_E\). But \(c'\) is noncentral on the normal closure
+of \(K\): it fixes some embedding of \(K\) and does not fix another,
+whereas a central permutation in a transitive group that fixes one
+point must fix every point. The permutation action on the embeddings
+is faithful through that normal closure. Therefore some commutator
+has strictly fewer fixed points than the identity in \(P_K\).
+An Euler-factor identity would imply
+\(\chi_{P_K}=\sum_E m_E\chi_{P_E}\): compare the coefficients of
+\(p^{-s}\) at unramified primes and use Chebotarev for every
+conjugacy class. The right side has the same value at this commutator
+and the identity, a contradiction.
+\end{proof}
+This obstruction concerns exact Euler-factor identities, not every
+possible analytic argument based on the older endpoints.
+
+There is a simple exact formulation for the unrestricted target.
+For each non-totally-real finite Galois \(L/\mathbb Q\), ERH for
+\(L\) is equivalent to ERH for both \(\zeta_F\) and the relative
+quadratic \(L_F(s,\eta)\). This uses holomorphy of both factors
+throughout \(S\). Every number field is a subfield of its Galois
+closure, and Aramata--Brauer descends ERH from that closure
+\cite{artin}. Thus, after the all-real-field target is attained,
+controlling these relative quadratic factors suffices for global ERH.
+Theorem~\ref{sn} discharges that extra step for symmetric Galois
+groups using quadratic Dirichlet GRH; Proposition~\ref{v4} discharges
+it for any group satisfying its stated conjugacy condition.
+
+\paragraph{Formal scope.}
+The accompanying Lean file checks the integer order transfers and the
+sign-parity lemma. The global field statements use the classical
+analytic identifications described above; these are not derived in
+the Lean file. The finite permutation script checks the constructions
+on cycle types through degree 16; the proof in the text covers all
+degrees.
+
+\begin{thebibliography}{9}
+\bibitem{axiom} Axiom Math, \emph{The extended Riemann hypothesis for
+Dedekind zeta functions of totally real fields}, v1, 2026,
+\href{https://hexagonmath.org/pdf/2611.01389v1\#page=3}{preprint},
+\S6.3, and \href{https://github.com/AxiomMath/erh-totally-real}{Lean repository}.
+\bibitem{stark} H. M. Stark, \emph{Some effective cases of the
+Brauer--Siegel theorem}, Invent. Math. 23 (1974), 135--152,
+\href{https://doi.org/10.1007/BF01405166}{doi:10.1007/BF01405166}.
+\bibitem{liu} B. Liu, \emph{On the generalized Riemann hypothesis for
+totally real and CM fields}, v3, 2026,
+\href{https://hexagonmath.org/2611.01371v3}{preprint}, \S26.
+\bibitem{jaswal} M. Jaswal, \emph{The Riemann hypothesis for the
+Dedekind zeta function of a non-abelian cubic field}, v1, 2026,
+\href{https://hexagonmath.org/pdf/2611.01307v1\#page=1}{preprint}.
+\bibitem{artin} R. Foote, H. Ginsberg and V. K. Murty,
+\emph{Heilbronn characters}, in \emph{SCHOLAR}, Contemp. Math. 655,
+AMS, 2015, 473--496,
+\href{https://doi.org/10.1090/conm/655}{volume}.
+\end{thebibliography}
+\end{document}

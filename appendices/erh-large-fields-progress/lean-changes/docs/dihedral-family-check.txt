@@ -1,0 +1,53 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib revision: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Checking lean/New/GeneralNumberFields/DihedralFamily.lean
+Checking independent axiom audit
+'GeneralNumberFields.DihedralFamily.vertexAction_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.DihedralFamily.vertexAction_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.DihedralFamily.orientation_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.DihedralFamily.orientation_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.DihedralFamily.fixedPointCount_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.DihedralFamily.fixedPointCount_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.DihedralFamily.doubling_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.DihedralFamily.fixedPointCount_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.DihedralFamily.permutationCharacter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.DihedralFamily.permutationCharacter_rotation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.DihedralFamily.permutationCharacter_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.DihedralFamily.augmentationCharacter_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.DihedralFamily.augmentationCharacter_rotation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.DihedralFamily.augmentationCharacter_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.DihedralFamily.augmentationCharacter_rotation_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.DihedralFamily.reflection_sq' depends on axioms: [propext, Quot.sound]
+'GeneralNumberFields.DihedralFamily.augmentationCharacter_reflection_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.DihedralFamily.augmentationCharacter_reflection_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.DihedralFamily.scaled_permutation_span_forces_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.DihedralFamily.no_nonzero_permutation_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.DihedralFamily.scaled_augmentation_span_forces_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.DihedralFamily.reflection_conjugates_rotation' depends on axioms: [propext, Quot.sound]
+'GeneralNumberFields.DihedralFamily.map_rotation_eq_one_of_commute' depends on axioms: [propext, Quot.sound]
+'GeneralNumberFields.DihedralFamily.reflection_not_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 24 audited declarations; unexpected axioms: none.

@@ -1,0 +1,10 @@
+import New.GeneralNumberFields.FiniteHeight
+
+#print axioms GeneralNumberFields.FiniteHeight.zero_on_critical_line
+#print axioms GeneralNumberFields.FiniteHeight.strictAntiOn_of_quotient_derivative
+#print axioms GeneralNumberFields.FiniteHeight.derivative_neg_at_positive_height
+#print axioms GeneralNumberFields.FiniteHeight.exists_unique_zero_of_endpoint_signs
+#print axioms GeneralNumberFields.FiniteHeight.positive_of_positive_endpoint
+#print axioms GeneralNumberFields.FiniteHeight.critical_zero_iff
+#print axioms GeneralNumberFields.FiniteHeight.exists_unique_critical_zero
+#print axioms GeneralNumberFields.FiniteHeight.critical_nonzero_of_positive_endpoint

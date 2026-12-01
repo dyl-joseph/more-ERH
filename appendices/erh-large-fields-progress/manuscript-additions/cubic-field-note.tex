@@ -1,0 +1,61 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,url,needspace}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{28,66,105}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\hypersetup{pdftitle={A discriminant -23 cubic target for ERH: partial results and an exact remaining estimate}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\N}{\mathrm N}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Frob}{Frob}
+\setlength{\emergencystretch}{2em}
+\title[A cubic target for ERH]{A discriminant \texorpdfstring{$-23$}{-23} cubic target for ERH:\\partial results and an exact remaining estimate}
+\author{AI-assisted working analysis}
+\date{30 November 2026}
+\begin{document}
+\begin{abstract}
+We focus the proposed extension beyond totally real and CM fields on
+$F=\Q(\alpha)$, where $\alpha^3-\alpha-1=0$. Its new analytic factor is
+the weight-one eta-product $L$-function of level~23. We prove that this
+factor is positive on the positive real axis, identify a precise one-sided
+prime-remainder estimate sufficient for its Riemann hypothesis, and show
+why finite Artin factorizations using the original endpoints cannot supply
+this factor. We examine the leading-term information supplied by the
+Kronecker limit formula and distinguish it from the logarithmic derivative
+needed by the determinant method. No ERH theorem for this cubic is asserted.
+The accompanying Lean code verifies eta-kernel positivity and the explicit
+$S_3$ obstruction, with its analytic identification boundary stated.
+\end{abstract}
+\maketitle
+\noindent This note continues the analysis of the Axiom Math manuscript at
+commit \texttt{529cccf451fb} and Lean repository at \texttt{c578e9b1b80b}.
+It records classical consequences and deductions for a specific research
+target, without claiming novelty for these consequences or approval by
+the original authors. Its statements do not depend on assuming the original
+ERH proof correct, except where an existing RH endpoint is explicitly used.
+\input{sections/cubic-field}
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

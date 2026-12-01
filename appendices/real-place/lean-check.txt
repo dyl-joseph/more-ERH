@@ -1,0 +1,4 @@
+'ERHRealPlace.kleinPermutationRelation' does not depend on any axioms
+'ERHRealPlace.action_comp' depends on axioms: [propext]
+'ERHRealPlace.no_fixed_coordinate' does not depend on any axioms
+'ERHRealPlace.zeroOrderBound' depends on axioms: [propext, Quot.sound]

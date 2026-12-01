@@ -11,3 +11,4 @@ Working research archive on extending Dedekind-zeta Riemann hypothesis results f
 - [Original Lean additions and provenance](appendices/erh-large-fields-progress/lean-changes/README.md).
 
 Contributions and references are attributed in the source notes, manuscript, and upstream notices. The archive preserves intermediate and negative results where useful; later indexed results supersede older notes. Full mathematical arguments are separate from mechanically verified Lean abstractions and finite certificates.
+

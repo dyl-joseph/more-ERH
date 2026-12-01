@@ -1,0 +1,1582 @@
+{
+  "schema_version": 1,
+  "prepared_date": "2026-11-30",
+  "repository": "https://github.com/AxiomMath/erh-totally-real",
+  "base_commit": "c578e9b1b80b7d649bde82eb8f0ff02d176ae301",
+  "scope": "Audited additions for general number fields, actual field constructions, group calculations, and explicitly conditional analytic interfaces. No new global ERH case or complete Lean verification of the Python/theta/Hecke finite-height certificate is asserted.",
+  "counting_rule": "Count distinct newly added declarations named in completed axiom reports. Supporting lemmas and specializations are included; definitions and instances are not counted separately. The existing New.IsPolar.landau dependency report is excluded from new-declaration totals.",
+  "totals": {
+    "earlier_additions": 47,
+    "continuation_additions": 99,
+    "cumulative_new_audited_declarations": 146,
+    "raw_completed_audit_reports": 147,
+    "existing_dependency_declarations_also_audited": 1,
+    "audited_new_modules": 13
+  },
+  "toolchain": {
+    "specification": "leanprover/lean4:v4.36.0",
+    "completed_log_version": "4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release",
+    "lean_version": "4.36.0",
+    "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "mathlib_revision_checked_in_every_log": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "dependencies": {
+    "source": "lake-manifest.json",
+    "manifest_sha256": "85d7e10409663f92cc924983410f9abfbb6ad6be4d00616d9d465c4e4f61b9a5",
+    "configured_package_pins": [
+      {
+        "name": "mathlib",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/mathlib4",
+        "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "inherited": false
+      },
+      {
+        "name": "dedekind_zeta",
+        "type": "git",
+        "url": "https://github.com/AxiomMath/DedekindZetaZeroFree",
+        "rev": "15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4",
+        "inherited": false
+      },
+      {
+        "name": "FiniteAbelianGlobalReciprocityv2",
+        "type": "path",
+        "dir": ".lake/packages/dedekind_zeta/vendor/class-field-theory",
+        "inherited": true
+      },
+      {
+        "name": "TauCeti",
+        "type": "git",
+        "url": "https://github.com/TauCetiProject/TauCeti.git",
+        "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0",
+        "inherited": true
+      },
+      {
+        "name": "plausible",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/plausible",
+        "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "inherited": true
+      },
+      {
+        "name": "LeanSearchClient",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/LeanSearchClient",
+        "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "inherited": true
+      },
+      {
+        "name": "importGraph",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/import-graph",
+        "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "inherited": true
+      },
+      {
+        "name": "proofwidgets",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/ProofWidgets4",
+        "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "inherited": true
+      },
+      {
+        "name": "aesop",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/aesop",
+        "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "inherited": true
+      },
+      {
+        "name": "Qq",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/quote4",
+        "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "inherited": true
+      },
+      {
+        "name": "batteries",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/batteries",
+        "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "inherited": true
+      },
+      {
+        "name": "Cli",
+        "type": "git",
+        "url": "https://github.com/leanprover/lean4-cli",
+        "rev": "50810f72af7618bee62fe9800dc26e806c188703",
+        "inherited": true
+      }
+    ],
+    "verification_scope": "The independent checkers verify the Lean and Mathlib pins. Configured additional dependencies are recorded for reproducibility; this manifest does not claim a full build of the original ERH project."
+  },
+  "optional_lake_target": {
+    "name": "LargerNumberFields",
+    "roots": [
+      "dihedral_family",
+      "affine_family",
+      "pure_field",
+      "cyclotomic_kummer_field",
+      "signed_kernel",
+      "finite_height"
+    ],
+    "default_targets": [
+      "LiteratureInputs"
+    ],
+    "integration_validation": "TOML parsed successfully and every listed audit-root file exists. Each root has its own completed compile/audit log. No fresh combined Lake build is claimed."
+  },
+  "modules": [
+    {
+      "module": "New.GeneralNumberFields.Criticality",
+      "source": "lean/New/GeneralNumberFields/Criticality.lean",
+      "source_sha256": "d440712b5090d7e44118dda560ef11024bf144595351cefd0abcdc224a964c82",
+      "phase": "earlier",
+      "checker": "scripts/check_general_number_fields_core.py",
+      "audit_log": "docs/general-number-fields-core-check.txt",
+      "audited_new_declaration_count": 7,
+      "declarations": [
+        {
+          "declaration": "GeneralNumberFields.Criticality.not_complexCriticalInteger",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.Criticality.not_shifted_complexCriticalInteger",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.Criticality.realCriticalInteger_even_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.Criticality.realCriticalInteger_odd_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.Criticality.not_mixedRealCriticalInteger",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.Criticality.not_archimedeanCriticalInteger_of_complexPlace",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.Criticality.not_archimedeanCriticalInteger_of_mixedParity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "New.GeneralNumberFields.Transfer",
+      "source": "lean/New/GeneralNumberFields/Transfer.lean",
+      "source_sha256": "dee8b5304bba2ee20355cd71a06781379464849541f9d204cdf849f89d95b4e2",
+      "phase": "earlier",
+      "checker": "scripts/check_general_number_fields_core.py",
+      "audit_log": "docs/general-number-fields-core-check.txt",
+      "audited_new_declaration_count": 6,
+      "declarations": [
+        {
+          "declaration": "GeneralNumberFields.zeroFreeOn_of_factorization",
+          "axioms": []
+        },
+        {
+          "declaration": "GeneralNumberFields.zeroFreeOn_of_punctured_factorization",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.zeroFreeOn_mul",
+          "axioms": []
+        },
+        {
+          "declaration": "GeneralNumberFields.zeroFreeOn_prod",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.zeroFreeOn_of_cross_product",
+          "axioms": []
+        },
+        {
+          "declaration": "GeneralNumberFields.zeroFreeOn_of_product_certificate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "New.GeneralNumberFields.ErrorBudget",
+      "source": "lean/New/GeneralNumberFields/ErrorBudget.lean",
+      "source_sha256": "6c59d951c67fc418524100d52534a46dc8f44f09309d52207d472b8f6d9c3089",
+      "phase": "earlier",
+      "checker": "scripts/check_general_number_fields_core.py",
+      "audit_log": "docs/general-number-fields-core-check.txt",
+      "audited_new_declaration_count": 2,
+      "declarations": [
+        {
+          "declaration": "GeneralNumberFields.determinant_error_budget",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.determinant_residual_le",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "New.GeneralNumberFields.NormBound",
+      "source": "lean/New/GeneralNumberFields/NormBound.lean",
+      "source_sha256": "64899ee1ad890ac465122f5144b7bff920e799c45cff8b1f7b26d6c964dd8d16",
+      "phase": "earlier",
+      "checker": "scripts/check_general_number_fields_core.py",
+      "audit_log": "docs/general-number-fields-core-check.txt",
+      "audited_new_declaration_count": 5,
+      "declarations": [
+        {
+          "declaration": "GeneralNumberFields.NormBound.one_le_abs_norm_of_integral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.NormBound.denominator_cleared_abs_norm",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.NormBound.abs_norm_eq_prod_embeddings",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.NormBound.denominator_cleared_prod_embeddings",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.NormBound.denominator_cleared_log_sum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "New.GeneralNumberFields.S3Obstruction",
+      "source": "lean/New/GeneralNumberFields/S3Obstruction.lean",
+      "source_sha256": "0b6955994f4825f0e9b14ad2b77ad871c06e2bde82aff40ff04656959b97a1ea",
+      "phase": "earlier",
+      "checker": "scripts/check_general_number_fields_core.py",
+      "audit_log": "docs/general-number-fields-core-check.txt",
+      "audited_new_declaration_count": 17,
+      "declarations": [
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.fixedPointCount_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.fixedPointCount_transposition",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.fixedPointCount_threeCycle",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.permutationCharacter_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.permutationCharacter_transposition",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.permutationCharacter_threeCycle",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.signCharacter_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.signCharacter_transposition",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.signCharacter_threeCycle",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.scaled_permutation_span_forces_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.no_nonzero_permutation_span",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.scaled_standard_span_forces_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.transposition_sq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.threeCycle_cube",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.conjugation_reverses_threeCycle",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.transposition_not_commute_threeCycle",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.S3Obstruction.map_threeCycle_eq_one_of_commute",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "New.GeneralNumberFields.EtaPositivity",
+      "source": "lean/New/GeneralNumberFields/EtaPositivity.lean",
+      "source_sha256": "989ad23f7e1afb1bbb222fe772359165e47b879af1cc3a5c514086e0a10d8462",
+      "phase": "earlier",
+      "checker": "scripts/check_general_number_fields_core.py",
+      "audit_log": "docs/general-number-fields-core-check.txt",
+      "audited_new_declaration_count": 7,
+      "declarations": [
+        {
+          "declaration": "GeneralNumberFields.EtaPositivity.eta_imaginary_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.EtaPositivity.etaReal_nonneg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.EtaPositivity.etaReal_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.EtaPositivity.level23Kernel_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.EtaPositivity.level23Kernel_eq_eta_product",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.EtaPositivity.realMellin_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.EtaPositivity.realMellin_ne_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "New.GeneralNumberFields.ConditionalLandau",
+      "source": "lean/New/GeneralNumberFields/ConditionalLandau.lean",
+      "source_sha256": "31f6aa100fac88fb1dff3218d2fabb03d992796d2ddc29af3ef5746937c09946",
+      "phase": "earlier",
+      "checker": "scripts/check_conditional_landau.py",
+      "audit_log": "docs/conditional-landau-check.txt",
+      "audited_new_declaration_count": 3,
+      "declarations": [
+        {
+          "declaration": "GeneralNumberFields.ConditionalLandau.zero_count_eq_zero_of_polar_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.ConditionalLandau.nonvanishing_of_polar_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.ConditionalLandau.nonvanishing_right_half_of_polar_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "New.GeneralNumberFields.DihedralFamily",
+      "source": "lean/New/GeneralNumberFields/DihedralFamily.lean",
+      "source_sha256": "e627e48a035757f4f35c277d233883f9cbdda8cd79cdc044cd583836ba3559e0",
+      "phase": "continuation",
+      "checker": "scripts/check_dihedral_family.py",
+      "audit_log": "docs/dihedral-family-check.txt",
+      "audited_new_declaration_count": 24,
+      "declarations": [
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.vertexAction_rotation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.vertexAction_reflection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.orientation_rotation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.orientation_reflection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.fixedPointCount_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.fixedPointCount_rotation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.doubling_bijective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.fixedPointCount_reflection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.permutationCharacter_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.permutationCharacter_rotation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.permutationCharacter_reflection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.augmentationCharacter_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.augmentationCharacter_rotation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.augmentationCharacter_reflection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.augmentationCharacter_rotation_pow",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.reflection_sq",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.augmentationCharacter_reflection_even",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.augmentationCharacter_reflection_odd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.scaled_permutation_span_forces_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.no_nonzero_permutation_span",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.scaled_augmentation_span_forces_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.reflection_conjugates_rotation",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.map_rotation_eq_one_of_commute",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.DihedralFamily.reflection_not_central",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "New.GeneralNumberFields.AffineFamily",
+      "source": "lean/New/GeneralNumberFields/AffineFamily.lean",
+      "source_sha256": "06d5cf32b1424cf645826a1c7f90d29be40d191329bdace2031d4595e899d602",
+      "phase": "continuation",
+      "checker": "scripts/check_affine_family.py",
+      "audit_log": "docs/affine-family-check.txt",
+      "audited_new_declaration_count": 26,
+      "declarations": [
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.affine_formula",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.slope_ne_zero",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.translation_apply",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.translation_linear",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.slope_translation",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.intercept_translation",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.affine_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.intercept_affine",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.slope_affine",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.nat_card_affine_group",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.nat_card_affine_zmod",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.reflection_apply",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.reflection_sq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.reflection_conjugates_translation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.reflection_not_commute_translation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.fixedPointCount_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.fixedPointCount_translation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.fixedPointCount_slope_ne_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.permutationCharacter_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.permutationCharacter_translation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.permutationCharacter_slope_ne_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.augmentationCharacter_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.augmentationCharacter_translation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.augmentationCharacter_slope_ne_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.scaled_permutation_linear_factor_forces_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.AffineFamily.scaled_augmentation_linear_factor_forces_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "New.GeneralNumberFields.PureField",
+      "source": "lean/New/GeneralNumberFields/PureField.lean",
+      "source_sha256": "ce1484c9ac0ac232c7f0513d7cfaa7608dcc515d23f207daffd8bfae2d1a4763",
+      "phase": "continuation",
+      "checker": "scripts/check_pure_field.py",
+      "audit_log": "docs/pure-field-check.txt",
+      "audited_new_declaration_count": 17,
+      "declarations": [
+        {
+          "declaration": "GeneralNumberFields.PureField.rat_pow_ne_two",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.definingPolynomial_irreducible",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.root_pow",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.field_degree",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.is_number_field",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.positiveRealRoot_pow",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.realEmbedding_unique",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.nrRealPlaces_eq_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.nrComplexPlaces_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.not_totally_real",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.not_totally_complex",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.not_cm",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.field_degree_101",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.signature_101",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.field_degree_1009",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.signature_1009",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.PureField.arbitrarily_large_nonCM_fields",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "New.GeneralNumberFields.CyclotomicKummerField",
+      "source": "lean/New/GeneralNumberFields/CyclotomicKummerField.lean",
+      "source_sha256": "960ff0e9350e3b90fc3b1a4a1ecdf3d9e9dc849ac6854d78d3464fdf842694c3",
+      "phase": "continuation",
+      "checker": "scripts/check_cyclotomic_kummer_field.py",
+      "audit_log": "docs/cyclotomic-kummer-field-check.txt",
+      "audited_new_declaration_count": 18,
+      "declarations": [
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.pow_ne_two_of_degree_not_dvd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.base_degree",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.definingPolynomial_irreducible",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.relative_degree",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.absolute_degree",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.absolute_degree_101",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.absolute_degree_1009",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.relative_splitting",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.product_splitting",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.root_pow",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.absolute_splitting",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.galois_over_rat",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.galois_group_card",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.nrRealPlaces_eq_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.signature",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.signature_1009",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.not_cm_of_root_pow",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.CyclotomicKummerField.not_cm",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "New.GeneralNumberFields.SignedKernel",
+      "source": "lean/New/GeneralNumberFields/SignedKernel.lean",
+      "source_sha256": "721bdf4a83de4b026c9b36d970f5e13a91040ebaceb0924158d7f83abe1cfe58",
+      "phase": "continuation",
+      "checker": "scripts/check_signed_kernel.py",
+      "audit_log": "docs/signed-kernel-check.txt",
+      "audited_new_declaration_count": 6,
+      "declarations": [
+        {
+          "declaration": "GeneralNumberFields.SignedKernel.min_mul_le_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.SignedKernel.min_mul_le_re_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.SignedKernel.integral_pos_of_envelope",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.SignedKernel.integral_ne_zero_of_re_lower",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.SignedKernel.cosh_strip_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.SignedKernel.real_kernel_envelope",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "New.GeneralNumberFields.FiniteHeight",
+      "source": "lean/New/GeneralNumberFields/FiniteHeight.lean",
+      "source_sha256": "362bd794450f44c6c93b39b9436df8a752920ccc933181c4f3f0534c7aefac24",
+      "phase": "continuation",
+      "checker": "scripts/check_finite_height.py",
+      "audit_log": "docs/finite-height-check.txt",
+      "audited_new_declaration_count": 8,
+      "declarations": [
+        {
+          "declaration": "GeneralNumberFields.FiniteHeight.zero_on_critical_line",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.FiniteHeight.strictAntiOn_of_quotient_derivative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.FiniteHeight.derivative_neg_at_positive_height",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.FiniteHeight.exists_unique_zero_of_endpoint_signs",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.FiniteHeight.positive_of_positive_endpoint",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.FiniteHeight.critical_zero_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.FiniteHeight.exists_unique_critical_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "GeneralNumberFields.FiniteHeight.critical_nonzero_of_positive_endpoint",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "checkers": [
+    {
+      "checker": "scripts/check_general_number_fields_core.py",
+      "checker_sha256": "aeb78569949d3d092659a6f9bfa25f1b20270a967c19d2583b70cd2a908772e0",
+      "audit_root": "general_number_fields_core.lean",
+      "audit_root_sha256": "94b09f3bc19b6be6213343288778bb0e7d79c6fb081e01547373c21db192780f",
+      "log": "docs/general-number-fields-core-check.txt",
+      "log_sha256": "e663a054ce8bfb1c4deaf335d2cf7d3aba9ae50e10825d1ddd1fb9a231a5b980",
+      "phase": "earlier",
+      "raw_audit_report_count": 44,
+      "audited_new_declaration_count": 44,
+      "counts_by_module": {
+        "Criticality": 7,
+        "Transfer": 6,
+        "ErrorBudget": 2,
+        "NormBound": 5,
+        "S3Obstruction": 17,
+        "EtaPositivity": 7
+      },
+      "existing_dependency_audits_excluded_from_new_count": [],
+      "standard_axioms_only": true,
+      "verification_status": "completed compile and independent axiom audit recorded in log",
+      "note": "Completed independent checker log."
+    },
+    {
+      "checker": "scripts/check_conditional_landau.py",
+      "checker_sha256": "94070318e46926486a5706ce12471d04c500ac07e49ba33acc04eb0614b6c663",
+      "audit_root": "conditional_landau.lean",
+      "audit_root_sha256": "a6e5d16dfe22df568d381f09454b18f70fbeb5a55750fee870f604651536c2b6",
+      "log": "docs/conditional-landau-check.txt",
+      "log_sha256": "7683b9b7d32136cf5dbc32537d1ce4906316af405df0b70f8f2706264f39f099",
+      "phase": "earlier",
+      "raw_audit_report_count": 4,
+      "audited_new_declaration_count": 3,
+      "counts_by_module": {
+        "ConditionalLandau": 3
+      },
+      "existing_dependency_audits_excluded_from_new_count": [
+        {
+          "declaration": "New.IsPolar.landau",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "standard_axioms_only": true,
+      "verification_status": "completed compile and independent axiom audit recorded in log",
+      "note": "Combined completed dependency-source compilation and final audit; an interrupted optional rebuild is explicitly excluded in the log."
+    },
+    {
+      "checker": "scripts/check_dihedral_family.py",
+      "checker_sha256": "34cadf10fd1ec045abde7d07c6f1e7a0f761981fce4163cd6baef02e05611469",
+      "audit_root": "dihedral_family.lean",
+      "audit_root_sha256": "7240c7829ea052694f25c6e7df915202a42ce0b8154ef558db2a167bbee8dd5f",
+      "log": "docs/dihedral-family-check.txt",
+      "log_sha256": "5353ea5dbb5b2c57021538e0b019c7550135103b0f39aae8e97c138108bc2900",
+      "phase": "continuation",
+      "raw_audit_report_count": 24,
+      "audited_new_declaration_count": 24,
+      "counts_by_module": {
+        "DihedralFamily": 24
+      },
+      "existing_dependency_audits_excluded_from_new_count": [],
+      "standard_axioms_only": true,
+      "verification_status": "completed compile and independent axiom audit recorded in log",
+      "note": "Completed independent checker log."
+    },
+    {
+      "checker": "scripts/check_affine_family.py",
+      "checker_sha256": "1bb7d7a6bdfb257306cd0228bab282329317a60c88944da6f22e23fcf4439598",
+      "audit_root": "affine_family.lean",
+      "audit_root_sha256": "9fafd8cd5d2256f07b60244ec9c45d8205a7934f8daead441afdcfa29bc6d841",
+      "log": "docs/affine-family-check.txt",
+      "log_sha256": "4d1d0b26fd38252cc072a065319dcbafde6a84a55b3b0992429540a36d090b89",
+      "phase": "continuation",
+      "raw_audit_report_count": 26,
+      "audited_new_declaration_count": 26,
+      "counts_by_module": {
+        "AffineFamily": 26
+      },
+      "existing_dependency_audits_excluded_from_new_count": [],
+      "standard_axioms_only": true,
+      "verification_status": "completed compile and independent axiom audit recorded in log",
+      "note": "Completed independent checker log."
+    },
+    {
+      "checker": "scripts/check_pure_field.py",
+      "checker_sha256": "f73cc829bae9bfd61399b74a379626840a3b94dc38ba79fdbfd01e90412732b7",
+      "audit_root": "pure_field.lean",
+      "audit_root_sha256": "af3f5814bfe17b5ce9d3330ffec72fcec582e18ccf12d5cdf59f0a52eba24c0a",
+      "log": "docs/pure-field-check.txt",
+      "log_sha256": "537bacbb3891d6cde77e078a6f833579f16c677e3cf987b0f4ad8aa2094c9877",
+      "phase": "continuation",
+      "raw_audit_report_count": 17,
+      "audited_new_declaration_count": 17,
+      "counts_by_module": {
+        "PureField": 17
+      },
+      "existing_dependency_audits_excluded_from_new_count": [],
+      "standard_axioms_only": true,
+      "verification_status": "completed compile and independent axiom audit recorded in log",
+      "note": "Completed independent checker log."
+    },
+    {
+      "checker": "scripts/check_cyclotomic_kummer_field.py",
+      "checker_sha256": "eeb7c25749a52fca1603cc496c1cd45250917f0867e43e81790f421eb8618797",
+      "audit_root": "cyclotomic_kummer_field.lean",
+      "audit_root_sha256": "5bde2061785a511e360e1b6b5c8c47483014f0c545ce702330e34f9cd1dbefc1",
+      "log": "docs/cyclotomic-kummer-field-check.txt",
+      "log_sha256": "a24f4aa6d1426c4346739c305913f823d67a8c7966eebfad2260260fb711780a",
+      "phase": "continuation",
+      "raw_audit_report_count": 18,
+      "audited_new_declaration_count": 18,
+      "counts_by_module": {
+        "CyclotomicKummerField": 18
+      },
+      "existing_dependency_audits_excluded_from_new_count": [],
+      "standard_axioms_only": true,
+      "verification_status": "completed compile and independent axiom audit recorded in log",
+      "note": "Completed independent checker log."
+    },
+    {
+      "checker": "scripts/check_signed_kernel.py",
+      "checker_sha256": "848df429b06304ac86756108b2b92a1e1e1a29a5232e8baa6393451c3a2f0407",
+      "audit_root": "signed_kernel.lean",
+      "audit_root_sha256": "02ec47807d9afafc83fd3940d73f69ac40237be33c8082a99cf49c7e8aa3b628",
+      "log": "docs/signed-kernel-check.txt",
+      "log_sha256": "cd7be768673d799f1767a12dc21f051eddc7dff73a8d154e5e47532b14da2c67",
+      "phase": "continuation",
+      "raw_audit_report_count": 6,
+      "audited_new_declaration_count": 6,
+      "counts_by_module": {
+        "SignedKernel": 6
+      },
+      "existing_dependency_audits_excluded_from_new_count": [],
+      "standard_axioms_only": true,
+      "verification_status": "completed compile and independent axiom audit recorded in log",
+      "note": "Completed independent checker log."
+    },
+    {
+      "checker": "scripts/check_finite_height.py",
+      "checker_sha256": "5f88fb2bb649b53e51d6bf372867d4bc5c119f8c044ff20429ac23e7400dfde8",
+      "audit_root": "finite_height.lean",
+      "audit_root_sha256": "dcc5116781ade59221d75f641d838e01c2d99a35283d32a0a8c623564aab2218",
+      "log": "docs/finite-height-check.txt",
+      "log_sha256": "988ef6a4e0a341ceacc6773ed11f5c98d3fdf79fa1cb85ee105acd627a36e63f",
+      "phase": "continuation",
+      "raw_audit_report_count": 8,
+      "audited_new_declaration_count": 8,
+      "counts_by_module": {
+        "FiniteHeight": 8
+      },
+      "existing_dependency_audits_excluded_from_new_count": [],
+      "standard_axioms_only": true,
+      "verification_status": "completed compile and independent axiom audit recorded in log",
+      "note": "Completed independent checker log."
+    }
+  ],
+  "file_hash_note": "SHA-256 values identify the current packaged sources, audit roots, checker scripts, and completed logs. Counts and axioms were extracted from those logs and matched against each audit root."
+}

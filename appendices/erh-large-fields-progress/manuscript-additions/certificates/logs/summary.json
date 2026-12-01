@@ -1,0 +1,110 @@
+{
+  "status": "passed",
+  "all_passed": true,
+  "python_version": "3.12.14",
+  "mathematical_arithmetic": "Python integers with outward interval rounding; elapsed times are metadata only.",
+  "theory_boundary": "Finite checks and analytic certificates use the classical arithmetic/theta identifications and error proofs in the manuscript; these computations are not a complete Lean formalization or a global ERH proof.",
+  "checks": [
+    {
+      "script": "certificates/arithmetic.py",
+      "script_sha256": "c07472748cc43c50afd3beb50573e4c76b8cce7a2610e50038b3d48ca472d326",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_seconds": 0.03,
+      "log": "certificates/logs/arithmetic.log",
+      "artifact": "certificates/arithmetic.json",
+      "artifact_sha256": "8129d6fc606620c8ccffe2ef0af975e44d11096fbc8df1d50cabf9ed334090ec"
+    },
+    {
+      "script": "certificates/intervals.py",
+      "script_sha256": "6503b3025b34fc12ecbc33d95482be5111d1f448c26b6e2bd272de2b901de526",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_seconds": 0.058,
+      "log": "certificates/logs/intervals.log",
+      "artifact": "certificates/intervals.json",
+      "artifact_sha256": "6d3e5907b1e6befcaab3d466b97db9b5d8756c53ef572caa31710df5ff4d2426"
+    },
+    {
+      "script": "certificates/real_axis.py",
+      "script_sha256": "0ebebcad074a434e4808ea0c58c8db3b11dc29ed540757373cea0dd8e51752da",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_seconds": 19.208,
+      "log": "certificates/logs/real_axis.log",
+      "artifact": "certificates/real_axis.json",
+      "artifact_sha256": "3aa24f662b3f028d2d2232c6a0503fb13a93f627264140b2a29432f1f1a06dca"
+    },
+    {
+      "script": "certificates/rectangle.py",
+      "script_sha256": "3828bd2fd389545c5fa0031204821f194f7ea67b1be05d0bf78530f80a0b31f9",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_seconds": 60.114,
+      "log": "certificates/logs/rectangle.log",
+      "artifact": "certificates/rectangle.json",
+      "artifact_sha256": "c8716f8b8e71e6c3dba55fd547b2006eefff50196a6edb7f070f75af1246538a"
+    },
+    {
+      "script": "certificates/quadratic.py",
+      "script_sha256": "54b5622acb7af7f791ab9f3633a1b105a00be0e9f963c0da09e1e9ae950b04e5",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_seconds": 0.054,
+      "log": "certificates/logs/quadratic.log",
+      "artifact": "certificates/quadratic.json",
+      "artifact_sha256": "42bc7ef7e9d910ad1598c7418a3518b23652acb95ebd962f35651133b2bcc555"
+    },
+    {
+      "script": "certificates/finite_height.py",
+      "script_sha256": "e58751825d8c61c8e134179d0bedfb9edff234b4d88c43918154a0a27cfc5938",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_seconds": 32.33,
+      "log": "certificates/logs/finite_height.log",
+      "artifact": "certificates/finite_height.json",
+      "artifact_sha256": "21a652510d919b69da0fa0271ce90532cd6c54b2e6acdc59972c62be532c913d"
+    },
+    {
+      "script": "certificates/quadratic_half.py",
+      "script_sha256": "66c801a29b3a4ee657de9f0207c94851da5bf96f61a4b8ddc978fc4997658f89",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_seconds": 1.474,
+      "log": "certificates/logs/quadratic_half.log",
+      "artifact": "certificates/quadratic_half.json",
+      "artifact_sha256": "6a55f53cb7c0cbfcc191b11493bd0944fb6a5f451e0dda8db4d7f6794de76deb"
+    },
+    {
+      "script": "certificates/zero_brackets.py",
+      "script_sha256": "acf113bf8a5f70f4c0f1207c2fd4cf982327a36aae68102884b2c8573d3213ad",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_seconds": 24.835,
+      "log": "certificates/logs/zero_brackets.log",
+      "artifact": "certificates/zero_brackets.json",
+      "artifact_sha256": "357ec8902501e248e390da24f2242d3f6941ce8f65d80b248a2d06c018c6966a"
+    },
+    {
+      "script": "scripts/check_large_kummer.py",
+      "script_sha256": "608c205da9393508c2ddd8e9aa3e248d9783b61ce83c1af4c913191173592937",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_seconds": 0.307,
+      "log": "certificates/logs/check_large_kummer.log",
+      "artifact": "large-kummer-checks.json",
+      "artifact_sha256": "83884990bad544bba6eae510a76f20e190226fbe7f0f4bf56fce1830a872a22d"
+    },
+    {
+      "script": "scripts/check_cubic_cyclotomic.py",
+      "script_sha256": "612eb6333ccbe236fd3ba0fa4beecafd28d89e1ac574d5b83eb6870db97cdd8a",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_seconds": 0.032,
+      "log": "certificates/logs/check_cubic_cyclotomic.log",
+      "artifact": "cubic-cyclotomic-checks.json",
+      "artifact_sha256": "c17e1b1693d370f21401ef4a497c7bea27ce3ab8f387c38a5111da7b2c2fda0b"
+    }
+  ],
+  "elapsed_seconds": 138.46
+}

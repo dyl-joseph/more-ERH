@@ -1,0 +1,40 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib revision: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Checking lean/New/GeneralNumberFields/PureField.lean
+Checking lean/New/GeneralNumberFields/CyclotomicKummerField.lean
+Checking independent axiom audit
+'GeneralNumberFields.CyclotomicKummerField.pow_ne_two_of_degree_not_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.base_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.definingPolynomial_irreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.relative_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.absolute_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.absolute_degree_101' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.absolute_degree_1009' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.relative_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.product_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.root_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.absolute_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.galois_over_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.galois_group_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.nrRealPlaces_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.signature_1009' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.not_cm_of_root_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.CyclotomicKummerField.not_cm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 18 audited declarations; unexpected axioms: none.

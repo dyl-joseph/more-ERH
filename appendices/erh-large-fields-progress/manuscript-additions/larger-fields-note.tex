@@ -1,0 +1,72 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,url,needspace,graphicx,float}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{28,66,105}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\hypersetup{pdftitle={Beyond the cubic: large non-CM fields, certified regions, and remaining ERH estimates}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\N}{\mathrm N}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Frob}{Frob}
+\setlength{\emergencystretch}{2em}
+\title[Large non-CM fields and ERH]{Beyond the cubic:\\large non-CM fields, certified regions,\\and remaining ERH estimates}
+\author{AI-assisted working analysis}
+\date{30 November 2026}
+\begin{document}
+\begin{abstract}
+We investigate three families beyond totally real and CM fields.
+For imaginary quadratic discriminant $-5879$, exact integer interval
+certificates verify RH through height $1/2$ for a degree-$101$ field
+and its degree-$202$ normal closure. Eight distinct positive-height
+zeros are simple in the first field and double in the second. The proof
+uses signed theta kernels and a uniform imaginary-part inequality;
+pointwise kernel positivity is disproved by a separate certificate.
+A refined certificate extends the bound to $3/5$ with twelve
+positive-height zero locations, and covers five further class-field
+pairs, four of them with two real embeddings in the reflection-fixed
+field.
+Elliptic units give an explicit nonzero logarithm determinant and an
+exact unit-subgroup index. Pure prime-degree fields yield affine normal
+closures in unbounded degrees, including degree $1\,017\,072$, with
+one additional entire Artin factor. A cyclotomic tower over a complex
+cubic gives degrees $3\,090\,903$ and $6\,181\,806$ and is covered
+by the integral Stark results of a recent preprint. Lean verifies the
+actual pure and Kummer fields, their degrees, signatures, splitting-field
+and non-CM properties, finite group actions, and conditional analytic
+comparison lemmas. A common one-sided prime-ideal criterion identifies
+the unproved global estimate. No global ERH theorem for a new field
+is claimed.
+\end{abstract}
+\maketitle
+\noindent This continuation accompanies local changes to the Axiom Math
+manuscript at commit \texttt{529cccf451fb} and Lean repository at
+\texttt{c578e9b1b80b}. Classical facts and their deductions are identified
+as such; novelty and endorsement by the original authors are not claimed.
+The results below do not presume the original ERH proof correct, except
+where a base-field RH statement is explicitly used as a hypothesis.
+\input{sections/larger-fields}
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

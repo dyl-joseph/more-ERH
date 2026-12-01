@@ -1,0 +1,51 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib revision: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Checking lean/New/GeneralNumberFields/AffineFamily.lean
+Checking independent axiom audit
+'GeneralNumberFields.AffineFamily.affine_formula' depends on axioms: [propext, Quot.sound]
+'GeneralNumberFields.AffineFamily.slope_ne_zero' depends on axioms: [propext, Quot.sound]
+'GeneralNumberFields.AffineFamily.translation_apply' depends on axioms: [propext, Quot.sound]
+'GeneralNumberFields.AffineFamily.translation_linear' depends on axioms: [propext, Quot.sound]
+'GeneralNumberFields.AffineFamily.slope_translation' depends on axioms: [propext, Quot.sound]
+'GeneralNumberFields.AffineFamily.intercept_translation' depends on axioms: [propext, Quot.sound]
+'GeneralNumberFields.AffineFamily.affine_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.AffineFamily.intercept_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.AffineFamily.slope_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.AffineFamily.nat_card_affine_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.AffineFamily.nat_card_affine_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.AffineFamily.reflection_apply' depends on axioms: [propext, Quot.sound]
+'GeneralNumberFields.AffineFamily.reflection_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.AffineFamily.reflection_conjugates_translation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.AffineFamily.reflection_not_commute_translation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.AffineFamily.fixedPointCount_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.AffineFamily.fixedPointCount_translation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.AffineFamily.fixedPointCount_slope_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.AffineFamily.permutationCharacter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.AffineFamily.permutationCharacter_translation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.AffineFamily.permutationCharacter_slope_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.AffineFamily.augmentationCharacter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.AffineFamily.augmentationCharacter_translation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.AffineFamily.augmentationCharacter_slope_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.AffineFamily.scaled_permutation_linear_factor_forces_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.AffineFamily.scaled_augmentation_linear_factor_forces_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Verified 26 audited declarations; unexpected axioms: none.

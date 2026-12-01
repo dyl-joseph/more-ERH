@@ -1,0 +1,87 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib revision: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Checking lean/New/GeneralNumberFields/Criticality.lean
+Checking lean/New/GeneralNumberFields/Transfer.lean
+Checking lean/New/GeneralNumberFields/ErrorBudget.lean
+Checking lean/New/GeneralNumberFields/NormBound.lean
+Checking lean/New/GeneralNumberFields/S3Obstruction.lean
+Checking lean/New/GeneralNumberFields/EtaPositivity.lean
+Checking independent axiom audit
+'GeneralNumberFields.Criticality.not_complexCriticalInteger' depends on axioms: [propext, Quot.sound]
+'GeneralNumberFields.Criticality.not_shifted_complexCriticalInteger' depends on axioms: [propext, Quot.sound]
+'GeneralNumberFields.Criticality.realCriticalInteger_even_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.Criticality.realCriticalInteger_odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.Criticality.not_mixedRealCriticalInteger' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.Criticality.not_archimedeanCriticalInteger_of_complexPlace' depends on axioms: [propext,
+ Quot.sound]
+'GeneralNumberFields.Criticality.not_archimedeanCriticalInteger_of_mixedParity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.zeroFreeOn_of_factorization' does not depend on any axioms
+'GeneralNumberFields.zeroFreeOn_of_punctured_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.zeroFreeOn_mul' does not depend on any axioms
+'GeneralNumberFields.zeroFreeOn_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.zeroFreeOn_of_cross_product' does not depend on any axioms
+'GeneralNumberFields.zeroFreeOn_of_product_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.determinant_error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.determinant_residual_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.NormBound.one_le_abs_norm_of_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.NormBound.denominator_cleared_abs_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.NormBound.abs_norm_eq_prod_embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.NormBound.denominator_cleared_prod_embeddings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.NormBound.denominator_cleared_log_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.S3Obstruction.fixedPointCount_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.S3Obstruction.fixedPointCount_transposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.S3Obstruction.fixedPointCount_threeCycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.S3Obstruction.permutationCharacter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.S3Obstruction.permutationCharacter_transposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.S3Obstruction.permutationCharacter_threeCycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.S3Obstruction.signCharacter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.S3Obstruction.signCharacter_transposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.S3Obstruction.signCharacter_threeCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.S3Obstruction.scaled_permutation_span_forces_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.S3Obstruction.no_nonzero_permutation_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.S3Obstruction.scaled_standard_span_forces_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.S3Obstruction.transposition_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.S3Obstruction.threeCycle_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.S3Obstruction.conjugation_reverses_threeCycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.S3Obstruction.transposition_not_commute_threeCycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.S3Obstruction.map_threeCycle_eq_one_of_commute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.EtaPositivity.eta_imaginary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.EtaPositivity.etaReal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.EtaPositivity.etaReal_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.EtaPositivity.level23Kernel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.EtaPositivity.level23Kernel_eq_eta_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.EtaPositivity.realMellin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.EtaPositivity.realMellin_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 44 audited declarations; unexpected axioms: none.

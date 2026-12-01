@@ -1,0 +1,25 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib revision: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Checking lean/New/GeneralNumberFields/FiniteHeight.lean
+Checking independent axiom audit
+'GeneralNumberFields.FiniteHeight.zero_on_critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.FiniteHeight.strictAntiOn_of_quotient_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.FiniteHeight.derivative_neg_at_positive_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.FiniteHeight.exists_unique_zero_of_endpoint_signs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.FiniteHeight.positive_of_positive_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.FiniteHeight.critical_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.FiniteHeight.exists_unique_critical_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.FiniteHeight.critical_nonzero_of_positive_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Verified 8 audited declarations; unexpected axioms: none.

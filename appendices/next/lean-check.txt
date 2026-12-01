@@ -1,0 +1,4 @@
+'ERHPrimeLifts.liftedDegree' depends on axioms: [propext, Quot.sound]
+'ERHPrimeLifts.relativeUnitRankDifference' depends on axioms: [propext, Quot.sound]
+'ERHPrimeLifts.summedBaseContribution' depends on axioms: [propext, Quot.sound]
+'ERHPrimeLifts.everyLiftInherits' depends on axioms: [propext, Quot.sound]

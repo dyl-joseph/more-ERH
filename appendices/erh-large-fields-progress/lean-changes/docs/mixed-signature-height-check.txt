@@ -1,0 +1,13 @@
+Lean 4.36.0; lake build MixedSignatureHeightReview passed.
+'GeneralNumberFields.MixedSignatureHeight.rhThrough_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.MixedSignatureHeight.rhThrough_of_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.MixedSignatureHeight.rhThrough_class_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.MixedSignatureHeight.rhThrough_factorization_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.MixedSignatureHeight.rhThrough_pair_of_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.MixedSignatureHeight.sincLowerSquared_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.MixedSignatureHeight.sincLower_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.MixedSignatureHeight.sincLower_le_sin_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.MixedSignatureHeight.sinc_positive_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.MixedSignatureHeight.sincLower_le_sincWithOrigin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.MixedSignatureHeight.reduced_form_a_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.MixedSignatureHeight.reduced_form_counts' depends on axioms: [propext]

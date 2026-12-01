@@ -1,0 +1,92 @@
+{
+  "status": "exact integer arithmetic; no global zero statement",
+  "cubic_polynomial": "X^3-X-1",
+  "cubic_discriminant": -23,
+  "cyclotomic_prime": 101,
+  "cubic_roots_mod_101": [
+    20,
+    89,
+    93
+  ],
+  "23_to_100_mod_101_squared": 3132,
+  "valuation_of_23_to_100_minus_1_at_101": 1,
+  "levels": [
+    {
+      "n": 0,
+      "degree_real_cyclotomic_base": 1,
+      "degree_E": 3,
+      "signature_E": [
+        1,
+        1
+      ],
+      "degree_H": 6,
+      "signature_H": [
+        0,
+        3
+      ],
+      "odd_and_prime_to_three_relative_degree": true
+    },
+    {
+      "n": 1,
+      "degree_real_cyclotomic_base": 101,
+      "degree_E": 303,
+      "signature_E": [
+        101,
+        101
+      ],
+      "degree_H": 606,
+      "signature_H": [
+        0,
+        303
+      ],
+      "odd_and_prime_to_three_relative_degree": true
+    },
+    {
+      "n": 2,
+      "degree_real_cyclotomic_base": 10201,
+      "degree_E": 30603,
+      "signature_E": [
+        10201,
+        10201
+      ],
+      "degree_H": 61206,
+      "signature_H": [
+        0,
+        30603
+      ],
+      "odd_and_prime_to_three_relative_degree": true
+    },
+    {
+      "n": 3,
+      "degree_real_cyclotomic_base": 1030301,
+      "degree_E": 3090903,
+      "signature_E": [
+        1030301,
+        1030301
+      ],
+      "degree_H": 6181806,
+      "signature_H": [
+        0,
+        3090903
+      ],
+      "odd_and_prime_to_three_relative_degree": true
+    },
+    {
+      "n": 4,
+      "degree_real_cyclotomic_base": 104060401,
+      "degree_E": 312181203,
+      "signature_E": [
+        104060401,
+        104060401
+      ],
+      "degree_H": 624362406,
+      "signature_H": [
+        0,
+        312181203
+      ],
+      "odd_and_prime_to_three_relative_degree": true
+    }
+  ],
+  "external_result": "Robin Zhang, arXiv:2611.33349v1 (24 November 2026), Theorems A, B, E; not proved by this script.",
+  "theory_boundary": "The field degrees use coprime-degree disjointness. The pro-101 generation assertion uses the usual odd-prime cyclotomic logarithm or binomial lifting argument. The cited Stark and Iwasawa theorems are not computationally certified here."
+}

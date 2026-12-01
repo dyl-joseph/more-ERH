@@ -1,0 +1,56 @@
+import New.GeneralNumberFields.Criticality
+import New.GeneralNumberFields.Transfer
+import New.GeneralNumberFields.ErrorBudget
+import New.GeneralNumberFields.NormBound
+import New.GeneralNumberFields.S3Obstruction
+import New.GeneralNumberFields.EtaPositivity
+
+/-! Independent core audit. No literature axioms or Hecke analytic imports. -/
+
+#print axioms GeneralNumberFields.Criticality.not_complexCriticalInteger
+#print axioms GeneralNumberFields.Criticality.not_shifted_complexCriticalInteger
+#print axioms GeneralNumberFields.Criticality.realCriticalInteger_even_iff
+#print axioms GeneralNumberFields.Criticality.realCriticalInteger_odd_iff
+#print axioms GeneralNumberFields.Criticality.not_mixedRealCriticalInteger
+#print axioms GeneralNumberFields.Criticality.not_archimedeanCriticalInteger_of_complexPlace
+#print axioms GeneralNumberFields.Criticality.not_archimedeanCriticalInteger_of_mixedParity
+#print axioms GeneralNumberFields.zeroFreeOn_of_factorization
+#print axioms GeneralNumberFields.zeroFreeOn_of_punctured_factorization
+#print axioms GeneralNumberFields.zeroFreeOn_mul
+#print axioms GeneralNumberFields.zeroFreeOn_prod
+#print axioms GeneralNumberFields.zeroFreeOn_of_cross_product
+#print axioms GeneralNumberFields.zeroFreeOn_of_product_certificate
+#print axioms GeneralNumberFields.determinant_error_budget
+#print axioms GeneralNumberFields.determinant_residual_le
+
+#print axioms GeneralNumberFields.NormBound.one_le_abs_norm_of_integral
+#print axioms GeneralNumberFields.NormBound.denominator_cleared_abs_norm
+#print axioms GeneralNumberFields.NormBound.abs_norm_eq_prod_embeddings
+#print axioms GeneralNumberFields.NormBound.denominator_cleared_prod_embeddings
+#print axioms GeneralNumberFields.NormBound.denominator_cleared_log_sum
+
+#print axioms GeneralNumberFields.S3Obstruction.fixedPointCount_one
+#print axioms GeneralNumberFields.S3Obstruction.fixedPointCount_transposition
+#print axioms GeneralNumberFields.S3Obstruction.fixedPointCount_threeCycle
+#print axioms GeneralNumberFields.S3Obstruction.permutationCharacter_one
+#print axioms GeneralNumberFields.S3Obstruction.permutationCharacter_transposition
+#print axioms GeneralNumberFields.S3Obstruction.permutationCharacter_threeCycle
+#print axioms GeneralNumberFields.S3Obstruction.signCharacter_one
+#print axioms GeneralNumberFields.S3Obstruction.signCharacter_transposition
+#print axioms GeneralNumberFields.S3Obstruction.signCharacter_threeCycle
+#print axioms GeneralNumberFields.S3Obstruction.scaled_permutation_span_forces_zero
+#print axioms GeneralNumberFields.S3Obstruction.no_nonzero_permutation_span
+#print axioms GeneralNumberFields.S3Obstruction.scaled_standard_span_forces_zero
+#print axioms GeneralNumberFields.S3Obstruction.transposition_sq
+#print axioms GeneralNumberFields.S3Obstruction.threeCycle_cube
+#print axioms GeneralNumberFields.S3Obstruction.conjugation_reverses_threeCycle
+#print axioms GeneralNumberFields.S3Obstruction.transposition_not_commute_threeCycle
+#print axioms GeneralNumberFields.S3Obstruction.map_threeCycle_eq_one_of_commute
+
+#print axioms GeneralNumberFields.EtaPositivity.eta_imaginary_eq
+#print axioms GeneralNumberFields.EtaPositivity.etaReal_nonneg
+#print axioms GeneralNumberFields.EtaPositivity.etaReal_pos
+#print axioms GeneralNumberFields.EtaPositivity.level23Kernel_pos
+#print axioms GeneralNumberFields.EtaPositivity.level23Kernel_eq_eta_product
+#print axioms GeneralNumberFields.EtaPositivity.realMellin_pos
+#print axioms GeneralNumberFields.EtaPositivity.realMellin_ne_zero

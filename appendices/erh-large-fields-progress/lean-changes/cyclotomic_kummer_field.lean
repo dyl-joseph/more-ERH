@@ -1,0 +1,20 @@
+import New.GeneralNumberFields.CyclotomicKummerField
+
+#print axioms GeneralNumberFields.CyclotomicKummerField.pow_ne_two_of_degree_not_dvd
+#print axioms GeneralNumberFields.CyclotomicKummerField.base_degree
+#print axioms GeneralNumberFields.CyclotomicKummerField.definingPolynomial_irreducible
+#print axioms GeneralNumberFields.CyclotomicKummerField.relative_degree
+#print axioms GeneralNumberFields.CyclotomicKummerField.absolute_degree
+#print axioms GeneralNumberFields.CyclotomicKummerField.absolute_degree_101
+#print axioms GeneralNumberFields.CyclotomicKummerField.absolute_degree_1009
+#print axioms GeneralNumberFields.CyclotomicKummerField.relative_splitting
+#print axioms GeneralNumberFields.CyclotomicKummerField.product_splitting
+#print axioms GeneralNumberFields.CyclotomicKummerField.root_pow
+#print axioms GeneralNumberFields.CyclotomicKummerField.absolute_splitting
+#print axioms GeneralNumberFields.CyclotomicKummerField.galois_over_rat
+#print axioms GeneralNumberFields.CyclotomicKummerField.galois_group_card
+#print axioms GeneralNumberFields.CyclotomicKummerField.nrRealPlaces_eq_zero
+#print axioms GeneralNumberFields.CyclotomicKummerField.signature
+#print axioms GeneralNumberFields.CyclotomicKummerField.signature_1009
+#print axioms GeneralNumberFields.CyclotomicKummerField.not_cm_of_root_pow
+#print axioms GeneralNumberFields.CyclotomicKummerField.not_cm

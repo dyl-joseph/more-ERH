@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\begin{document}
+\setcounter{page}{51}
+\section*{Addendum: An exact prime-counting criterion}
+
+Let \(K\) be either \(\mathbb Q(\sqrt[3]2)\) or \(\mathbb Q[x]/(x^3-x-1)\). For unramified \(p\) let \(r(p)\) be the number of roots modulo \(p\) of the corresponding defining polynomial, and put \(r(p)=0\) at the ramified primes. For each of these fields \textbf{separately}, RH for \(\zeta_K\) is equivalent to
+\[
+ \sum_{p\le n}(n-p)r(p)\log p < \frac{n^2}{2}
+ \qquad\text{for all sufficiently large integers }n .
+\]
+The same equivalence holds for \(\sum_p r(p)\log p\,e^{-p/X}<X\) at all sufficiently large real \(X\). Neither eventual inequality is proved here. Direct exact interval checks verify the first one through \(n=200{,}000\).
+
+\textbf{Why there is a strict sign under RH.}
+For \(w(y)=(1-y)_+\), the Mellin transform is \(W(s)=1/(s(s+1))\). The permutation character \(\chi\) of the cubic has mean \(\chi(g^2)=2\) over \(S_3\). The smoothed prime-ideal explicit formula, with the prime-square term removed by Chebotarev, gives, under RH,
+\[
+ \frac{\sum_p r(p)\log p\, w(p/X)-X/2}{\sqrt X}
+ =-W(1/2)-\sum_\rho W(\rho)X^{i\Im\rho}+o(1).
+\]
+Zeros are counted with multiplicity. The critical-line zero sum is absolutely convergent. Set \(a=7/8\), \(\sigma_*=11/8\). Then \(|W(1/2+it)|/W(1/2)\le a^2/(a^2+t^2)\). The completed logarithmic derivative at \(\sigma_*\) bounds
+\[
+ a\sum_\rho \frac{\sigma_*-\Re\rho}{|\sigma_*-\rho|^2}
+   < \begin{cases}.884362,& K=\mathbb Q(\sqrt[3]2),\\
+                    .681652,& K=\mathbb Q[x]/(x^3-x-1).
+       \end{cases}
+\]
+These are rationally verified upper bounds using only Euler factors for primes at most 500. Under RH they are both less than the normalized square bias \(1\). The exponential strict sign follows by expressing \(e^{-y}\) as the positive scale mixture \(\int_0^\infty t e^{-t}(1-y/t)_+\,dt\).
+
+\textbf{Why the sign implies RH.}
+An off-line zero is a pole in the Mellin transform of the centered prime sum, because the prime-only Dirichlet series differs from \(-\zeta'_K/\zeta_K\) by a series holomorphic on \(\Re s>1/2\). The transforms \(W(s)\) and \(\Gamma(s)\) do not vanish there. Neither cubic zeta has a real zero in \((1/2,1)\): the relative factor is the completed Mellin transform of a positive eta product on the imaginary axis, and the ordinary zeta is nonzero there by its alternating series. Landau's theorem on an eventually nonnegative integrand would force a real singularity at the abscissa of convergence, contradicting any nonreal pole with real part above \(1/2\). For the integer test, the unnormalized Riesz discrepancy has second derivative \(-1\) between successive integers; its overshoot above the chord is at most \(1/8\). This preserves the one-sided Mellin argument.
+
+References: \href{https://arxiv.org/abs/1312.4465}{Greni\'e--Molteni, smoothed explicit formulas}; \href{https://arxiv.org/abs/2201.06184}{Johnston, an integrated sign test for ordinary primes}. See the source bundle for the finite arithmetic verifier and the analogous degree-12 splitting-field result.
+
+\newpage
+\subsection*{Sparse tests and a finite theorem for the discriminant \(-23\) field}
+
+\textbf{Sparse tests.} For either cubic the exponential sign need only hold on a grid \(X_j\) whose successive gaps are \(O(X_j^{1-\eta})\) for some fixed \(\eta>0\). In particular, \(X_j=j^k\) works for any fixed positive integer \(k\). One can even use a finite prime sum at every sampled point:
+\[
+   \sum_{p\le j^k}(j^k-p)^5r(p)\log p < \frac{j^{6k}}{6}
+   \qquad\text{eventually in }j .
+\]
+The fifth Riesz weight is a positive scale mixture of the first, so RH implies this strict sign. Its Mellin transform is \(5!/[s(s+1)\cdots(s+5)]\).
+
+For the converse let \(\Theta\) be the supremum of the real parts of the nontrivial zeros and let \(F(X)\) be the centered weighted sum. On an arbitrary fixed line \(\Re s=\sigma>\Theta\) the twice-differentiated Mellin integral gives \(F''(X)=O_\sigma(X^{\sigma-2})\). Differentiation cancels the pole at 1; the exponential or fifth Riesz weight makes the integral absolutely convergent. The logarithmic derivative is \(O((1+|t|)^2)\) on a fixed strip to the right of the zeros, by comparison of the Hadamard factors with their values at a fixed real point \(>1\). Negative endpoint values then give \(F(X)\le O_\sigma(X^{\sigma-2\eta})\) between successive nodes by the standard second-derivative bound for interpolation. If \(\Theta>1/2\), choose \(\sigma\) so close to \(\Theta\) that a zero's real part exceeds \(\max(1/2,\sigma-2\eta)\), and apply the previous Mellin sign argument. This does not assume that the supremum is attained. It reduces the scales one must control, not the need for an infinite sign theorem.
+
+\textbf{A finite smoothed prime estimate without RH.} In the cubic of discriminant \(-23\), the existing height \(512.9375\) certificate implies
+\[
+ X-1.82\sqrt X <\sum_p r(p)\log p\,e^{-p/X}
+                  < X-1.73\sqrt X
+ \qquad(10^{24}\le X\le10^{650}).
+\]
+A finite Mellin rectangle has walls between heights 508 and 511, with a separation of at least .001 from every zero ordinate. The low zeros are on the critical line and the gamma factor exponentially suppresses the wall and tail integrals. In the prime-square term the exact identity \(\chi(g^2)=\chi(g)+1-\operatorname{sgn}(g)\) reduces the entire contribution to the same cubic observable at \(\sqrt X\) with weight \(e^{-y^2}\), plus twice a prime count in the quadratic nonresidue classes modulo 23. A second finite rectangle and the explicit progression estimates of \href{https://arxiv.org/abs/1802.00085}{Bennett--Martin--O'Bryant--Rechnitzer} give the stated constants. The source bundle includes the contour bounds and the parallel version for a fixed lognormal weight.
+
+The large upper endpoint comes from the decay of a fixed smoothing transform. It does not extend the original verified height, bound the unsmoothed prime count at those scales, or establish the eventual sign equivalent to RH.
+\end{document}

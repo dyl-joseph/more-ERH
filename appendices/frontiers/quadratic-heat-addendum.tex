@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\Ind}{\operatorname{Ind}}
+\begin{document}
+\setcounter{page}{48}
+\section*{Addendum: Exact compression and a stronger finite certificate}
+
+\textbf{Scope.} The field-compression identities below are exact at every height but do not locate the zeros. The zero certificate on page~50 concerns finite height, and the all-height analytic bound there applies only after positive heat deformation. None proves ERH for a new fixed mixed field at heat zero.
+
+\subsection*{Compressing the zero test for alternating extensions}
+Let \(L/F\) be Galois with group \(A_n\), \(n\ge5\). Fix an involution \(c\) of cycle type \(2^k1^{n-2k}\), where \(k\ge2\) is even. Set \(m=2^{1+v_2(k)}\). There are intermediate fields \(E\subset N\subset L\) with \([N:E]=2\), \([L:N]=m/2\), and
+\[
+ \frac{\zeta_L}{\zeta_{L^{\langle c\rangle}}}
+     =\left(\frac{\zeta_N}{\zeta_E}\right)^{m/2}.
+\]
+The full zeta functions of \(L\) and \(N\) have the same critical-strip zero \emph{sets}, including coincident base zeros; their multiplicities need not agree. Above a real place of \(F\) with conjugation \(c\), the number of real embeddings of \(N\) is \(2^{k-1}k!(n-2k)!(1-2/m)\).
+
+To prove the identity, let the elementary abelian group \(V\) of order \(m\) act on the \(2k\) letters as \(2k/m\) regular orbits. All its nonidentity elements are conjugate to \(c\) in \(A_n\): they have the same \(S_n\)-cycle type and the \(S_n\)-centralizer contains an odd permutation. For any nontrivial linear character \(\lambda\) of \(V\), both \(\Ind_{\langle c\rangle}^{A_n}\operatorname{sgn}\) and \(\Ind_V^{A_n}\lambda\) vanish off the identity and this class and have mean zero. Comparison at the identity gives the factor \(m/2\). Take \(E=L^V\) and \(N=L^{\ker\lambda}\); Artin formalism gives the equation. The embedding count is the fixed-point count on \(A_n/\ker\lambda\).
+
+For the support statement, at a strip point use the virtual character of the Artin zero and pole orders. Its restriction to every monomial subgroup is genuine by Hecke holomorphy. If \(\zeta_N\) is nonzero, then the quadratic quotient is nonzero, since \(\zeta_E\) is holomorphic there. Thus the character is full at \(c\): its restriction to \(\langle c\rangle\) has only trivial constituents. A \(3\)-cycle inverted by \(c\) detects all nonprincipal orders. With no fixed letter, one can use a product of two disjoint inverse \(3\)-cycles inverted by \(c\); in their abelian subgroup a single-cycle rank is bounded by twice the product rank. In either case the real-place cubic detector makes the virtual character constant. The order of \(\zeta_N\) is then that constant, so it is zero and \(\zeta_L\) is nonzero. The other direction follows from Aramata--Brauer for \(L/N\). The separate detector proofs are in the source bundle.
+
+The multiplier \(m/2\) is optimal in the integral character ring. Testing exterior powers of the permutation representation gives the coefficients of
+\((1+x)^{n-k}\sum_{j\ {\rm odd}}\binom{k}{j}x^j\).
+Their gcd is \(2^{v_2(k)}\): \((1+x)^{n-k}\) is triangular with constant term one, every odd \(j\) gives the required divisibility, and for odd \(p\mid k\), the choice \(j=p^{v_p(k)}\) excludes \(p\) by the binomial coefficient modulo \(p\).
+
+\newpage
+\subsection*{Real realizations and higher-rank compression}
+\textbf{Realizations.} The preceding alternating cases occur over real quadratic fields with every indicated cycle type. Fix three different primes greater than \(n\), and impose squarefree reductions with factor degrees \((n)\), \((n-1,1)\), and \((2,1,\ldots,1)\). Start from a monic real degree-\(n\) polynomial with \(n-2k\) distinct real roots and \(k\) nonreal pairs. On scaling the roots by a large \(T\), choose each coefficient in its prescribed residue classes within one fixed modulus of the scaled value. Dividing the resulting polynomial evaluated at \(TX\) by \(T^n\) recovers the desired real root pattern in the limit. Frobenius supplies the three cycle types. The group is transitive, its point stabilizer is transitive on the other letters, and conjugating its transposition supplies every transposition. Hence it is \(S_n\). The discriminant field \(F=L^{A_n}\) is real quadratic since \(k\) is even, and both real places have the same \(A_n\)-conjugacy class. For \(n=2^f+1\), \(k=2^{f-1}\), the relative degree shrinks by \(2^{f-1}\) without dropping a single strip zero. For instance \(X^8+X+2\) has no real roots and its squarefree factor patterns modulo \(17,23,641\) are \((8),(7,1),(2,1^6)\). Its degree-\(40{,}320\) splitting field compresses to degree \(10{,}080\) with \(288\) real embeddings.
+
+\textbf{Higher rank.} A nonabelian variant yields exponential degree savings with fixed even ground-field size \(q\) for symplectic and projective linear families (for any Galois realization). Take \(Q=q^j\ge4\). The trace of the standard Hermitian form embeds \(\mathrm{SU}_3(Q)\) in \(\mathrm{Sp}_{6j}(q)\): it is alternating because the diagonal Hermitian values belong to \(\mathbb F_Q\), and nondegenerate by trace duality. Then embed in \(\mathrm{Sp}_{2m}(q)\) when \(m\ge3j\), or pass through the symplectic embedding into \(\mathrm{PSL}_d(q)\) when \(d\ge6j\). The groups below are \(2\)-groups, so projectivization is injective on them.
+
+The upper unipotent unitary subgroup \(U\) has order \(Q^3\), with center \(Z\cong(\mathbb F_Q,+)\), horizontal quotient \(\mathbb F_{Q^2}\), and square map \(a\mapsto a^{Q+1}\) from that quotient to the center. Fix a nonzero trace weight \(\mu(b)=(-1)^{\operatorname{Tr}(kb)}\) on \(Z\). The polarization of \(\operatorname{Tr}(ka^{Q+1})\) is nondegenerate; its restriction to \(a\in\mathbb F_Q\) has a trace-zero subspace of size \(Q/2\). The preimage \(P\) of that subspace has size \(Q^2/2\); the weight extends to a quadratic \(\lambda\) on \(P\) because all its squares and commutators lie in \(\ker\mu\). Nondegeneracy makes the character induced to \(U\) vanish off \(Z\): for a noncentral argument, conjugation pairs opposite summands. Comparing on \(Z\) yields
+\[
+ \Ind_Z^U\mu=(Q/2)\Ind_P^U\lambda .
+\]
+All nontrivial elements of \(Z\) lie in a single ambient class, by conjugacy of unitary transvections (see \href{https://doi.org/10.4153/CJM-1973-049-7}{Simpson and Frame}). A second factor \(Q/2\) then follows from the same two-class comparison as above. The prescribed-involution cubic detectors for the two ambient families again give exact support equality for \(N=L^{\ker\lambda}\) and \(L\), with \([L:N]=Q^2/4\). Taking \(j=\lfloor m/3\rfloor\) or \(\lfloor d/6\rfloor\) makes these savings exponential in rank. At a real place with this conjugation class, the fraction of real embeddings in \(N\) is \((Q/2-1)/|c^G|\). No inverse Galois assertion for the Lie families is used.
+
+For a projective linear transvection a larger multiplier is sharp. The subgroup
+\(V=\{I+u e_d^*:u\in\langle e_1,\ldots,e_{d-1}\rangle\}\) has order \(q^{d-1}\) and all its nonidentity elements are fused transvections. The elementary abelian argument gives multiplier \(q^{d-1}/2\). A transvection moves exactly \(q^{d-1}\) projective points, so the associated permutation representation has sign multiplicity \(q^{d-1}/2\) and bounds every exact Artin-character multiplier by this value.
+
+\newpage
+\subsection*{Zero height 512.9375 and positive heat at all heights}
+
+Let \(K=\mathbb Q[x]/(x^3-x-1)\), and write \(\zeta_K(s)=\zeta(s)L(s)\). As above, \(L(s)\) is the primitive level-23 eta factor.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Unheated count through \(B=8207/16=512.9375\) & Positive ordinates\\
+\midrule
+Primitive factor \(L\) & 812\\
+Ordinary factor \(\zeta\) & 279\\
+Full cubic zeta \(\zeta_K\) & \textbf{1,091}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All these zeros are simple and on the critical line. There is no zero at ordinate zero. The original integrated counting certificate leaves spare budget \(6.928176\) after the 787 primitive brackets through 500 and 38 trailing brackets through 520. An extra zero or multiplicity at height at most \(B\) would require \(520-B=7.0625\). This proves primitive completeness and simplicity up to \(B\). The full-zeta verifier encloses each of the 279 ordinary ordinates from \href{https://www.dtc.umn.edu/~odlyzko/zeta_tables/zeros1}{Odlyzko's table}, using the \href{https://arxiv.org/abs/2004.09765}{Platt--Trudgian} verification for completeness and simplicity. Matching rigorous primitive signs at the endpoints of every enclosure exclude shared zeros. The same Chass\'e-sector argument as above now gives simple negative roots for all shifts, including zero, and all degrees through \(263{,}105\), since the bound \((B+1/(4B))^2\) is strictly larger.
+
+\textbf{An all-height bound after deformation.}
+Use physical height \(s=1/2+iz\) and insert \(e^{\lambda v^2}\) in the Fourier integral for the completed \(L(s)\). The least heat time \(\Lambda_{23}\) at which every resulting \(z\)-zero is real satisfies
+\[
+ \Lambda_{23}\le 0.073384388733813 < 0.073385
+\]
+from the classical critical strip alone. This concerns the primitive factor, not the full product. For \(0\le\lambda\le1/8\), an exact Bernstein certificate proves that \(\Re H_\lambda(B+iy)>5\cdot 10^{-350}\) for every \(|y|\le1/2\). It supplies a fixed wall: the 812 positive low zeros stay real and simple by the argument principle and the local backward heat splitting at a multiple root.
+
+Above the wall, write \(W\) for the square of the maximum imaginary part of the spectral zeros. At a maximizing simple zero the conjugate pair supplies \(W'=-2\) before other zeros are included. The other zeros give \(W'\le-2-4Wj(W)\). The lower force envelope \(j\) is obtained by comparing the paired resolvent kernel with linear combinations of exterior logarithmic derivatives on three vertical lines, with symmetric ordinate shifts of size two. The analytic exterior estimates retain the actual Euler coefficients at 2 and 3; rational Bernstein subdivision certifies the force comparison on the full range. Integrating \(1/(2+4wj(w))\) on \(0\le w\le1/4\) and rounding upward gives the displayed bound. The complete analytic argument and four standalone exact verifiers are in the supplement source. Positive heat does not imply reality at \(\lambda=0\); the fixed-field zero-location gap remains.
+\end{document}

@@ -1,0 +1,28 @@
+import New.GeneralNumberFields.AffineFamily
+
+#print axioms GeneralNumberFields.AffineFamily.affine_formula
+#print axioms GeneralNumberFields.AffineFamily.slope_ne_zero
+#print axioms GeneralNumberFields.AffineFamily.translation_apply
+#print axioms GeneralNumberFields.AffineFamily.translation_linear
+#print axioms GeneralNumberFields.AffineFamily.slope_translation
+#print axioms GeneralNumberFields.AffineFamily.intercept_translation
+#print axioms GeneralNumberFields.AffineFamily.affine_apply
+#print axioms GeneralNumberFields.AffineFamily.intercept_affine
+#print axioms GeneralNumberFields.AffineFamily.slope_affine
+#print axioms GeneralNumberFields.AffineFamily.nat_card_affine_group
+#print axioms GeneralNumberFields.AffineFamily.nat_card_affine_zmod
+#print axioms GeneralNumberFields.AffineFamily.reflection_apply
+#print axioms GeneralNumberFields.AffineFamily.reflection_sq
+#print axioms GeneralNumberFields.AffineFamily.reflection_conjugates_translation
+#print axioms GeneralNumberFields.AffineFamily.reflection_not_commute_translation
+#print axioms GeneralNumberFields.AffineFamily.fixedPointCount_one
+#print axioms GeneralNumberFields.AffineFamily.fixedPointCount_translation
+#print axioms GeneralNumberFields.AffineFamily.fixedPointCount_slope_ne_one
+#print axioms GeneralNumberFields.AffineFamily.permutationCharacter_one
+#print axioms GeneralNumberFields.AffineFamily.permutationCharacter_translation
+#print axioms GeneralNumberFields.AffineFamily.permutationCharacter_slope_ne_one
+#print axioms GeneralNumberFields.AffineFamily.augmentationCharacter_one
+#print axioms GeneralNumberFields.AffineFamily.augmentationCharacter_translation
+#print axioms GeneralNumberFields.AffineFamily.augmentationCharacter_slope_ne_one
+#print axioms GeneralNumberFields.AffineFamily.scaled_permutation_linear_factor_forces_zero
+#print axioms GeneralNumberFields.AffineFamily.scaled_augmentation_linear_factor_forces_zero

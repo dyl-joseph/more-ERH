@@ -1,0 +1,31 @@
+{
+  "prepared_date": "2026-11-30",
+  "mathematical_scope": "Unconditional finite-height RH through 1/2 for the degree-101 and degree-202 class-field pair; no new global ERH theorem.",
+  "positive_height_zero_locations": 8,
+  "multiplicity_in_degree_101_field": 1,
+  "multiplicity_in_degree_202_field": 2,
+  "finite_height_Lean_boundary": "Generic analytic closing argument is compiled; the numerical/Hecke/class-field identifications are not instantiated in Lean.",
+  "exact_certificate_checks_passed": 10,
+  "new_Lean_declarations_audited": 146,
+  "new_Lean_declarations_this_continuation": 99,
+  "standalone_pdf_pages": {
+    "erh-large-fields-note.pdf": 23,
+    "erh-cubic23-note.pdf": 9,
+    "erh-general-fields-note.pdf": 6
+  },
+  "integrated_review_pdf_pages_built_locally": 109,
+  "pdf_visual_review": "All 23 new pages rendered; contact sheets and individual mathematical, figure, table and reference pages reviewed; no overfull box or unresolved reference in the new note.",
+  "patch_checks": [
+    {
+      "patch": "erh-preprint-v3.patch",
+      "clean_base_check_passed": true,
+      "sha256": "bf650d045b635e3875a6f2493e41d0217f30cf78eaea8160637e66ef340bf47b"
+    },
+    {
+      "patch": "erh-totally-real-v3.patch",
+      "clean_base_check_passed": true,
+      "sha256": "eaf0b5e378e096173d66b8bdd9c1f7811787ea75f53e648057d69843ccf9c20b"
+    }
+  ],
+  "remote_write": "No upstream push or merge. Local modifications and portable patches only."
+}

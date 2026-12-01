@@ -1,0 +1,170 @@
+\subsection{An explicit full-rank elliptic-unit logarithm matrix}
+\label{subsec:dihedral-unit-regulator}
+
+The failure of positivity for individual theta kernels does not prevent an
+arithmetic construction of a nonzero regulator determinant.  The following
+calculation uses classical complex multiplication, elliptic units, and the
+Kronecker limit formula.  It is a deduction from these inputs, not a new ERH
+theorem or a claim of novelty for elliptic-unit regulator formulas.
+
+Let $k$ be imaginary quadratic of discriminant $D<-4$, with cyclic class
+group of odd order $h>1$.  Put $m=(h-1)/2$, let $H$ be its Hilbert class
+field, and let $E$ be the fixed field of a complex conjugation.  Choose a
+split rational prime $q=\mathfrak q\overline{\mathfrak q}$, prime to $D$,
+whose ideal class $g=[\mathfrak q]$ generates $\operatorname{Cl}(k)$.
+For $D=-5879$ one can take $q=2$ and $g=[(2,1,735)]$ by the exact
+class-group certificate.
+
+Index the CM elliptic curves by $A_r$, $r\in\mathbb Z/h\mathbb Z$, with
+$A_0$ corresponding to the principal class and
+$A_{r+1}=A_r/A_r[\mathfrak q]$.  The main theorem of complex
+multiplication makes this a cyclic Galois orbit over $k$.  Write
+$\sigma A_r=A_{r+1}$ for the corresponding generator of
+$\operatorname{Gal}(H/k)$.  This convention fixes the indices without
+requiring a choice between arithmetic and geometric reciprocity conventions.
+Let $\tau_r$ represent $A_r$ in the upper half-plane, and set
+\[
+ V_r=\sqrt{\operatorname{Im}\tau_r}\,|\eta(\tau_r)|^2,
+ \qquad \phi_r=\log V_r.
+\]
+The quantity $V_r$ is invariant under $\operatorname{SL}_2(\mathbb Z)$,
+so it does not depend on the representative.  Reversing a class conjugates
+the CM lattice and leaves this value unchanged; hence $\phi_{-r}=\phi_r$.
+
+Let $\Delta=\eta^{24}$ and let
+\[
+ u_q(z)=\frac{\Delta(z)}{\Delta(qz)}
+\]
+be the modular unit on $X_0(q)$.  For the CM $q$-isogeny just specified,
+define
+\[
+ u_r=u_q(A_r,A_r[\mathfrak q])\in H^\times,
+ \qquad v_r=\frac{u_r}{u_{r+1}}.
+\]
+These are values of the modular unit at $H$-rational CM isogenies, not
+unqualified substitutions of reduced representatives $\tau_r$ into
+$\Delta(\tau_r)/\Delta(q\tau_r)$.  A representative adapted to the
+isogeny has source $z$ and target $qz$; invariance of $V$ then gives
+\begin{equation}\label{eq:large-unit-log}
+ \log|u_r|=12(\phi_r-\phi_{r+1})+6\log q,
+ \qquad
+ w_r:=\log|v_r|=12(\phi_r-2\phi_{r+1}+\phi_{r+2}).
+\end{equation}
+Indeed $\log|\Delta(z)|=12\log V(z)-6\log\operatorname{Im}z$.
+
+\begin{lemma}[Actual global units]\label{lem:large-actual-units}
+Every $v_r$ belongs to $\mathcal O_H^\times$, the product of the $v_r$ is
+$1$, and $\sigma(v_r)=v_{r+1}$.
+\end{lemma}
+
+\begin{proof}
+We use the elliptic-unit property stated after Definition~5.1 in
+\cite{DHRV2022}: for every nontrivial class character $\chi$, the
+tensor-valued sum
+\[
+ U_\chi=\sum_{r\bmod h}u_r\otimes\chi(g)^r
+\]
+belongs to $\mathcal O_H^\times\otimes\mathbb Z[\zeta_h]$.
+Here the group law in the tensor product of the multiplicative group
+$H^\times$ is written additively.  Fix any finite prime $\mathfrak P$ of
+$H$ and put $a_r=\operatorname{ord}_{\mathfrak P}(u_r)$. Applying its
+valuation to $U_\chi$ gives
+\[
+ \sum_{r\bmod h}a_r\zeta_h^{jr}=0\qquad(1\le j<h).
+\]
+Finite Fourier inversion implies that $a_r$ is constant in $r$.
+Therefore $\operatorname{ord}_{\mathfrak P}(v_r)=0$ for every finite
+prime.  This proves the global unit assertion.  The product telescopes,
+and Galois equivariance of the CM isogenies gives the final assertion.
+\end{proof}
+
+For $1\le j<h$ let $\psi_j(g)=\zeta_h^j$ and put
+$L_j(s)=L_k(s,\psi_j)$.  The functions associated to inverse characters
+are equal: $L_j=L_{h-j}$.  Kronecker's limit formula, in the normalization
+of \cite[Equation~(1.2), p.~2288]{MasriKronecker}, gives
+\begin{equation}\label{eq:large-klf-fourier}
+ L_j(1)=-\frac{2\pi}{\sqrt{|D|}}
+                \sum_{r\bmod h}\zeta_h^{jr}\phi_r,
+ \qquad
+ L_j'(0)=-\sum_{r\bmod h}\zeta_h^{jr}\phi_r.
+\end{equation}
+Any class-independent normalizing constant in the function denoted by $g$
+in that reference disappears because the character is nontrivial.  The
+second equality follows from
+\[
+ \Lambda_j(s)=\left(\frac{\sqrt{|D|}}{2\pi}\right)^s
+                   \Gamma(s)L_j(s)=\Lambda_j(1-s).
+\]
+The value $L_j(1)$ is positive: its Euler product is positive for real
+$s>1$, and it is nonzero at $1$.  The latter follows, for example, from
+$\zeta_H/\zeta_k=\prod_{\chi\ne1}L_k(s,\chi)$ and the nonzero
+residues of the two Dedekind zeta functions at $1$, since all the factors
+on the right are holomorphic there.  Thus
+\[
+ L_j'(0)=\frac{\sqrt{|D|}}{2\pi}L_j(1)>0.
+\]
+None of these statements invokes ERH.
+
+\begin{proposition}[Circulant regulator cofactor]
+\label{prop:large-unit-cofactor}
+Let $C$ be the real $h\times h$ matrix
+\[
+ C_{r,s}=w_{r-s}=\log|\sigma^{-s}(v_r)|,
+ \qquad r,s\in\mathbb Z/h\mathbb Z.
+\]
+Its rank is $h-1$.  Every principal cofactor $C^{(r)}$ satisfies
+\begin{equation}\label{eq:large-regulator-cofactor}
+ \det C^{(r)}
+  =h\,12^{h-1}
+       \left(\prod_{j=1}^{m}L_j'(0)\right)^2
+  =h\,12^{h-1}(h_E R_E)^2>0,
+\end{equation}
+where $h_E$ and $R_E$ are the class number and the usual regulator of $E$.
+In particular, any $h-1$ consecutive units among the $v_r$ are
+multiplicatively independent modulo roots of unity.
+\end{proposition}
+
+\begin{proof}
+The row and column sums are zero.  The nonconstant Fourier eigenvalues,
+with either consistent sign convention for the Fourier vectors, are
+\[
+ \lambda_j=-12(1-\zeta_h^{-j})^2L_j'(0),
+ \qquad 1\le j<h,
+\]
+by \eqref{eq:large-unit-log} and \eqref{eq:large-klf-fourier}.  Each is
+nonzero, proving the rank.  For a circulant with one-dimensional kernel
+spanned by the all-ones vector, a principal cofactor is
+$h^{-1}\prod_{j=1}^{h-1}\lambda_j$.  One can see this directly by
+diagonalizing $C+h^{-1}{\bf1}{\bf1}^{\mathsf T}$ and expanding its
+determinant along the rank-one term.  Since $h-1$ is even and
+\[
+ \prod_{j=1}^{h-1}(1-\zeta_h^{-j})=h,
+ \qquad L_j'(0)=L_{h-j}'(0),
+\]
+the first equality in \eqref{eq:large-regulator-cofactor} follows.
+
+For the second, use $\zeta_E(s)=\zeta(s)\prod_{j=1}^{m}L_j(s)$.
+The signature of $E$ is $(1,m)$, so its unit rank is $m$ and its only
+roots of unity are $\pm1$.  The analytic class number formula at zero
+and $\zeta(0)=-1/2$ give
+\[
+ \lim_{s\to0}\frac{\zeta_E(s)}{s^m}=-\frac{h_E R_E}{2},
+ \qquad
+ \prod_{j=1}^{m}L_j'(0)=h_E R_E.
+\]
+Finally, a nonzero square minor of the unit logarithm matrix rules out
+a multiplicative relation modulo roots of unity among the corresponding
+$h-1$ units.
+\end{proof}
+
+For the degree-$101$ field this gives the explicit nonzero cofactor
+\[
+ \det C^{(r)}=101\cdot12^{100}(h_E R_E)^2.
+\]
+It is a determinant of real logarithms of algebraic units.  It is not an
+algebraic-integer determinant to which a nonzero norm bound or a Frobenius
+divisibility estimate may automatically be applied.  In particular its
+existence controls the leading coefficient of the product at zero, whereas
+its logarithmic derivative at $1$ also involves the next Taylor coefficient.
+The one-sided prime-remainder estimate remains an additional theorem to
+be proved.

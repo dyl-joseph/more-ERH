@@ -1,0 +1,13 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib revision: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Checking lean/New/GeneralNumberFields/SignedKernel.lean
+Checking independent axiom audit
+'GeneralNumberFields.SignedKernel.min_mul_le_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.SignedKernel.min_mul_le_re_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.SignedKernel.integral_pos_of_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.SignedKernel.integral_ne_zero_of_re_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.SignedKernel.cosh_strip_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.SignedKernel.real_kernel_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 6 audited declarations; unexpected axioms: none.

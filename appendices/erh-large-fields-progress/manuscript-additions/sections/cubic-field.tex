@@ -1,0 +1,602 @@
+\section{A mixed-signature cubic: an exact target and a partial theorem}
+\label{sec:cubic-field}
+
+\noindent\textbf{Status of this section.}
+The field considered here is neither totally real nor CM. We identify the
+single irreducible $L$-factor needed for its ERH, prove unconditionally that
+its Dedekind zeta function has no real zero in the open critical strip,
+and delimit what finite Artin-factor transfers from the original scope
+can establish. These statements do not prove ERH for this field. The
+eta-product identification is classical, and no novelty is claimed for
+the real-axis consequence.
+
+\subsection{The cubic of discriminant $-23$}
+
+Let
+\[
+ F=\Q(\alpha),\qquad \alpha^3-\alpha-1=0,\qquad
+ k=\Q(\sqrt{-23}),
+\]
+where $\alpha$ is the real root, and let $M$ be the normal closure of $F$.
+The polynomial has no rational root and has discriminant $-23$. Since
+this discriminant is squarefree, $\OO_F=\Z[\alpha]$ and the field
+discriminant is also $-23$. Thus $F$ has signature $(1,1)$ and
+$\Gal(M/\Q)\simeq S_3$. In particular $F$ is not totally real, and
+its odd degree excludes its being CM.
+
+The classical description of this example identifies $M$ as the Hilbert
+class field of $k$, whose class group has order three. If $\psi$ is either
+nontrivial character of that class group, then
+\begin{equation}\label{eq:cubic-factor}
+ \zeta_F(s)=\zeta(s)L_k(s,\psi)=\zeta(s)L_f(s),
+ \qquad f(\tau)=\eta(\tau)\eta(23\tau).
+\end{equation}
+Here, with $q=\exp(2\pi i\tau)$,
+\[
+ f(\tau)=\sum_{n\ge1}a_nq^n
+        =q\prod_{n\ge1}(1-q^n)(1-q^{23n}),\qquad
+ L_f(s)=\sum_{n\ge1}a_nn^{-s}.
+\]
+This is the normalized weight-one newform of level $23$ with quadratic
+character attached to $k$. The identifications, including the Euler
+factor at $23$, are given in \cite[\S5.3 and Note~5.3]{SerreJordan2003}.
+
+For completeness, the representation behind the first equality is
+particularly small. Let $\rho$ be the standard two-dimensional
+representation of $S_3$. The permutation representation on the three
+roots is $1\oplus\rho$, whereas
+$\operatorname{Ind}_{A_3}^{S_3}\psi=\rho$. Artin formalism gives
+\eqref{eq:cubic-factor}; the eta-product description identifies its
+second factor. The function $L_k(s,\psi)$ is entire because $\psi$
+is nonprincipal. Consequently, in $0<\Rea s<1$, the zeros of
+$\zeta_F$ are exactly the zeros of its two factors, with their
+multiplicities added. Once RH for $\zeta$ is supplied by the original
+scope, the additional assertion needed for this $F$ is precisely RH for
+$L_f$. There is no meromorphic cancellation in this reduction.
+
+The character $\psi$ has order three and satisfies
+$\psi^c=\psi^{-1}\ne\psi$, because conjugation inverts ideal classes
+of an imaginary quadratic field. It is therefore not a pullback of a
+character of $\Q$ through the norm. Its complex gamma factors are
+$\Gamma_{\C}(s)=2(2\pi)^{-s}\Gamma(s)$ and $\Gamma_{\C}(1-s)$ on
+the dual side. At every integer one of these has a pole, so this
+finite-order character has no critical integer. Its being
+defined over a CM field does not put it among the uniform-sign
+characters over totally real fields treated earlier.
+
+\subsection{An unconditional theorem on the real axis}
+
+\begin{theorem}[Real zeros of the cubic factor]\label{thm:cubic-real-axis}
+The entire function $L_f$ has a simple zero at every nonpositive integer
+and has no other real zero. In particular,
+\[
+ L_f(x)>0\quad(x>0),\qquad
+ \zeta_F(x)<0\quad(0<x<1).
+\]
+Thus $\zeta_F$ has no real zero in its open critical strip.
+\end{theorem}
+
+\begin{proof}
+The product formula and inversion formula for $\eta$ are
+\cite[\S\S27.14, 23.18]{DLMFEta}
+\[
+ \eta(iy)=\exp(-\pi y/12)\prod_{n\ge1}(1-\exp(-2\pi ny)),
+ \qquad \eta(i/y)=\sqrt y\,\eta(iy)\quad(y>0).
+\]
+The square root is the positive real one. Hence
+\begin{equation}\label{eq:cubic-eta-positive}
+ 0<f(iy)=\exp(-2\pi y)
+       \prod_{n\ge1}(1-\exp(-2\pi ny))(1-\exp(-46\pi ny))
+       \le\exp(-2\pi y).
+\end{equation}
+Strict positivity follows because the sum of the positive quantities
+subtracted from $1$ converges. Applying inversion to the two factors
+gives the precise identity
+\begin{equation}\label{eq:cubic-fricke}
+ f\bigl(i/(23y)\bigr)=\sqrt{23}\,y f(iy).
+\end{equation}
+There is no phase or minus sign on the imaginary axis. Combining
+\eqref{eq:cubic-fricke} with \eqref{eq:cubic-eta-positive} also gives
+\begin{equation}\label{eq:cubic-small-y}
+ 0<f(iy)\le \frac{1}{\sqrt{23}\,y}
+                     \exp\bigl(-2\pi/(23y)\bigr).
+\end{equation}
+
+Define the Mellin transform
+\[
+ M_f(s)=\int_0^\infty f(iy)y^{s-1}\,dy.
+\]
+The bounds \eqref{eq:cubic-eta-positive} and \eqref{eq:cubic-small-y}
+prove absolute convergence for every $s\in\C$. They give locally
+uniform integrable bounds after multiplication by any fixed power of
+$\log y$, so $M_f$ is entire by differentiation under the integral.
+The integrand is strictly positive for real $s=x$, and thus
+\begin{equation}\label{eq:cubic-mellin-positive}
+ M_f(x)>0\qquad(x\in\R).
+\end{equation}
+
+Termwise Mellin integration is valid for $\Rea s>1$. Indeed, each
+local Euler factor of the finite-image two-dimensional representation
+$\rho$ has at most two reciprocal roots, all of absolute value one;
+at ramified primes one uses its inertia-invariant subspace. Its
+coefficient at $p^j$ therefore has absolute value at most $j+1$.
+Multiplicativity gives $|a_n|\le d(n)$, where $d(n)$ is the number of
+positive divisors of $n$, and
+$\sum_{n\ge1}d(n)n^{-\sigma}=\zeta(\sigma)^2<\infty$ for
+$\sigma>1$. It follows that
+\[
+ M_f(s)=(2\pi)^{-s}\Gamma(s)L_f(s)\qquad(\Rea s>1).
+\]
+Since the reciprocal gamma function is entire, analytic continuation
+gives the entire identity
+\begin{equation}\label{eq:cubic-entire-mellin}
+ L_f(s)=\frac{(2\pi)^sM_f(s)}{\Gamma(s)}.
+\end{equation}
+For $x>0$, both $\Gamma(x)$ and $M_f(x)$ are positive, proving the
+first inequality. More generally $M_f$ is nonzero at every real point,
+whereas $1/\Gamma$ has simple zeros exactly at $0,-1,-2,\ldots$.
+Equation~\eqref{eq:cubic-entire-mellin} proves the assertion about all
+real zeros and their orders.
+
+Finally, for real $0<x<1$ the alternating Dirichlet series
+\[
+ \sum_{n\ge1}(-1)^{n-1}n^{-x}=(1-2^{1-x})\zeta(x)
+\]
+is positive: its even partial sums are sums of positive paired terms.
+Its multiplier $1-2^{1-x}$ is negative. Hence $\zeta(x)<0$, and
+\eqref{eq:cubic-factor} gives $\zeta_F(x)<0$.
+\end{proof}
+
+\subsection{The exact even kernel and its remaining zero problem}
+
+Set
+\begin{equation}\label{eq:cubic-completion}
+ \Lambda_f(s)=23^{s/2}M_f(s)
+       =\left(\frac{\sqrt{23}}{2\pi}\right)^s\Gamma(s)L_f(s),
+ \qquad
+ H(u)=\exp(u/2)f\bigl(i\exp(u)/\sqrt{23}\bigr).
+\end{equation}
+The first expression defines $\Lambda_f$ at the nonpositive integers
+as well. The change of variables $y=\exp(u)/\sqrt{23}$ gives
+\begin{equation}\label{eq:cubic-bilateral-transform}
+ \Lambda_f(s)=\int_{\R}H(u)\exp\bigl((s-1/2)u\bigr)\,du.
+\end{equation}
+Equation~\eqref{eq:cubic-fricke} says
+\[
+ f\bigl(i\exp(-u)/\sqrt{23}\bigr)
+   =\exp(u)f\bigl(i\exp(u)/\sqrt{23}\bigr).
+\]
+Thus $H$ is positive and even. For $u\ge0$, use
+\eqref{eq:cubic-eta-positive}, and then use evenness for $u<0$, to obtain
+\begin{equation}\label{eq:cubic-kernel-bound}
+ 0<H(u)\le
+ \exp\left(\frac{|u|}{2}-\frac{2\pi}{\sqrt{23}}\exp(|u|)\right).
+\end{equation}
+This bound justifies \eqref{eq:cubic-bilateral-transform} for all complex
+$s$, locally uniformly with all derivatives. In particular
+\[
+ \Lambda_f(s)=\Lambda_f(1-s),\qquad
+ \Lambda_f(1/2+it)=2\int_0^\infty H(u)\cos(tu)\,du\quad(t\in\R).
+\]
+The latter expression is real and even in $t$.
+
+Positivity and evenness prove the real-axis nonvanishing used above;
+they do not imply that this entire function of $t$ has only real zeros.
+For example, the positive even function
+\[
+ h(u)=\exp(-u^2)\left(1+\frac{\exp(-1)}2\cosh(2u)\right)
+\]
+has Fourier transform
+\[
+ \int_{\R}h(u)\exp(itu)\,du
+   =\sqrt\pi\exp(-t^2/4)\left(1+\frac12\cos t\right),
+\]
+which vanishes at $t=\pi+i\operatorname{arcosh}(2)$. This is not the
+eta kernel; it demonstrates the limitation of positivity and evenness
+alone. A proof of RH for $L_f$ still requires a stronger assertion
+about this particular transform or another analytic construction.
+
+\subsection{A precise obstruction to finite factorization transfers}
+
+We now distinguish that missing analytic assertion from a finite
+representation-ring calculation. Let $B/\Q$ be any finite Galois
+extension inside $\C$, let $G=\Gal(B/\Q)$, and let $c\in G$ be the
+restriction of complex conjugation. Define
+\[
+ N=\big\langle gcg^{-1}c^{-1}:g\in G\big\rangle^{\mathrm{normal}}.
+\]
+A complex representation $V$ of $G$ factors through $G/N$ exactly when
+the action of $c$ commutes with the action of every $g$. By semisimplicity
+and Schur's lemma, this means that $c$ acts by $+1$ or $-1$ on each
+irreducible constituent. It need not act by one common scalar on a
+reducible $V$.
+
+\begin{lemma}[The field detected by central conjugation]
+\label{lem:cubic-central-conjugation}
+For a subfield $E=B^J$, the permutation representation
+$P_E=\C[G/J]$ factors through $G/N$ if and only if $E$ is totally
+real or CM.
+\end{lemma}
+
+\begin{proof}
+The kernel of $P_E$ is $\bigcap_{g\in G}gJg^{-1}$; its fixed field
+is the normal closure $E^{\mathrm{nor}}$. If $P_E$ kills $N$, complex
+conjugation is central in $\Gal(E^{\mathrm{nor}}/\Q)$. If it is
+trivial, that normal field is totally real. Otherwise its fixed field
+is totally real, since $c(gx)=g(cx)=gx$ for every $c$-fixed $x$ and
+every embedding $g$. The normal field is then a totally imaginary
+quadratic extension of that fixed field, hence CM. Central conjugation
+restricts to each subfield: it either acts trivially, making the
+subfield totally real, or has a totally real fixed field of index two,
+making the subfield CM.
+
+Conversely, the normal closure of a totally real field is totally real;
+the normal closure of a CM field is CM, with central complex
+conjugation. This last standard characterization is
+\cite[Proposition~1.4 and Corollary~1.5]{MilneCM}. In either case $N$
+acts trivially on $E^{\mathrm{nor}}$ and hence on $P_E$.
+\end{proof}
+
+The finite-order Hecke inputs over totally real bases satisfy the same
+condition, even when their base fields vary. To see this, let $E$ be
+totally real, let $\chi$ have one common sign
+$\delta\in\{1,-1\}$ at its real places, and choose $B$ to contain
+the normal closure of the cyclic class field cut out by $\chi$.
+Write $J=\Gal(B/E)$ and let $\vartheta$ be the corresponding
+one-dimensional character of $J$. Every $t^{-1}ct$ lies in $J$, and
+real-place reciprocity gives
+\[
+ \vartheta(t^{-1}ct)=\delta\quad(t\in G).
+\]
+In the coset basis of $\operatorname{Ind}_J^G\vartheta$, $c$ fixes
+each coset and acts on it by $\delta$. Its action is therefore
+$\delta I$, so the induced representation kills $N$. This proof
+does not require $E/\Q$ to be Galois. The elementary formula
+\[
+ \ker\bigl(\operatorname{Ind}_J^G\vartheta\bigr)
+       =\bigcap_{t\in G}t\ker(\vartheta)t^{-1}
+\]
+also shows that the normal closure of the character's class field is
+totally real for $\delta=1$ and CM for $\delta=-1$.
+
+Thus all the original totally real/CM zeta inputs and uniform-sign
+Hecke inputs kill $N$. Dirichlet-norm twists preserve this property,
+because every one-dimensional character of $G$ kills commutators and
+induction commutes with such twists. The property is also preserved
+by direct sums, subrepresentations, quotients, tensor products and
+duals. Virtual differences stay in the image of the representation
+ring of $G/N$. This is the finite version of the description of
+$\Q^{\mathrm{cm}}$ by commutators with complex conjugation in
+\cite[Remark~1.6]{MilneCM}.
+
+\begin{theorem}[Scope of finite signed Artin-factor transfers]
+\label{thm:cubic-factor-obstruction}
+Let $E\subseteq B$, and let $\chi_E$ be the character of $P_E$.
+Suppose that $m\in\Q\setminus\{0\}$ and $b_j\in\Q$ satisfy
+\[
+ m\chi_E=\sum_{j=1}^r b_j\chi_j,
+\]
+where every $\chi_j$ is a character, or virtual character, inflated
+from $G/N$. Then $E$ is totally real or CM.
+
+Consequently an exact finite identity expressing a nonzero rational
+power of $\zeta_E$ as a product of rational powers of the preceding
+known Artin $L$-functions cannot supply an additional field. The same
+conclusion holds after omission of finitely many Euler factors.
+\end{theorem}
+
+\begin{proof}
+For $n\in N$, one has $\chi_j(n)=\chi_j(1)$. Comparing the assumed
+identity at $n$ and $1$, and using $m\ne0$, gives
+$\chi_E(n)=\chi_E(1)=[E:\Q]$. Since $\chi_E(n)$ counts fixed
+cosets, $n$ fixes every coset. Lemma~\ref{lem:cubic-central-conjugation}
+applies.
+
+For the $L$-function assertion, choose a common finite Galois field $B$
+through which all the representations factor. Interpret rational
+exponents by clearing denominators and moving negative integral powers
+to the opposite side, on a right half-plane of absolute convergence.
+No branch choice is needed. Equality of logarithmic derivatives gives
+equality of the coefficients at every rational prime outside the finite
+omitted and ramified sets. These coefficients are Frobenius traces.
+Chebotarev supplies such primes in every conjugacy class of $G$, so
+the equality implies the character identity already considered.
+\end{proof}
+
+This statement concerns exact identities of finite Artin Euler products;
+it permits finite bad Euler factors but no unspecified analytic factor.
+Even a proposed identity
+\[
+ \zeta_E(s)^m L_{\Q}(s,W)
+       =\prod_j L_{\Q}(s,V_j)^{b_j}
+\]
+with positive integers $m$, nonnegative integers $b_j$, an actual
+finite-image representation $W$, and $N$-trivial $V_j$ cannot evade
+the obstruction. Semisimplicity would make $P_E$ a direct summand of
+an $N$-trivial representation. Allowing negative powers of the known
+factors or clearing rational denominators does not change that
+argument. A merely virtual extra factor with independently proved
+holomorphy, or another analytic identity, would be additional input
+and is not excluded by this theorem.
+
+For the cubic $F$ above, take $B=M$. Complex conjugation is a
+transposition, $N=A_3$, and $G/N\simeq C_2$. The complete small
+character calculation is
+\[
+\begin{array}{c|rrr}
+ &1&(12)&(123)\\ \hline
+ \text{trivial}&1&1&1\\
+ \text{sign}&1&-1&1\\
+ \rho&2&0&-1\\
+ P_F&3&1&0
+\end{array}
+\]
+Every rational combination of the first two rows has equal values at
+$1$ and $(123)$; $P_F$ does not. Thus its standard constituent is
+precisely the missing one. On that constituent $c$ has eigenvalues
+$1$ and $-1$, and its action is not central.
+
+Subfield descent and arithmetic equivalence do not change this result:
+subfields of totally real/CM fields remain in that class, and equality
+of Dedekind zeta functions gives equality of permutation characters
+in a common normal closure; see \cite[Theorem~2.8 and Corollary~2.9]
+{SutherlandArithmetic}. Brauer induction can express the missing
+constituent using characters of subgroups, but at least one term must
+leave the $N$-trivial class. Solvability of $S_3$ supplies the Hecke
+description in \eqref{eq:cubic-factor}, not RH for that Hecke factor.
+
+These observations delimit finite algebraic transfers, not every
+possible analytic implication of the original theorems. They leave
+the explicit function $L_f$ and its kernel \eqref{eq:cubic-bilateral-transform}
+as a concrete test for additional period, integrality, or zero-location
+arguments. The real-axis theorem is unconditional, while the nonreal
+zeros of this factor remain untreated here.
+
+\subsection{What the period calculation gives, and what it leaves open}
+
+The critical-value obstruction does not prevent a useful leading-term
+calculation. Let
+\[
+ V(\tau)=\sqrt{\operatorname{Im}\tau}\,|\eta(\tau)|^2,\qquad
+ \tau_0=\frac{-1+i\sqrt{23}}2,\quad
+ \tau_1=\frac{-1+i\sqrt{23}}4,\quad
+ \tau_2=\frac{1+i\sqrt{23}}4.
+\]
+These correspond to the three reduced forms of discriminant $-23$,
+$[1,1,6]$, $[2,1,3]$ and $[2,-1,3]$; their list also verifies the
+class number three. Complex conjugation gives $V(\tau_1)=V(\tau_2)$.
+Kronecker's limit formula for the partial zeta functions
+\cite[eq.~(1.2)]{MasriKronecker}, summed against $\psi$, cancels their
+common pole and all class-independent constants. Since the character
+values are $1,\omega,\omega^2$ with $\omega+\omega^2=-1$, it gives
+\begin{equation}\label{eq:cubic-kronecker}
+ L_f(1)=\frac{2\pi}{\sqrt{23}}
+             \log\frac{V(\tau_1)}{V(\tau_0)},\qquad
+ L_f'(0)=\log\frac{V(\tau_1)}{V(\tau_0)}.
+\end{equation}
+The second equality follows also from
+$\Lambda_f(0)=\Lambda_f(1)$ and the simple zero of $L_f$ at zero.
+The elliptic-unit version of such leading-term formulas is recorded
+in \cite[eq.~(2.4)]{OukhabaEllipticUnits}.
+
+\begin{proposition}[Exact leading terms]\label{prop:cubic-leading-terms}
+For the positive real root $\alpha$ of $X^3-X-1$,
+\[
+ L_f'(0)=\log\alpha,\qquad
+ L_f(1)=\frac{2\pi}{\sqrt{23}}\log\alpha,\qquad
+ \frac{V(\tau_1)}{V(\tau_0)}=\alpha.
+\]
+\end{proposition}
+
+\begin{proof}
+The Minkowski bound for $F$ is
+$(4/\pi)(3!/3^3)\sqrt{23}<2$, so every ideal class contains an
+integral ideal of norm one and $h_F=1$. The unit $\alpha$ has norm
+one. We check directly that it is fundamental.
+
+If a positive unit $\epsilon$ satisfied $1<\epsilon<\alpha$, it
+would have degree three, conjugates $\epsilon,z,\bar z$, and norm
+$\epsilon|z|^2=1$. Write its minimal polynomial as
+$X^3-aX^2+bX-1$, with $a,b\in\Z$. Then
+\[
+ \epsilon-2/\sqrt\epsilon\le a\le\epsilon+2/\sqrt\epsilon,
+ \qquad b=a\epsilon-\epsilon^2+\epsilon^{-1}.
+\]
+Since $1<\alpha<4/3$, the first inequality puts $a$ in
+$\{0,1,2,3\}$. For each such $a$, the function
+$g_a(t)=at-t^2+t^{-1}$ is strictly decreasing for $t>1$:
+$g_a'(t)\le3-2t-t^{-2}<0$. Its endpoint values are
+$g_a(1)=a$ and $g_a(\alpha)=a\alpha-1$, using
+$\alpha^{-1}=\alpha^2-1$. Hence $b\in(a\alpha-1,a)$.
+For $a=0,1,2,3$, respectively, this interval is contained in
+$(-1,0),(0,1),(1,2),(2,3)$, contradicting $b\in\Z$.
+Dirichlet's unit theorem therefore gives regulator $\log\alpha$.
+
+The only roots of unity in the real cubic field are $\pm1$.
+The analytic class number formula and \eqref{eq:cubic-factor} yield
+\[
+ L_f(1)=\operatorname*{Res}_{s=1}\zeta_F(s)
+       =\frac{2\pi}{\sqrt{23}}\log\alpha.
+\]
+Now apply \eqref{eq:cubic-kronecker}.
+\end{proof}
+
+The determinant comparison in the proposed extension needs information
+about a logarithmic derivative, rather than only this leading term.
+The difference can be made exact. Put $A=\sqrt{23}/(2\pi)$ and
+write
+\[
+ L_f(s)=a s+b s^2+O(s^3),\qquad
+ a=L_f'(0)=\log\alpha,\quad b=\tfrac12 L_f''(0).
+\]
+Using $\Gamma(s)=s^{-1}-\gamma+O(s)$ and $A^s=1+s\log A+O(s^2)$
+in the functional equation gives
+\begin{equation}\label{eq:cubic-next-coefficient}
+ \frac{L_f'}{L_f}(1)
+   =2\gamma-2\log A-\frac{L_f''(0)}{2L_f'(0)}.
+\end{equation}
+Indeed $\Lambda_f'(0)/\Lambda_f(0)=b/a+\log A-\gamma$, while
+$\Lambda_f'(1)/\Lambda_f(1)=\log A-\gamma+L_f'/L_f(1)$;
+the two derivatives have opposite signs. Thus knowing the elliptic
+unit or $L_f'(0)$ does not determine the next coefficient in this
+identity.
+
+There is also a distinction between the weighted logarithm in
+\eqref{eq:cubic-kronecker} and an ordinary algebraic norm. If $g$
+generates $\Gal(M/k)\simeq C_3$, then in the complex group algebra
+\[
+ (1+g+g^2)e_\psi=0,\qquad
+ e_\psi=\tfrac13\sum_{j=0}^2\psi(g)^{-j}g^j.
+\]
+Consequently an unweighted sum over the three conjugates annihilates
+this character component. The paired character has weights
+$(2,-1,-1)$, whose sum is zero; simply taking a full norm does not
+recover that weighted period. This observation does not exclude a
+new construction which retains the character component. It identifies
+what such a construction must preserve.
+
+The supplied Kings--Sprang and Fl\'orez results
+\cite{KingsSprang2025,Florez2026} remain relevant for critical
+algebraic twists, with their normalization and local hypotheses. The
+finite-order $\psi$ here is noncritical. Neither those cited statements
+nor the leading-term identity above supplies a nonzero determinant at
+each scale with the matching archimedean and finite-place main terms
+for this character. Such an estimate is still needed.
+
+\subsection{A single explicit sufficient estimate}
+
+We can specify the remaining analytic target without introducing an
+auxiliary character family. Let
+\[
+ D(s)=\frac{L_f'}{L_f}(s),\qquad
+ -D(s)=\sum_{n\ge1}b(n)n^{-s}\quad(\Rea s>1).
+\]
+Here $b(n)$ is real, vanishes unless $n$ is a prime power, and at an
+unramified prime satisfies
+$b(p^m)=\operatorname{Tr}(\rho(\Frob_p)^m)\log p$. More explicitly,
+\[
+\begin{array}{c|c}
+ \text{Frobenius class at }p\ne23 & b(p^m)/\log p\\ \hline
+ 1 & 2\\
+ (12) & 0\text{ for odd }m,\ 2\text{ for even }m\\
+ (123) & 2\text{ if }3\mid m,\ -1\text{ otherwise}
+\end{array}
+\]
+At the ramified prime $23$, $b(23^m)=\log23$. In particular
+$|b(p^m)|\le2\log p$. Define the continuous piecewise smooth
+remainder
+\begin{equation}\label{eq:cubic-remainder}
+ R_f(x)=\sum_{n\le x}b(n)\left(\frac1n-\frac1x\right)+D(1)
+ \qquad(x\ge1).
+\end{equation}
+The sum has no jump when $x$ crosses an integer, since the new term
+then has weight zero.
+
+\begin{proposition}[One-sided criterion for this cubic factor]
+\label{prop:cubic-one-sided}
+Suppose that for every $0<\epsilon<1/2$ there is $C_\epsilon\ge0$
+such that
+\begin{equation}\label{eq:cubic-missing-bound}
+ R_f(x)\le C_\epsilon x^{-1/2+\epsilon}\qquad(x\ge1).
+\end{equation}
+Then $L_f$ has no zero with $\Rea s>1/2$, and all its zeros in
+$0<\Rea s<1$ lie on the critical line. Given RH for $\zeta$, this
+would establish ERH for $F$.
+An eventual bound in \eqref{eq:cubic-missing-bound} suffices, since
+one can enlarge $C_\epsilon$ on a compact initial interval.
+\end{proposition}
+
+\begin{proof}
+The coefficient bound gives $R_f(x)=O(1+\log^2x)$, so its Mellin
+integral converges absolutely for $\Rea s>1$. Termwise integration
+yields the exact identity
+\begin{equation}\label{eq:cubic-remainder-transform}
+ \int_1^\infty R_f(x)x^{-s}\,dx
+ =-\frac{D(s)}{s(s-1)}+\frac{D(1)}{s-1}.
+\end{equation}
+Indeed the integral of $(1/n-1/x)x^{-s}$ from $n$ to infinity is
+$n^{-s}/(s(s-1))$. At $s=1$ the singularity on the right is
+removable, since $L_f(1)>0$.
+
+Fix $\epsilon$ and put $\beta=1/2+\epsilon$. By hypothesis,
+$G(x)=C_\epsilon x^{\beta-1}-R_f(x)$ is nonnegative. Its Mellin
+transform, initially in $\Rea s>1$, continues meromorphically as
+\[
+ \frac{C_\epsilon}{s-\beta}
+       +\frac{D(s)}{s(s-1)}-\frac{D(1)}{s-1}.
+\]
+The real-axis theorem makes this expression holomorphic near every
+real $s>\beta$. Landau's theorem for a Mellin integral with
+nonnegative integrand says that a finite abscissa of convergence
+must be a singularity on the real axis; see \cite[\S15.1]{MV}.
+The abscissa is at most $1$ from the growth bound. It must therefore
+be at most $\beta$ (or be $-\infty$). The integral is consequently
+holomorphic on $\Rea s>\beta$. Subtracting it from
+$C_\epsilon/(s-\beta)$ proves that the right side of
+\eqref{eq:cubic-remainder-transform} is holomorphic there.
+
+A zero $\rho$ of $L_f$ of multiplicity $m\ge1$ with
+$\Rea\rho>\beta$ would give that expression a pole of residue
+$-m/(\rho(\rho-1))\ne0$. Here $\rho=1$ is excluded by positivity,
+and $\rho=0$ is outside the half-plane. This contradiction proves
+nonvanishing on $\Rea s>\beta$. Letting $\epsilon$ decrease to zero
+and using the functional equation proves the claim.
+\end{proof}
+
+\noindent\textbf{The unresolved assertion is
+\eqref{eq:cubic-missing-bound}.}
+This inequality has not been proved in this revision. The proposition
+turns the new-field goal into a specific estimate for explicitly
+described prime-power coefficients. Finite coefficient checks or
+numerical evaluation of $D(1)$ cannot establish its uniform control
+for arbitrarily large $x$.
+
+\subsection{Formalization and checks}
+
+The new \texttt{EtaPositivity.lean} uses Mathlib's actual Dedekind eta
+function. It proves its equality on the imaginary axis with the real
+infinite product, strict positivity for $y>0$, and positivity of
+$\eta(iy)\eta(23iy)$. It also proves positivity and nonvanishing of
+the real Mellin integral \emph{assuming its integrability}. The
+small-$y$ inversion formula, the all-$s$ integrability proof, and the
+identification with $L_f$ are established mathematically above but
+are not asserted to have been formalized in this file.
+
+The new \texttt{S3Obstruction.lean} uses the actual permutation group
+\texttt{Equiv.Perm (Fin 3)}, fixed-point counts and permutation signs.
+It proves that no nonzero rational multiple of the permutation
+character, or its standard summand, lies in the span of the trivial
+and sign characters. It also proves that a homomorphism making the
+chosen transposition commute with the three-cycle must kill that
+three-cycle. The number-field/Galois and Chebotarev identifications
+in the mathematical argument are not formalized in this module.
+
+Together with the previous four independent modules, these additions
+give 44 audited declarations checked under Lean~4.36.0 and the pinned
+Mathlib revision. Their reports contain only the standard logical
+axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}, or no axioms. No ERH premise has been introduced
+as an axiom, and the full original development has not been rebuilt.
+
+A separate \texttt{ConditionalLandau.lean} formalizes the analytic closing
+step for an entire function using its actual
+\texttt{analyticOrderNatAt} multiplicities and the existing
+\texttt{New.IsPolar.landau}. The polar transform, exact residue formula,
+nonvanishing on the real ray $[1,\infty)$, and eventual one-sided bounds
+of exponent $-1/2+\epsilon$ remain explicit hypotheses. Its conclusion
+is nonvanishing on $\Rea s>1/2$. The residue sign in $(0,1)$ follows
+from nonnegative multiplicities, so this formal version does not need
+to assume nonvanishing on that real interval. The 11 original modules
+needed for Landau were compiled, and the existing Landau theorem plus
+all three new conditional theorems passed a separate axiom audit with
+only the standard logical axioms. The transform identity and estimates
+have not been instantiated with the cubic Hecke function in Lean.
+
+The reproducible script \texttt{scripts/check\_cubic23.py} verifies
+the polynomial discriminant, signature and irreducibility, the list
+of reduced quadratic forms, and the equality
+$a_p=\#\{x\bmod p:x^3-x-1=0\}-1$ at every prime $p\le1000$,
+including $23$. It checks the eta inversion and
+$\Lambda_f(1)=\log\alpha$ numerically at 50 decimal working
+precision. The output explicitly distinguishes these numerical
+checks from interval arithmetic or a certificate about zeros.

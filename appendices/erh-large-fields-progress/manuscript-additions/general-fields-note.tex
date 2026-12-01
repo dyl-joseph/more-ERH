@@ -1,0 +1,54 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor,url,needspace}
+\definecolor{linkblue}{RGB}{28,66,105}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\hypersetup{pdftitle={General fields and ERH: proved reductions and remaining hypotheses}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\N}{\mathrm N}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Gal}{Gal}
+\setlength{\emergencystretch}{2em}
+\title[General fields and ERH]{General fields and the extended Riemann hypothesis:\\proved reductions and remaining hypotheses}
+\author{AI-assisted working analysis}
+\date{30 November 2026}
+\begin{document}
+\begin{abstract}
+We examine whether the Eisenstein--Kronecker integrality and interpolation
+theorems of Kings--Sprang and Fl\'orez supply an extension of the Axiom Math
+manuscript from totally real and CM fields to arbitrary number fields.
+They provide relevant arithmetic input but do not establish the missing
+complex zero-free estimate. We prove criticality obstructions, a
+denominator-sensitive norm bound, and a reduction of general ERH to fields
+containing any fixed imaginary quadratic field. The accompanying Lean
+additions formalize elementary obstruction and conditional transfer steps;
+they do not establish the general ERH premise.
+\end{abstract}
+\maketitle
+\noindent This note is the standalone version of the section added to the
+review copy of Axiom Math's manuscript, read at commit
+\texttt{529cccf451fb}. It is not an author-approved revision or an independent
+certification of the original proof. The formal source was read at commit
+\texttt{c578e9b1b80b}; the separate verification report records the checks
+actually performed on the additions.
+\input{sections/general-fields}
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

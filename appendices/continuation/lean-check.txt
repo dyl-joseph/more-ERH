@@ -1,0 +1,5 @@
+'ERHSymmetricTransfer.vanishingFixedFieldForcesOdd' depends on axioms: [propext, Quot.sound]
+'ERHSymmetricTransfer.kleinOrderBound' depends on axioms: [propext, Quot.sound]
+'ERHSymmetricTransfer.symmetricOrderTransfer' depends on axioms: [propext, Quot.sound]
+'ERHSymmetricTransfer.degreeTwoDescent' depends on axioms: [propext, Quot.sound]
+'ERHSymmetricTransfer.commonOddSign' depends on axioms: [propext, Quot.sound]

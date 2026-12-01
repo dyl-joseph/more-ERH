@@ -1,0 +1,123 @@
+\subsection{What the formal code proves}
+\label{subsec:large-formalization}
+
+The new Lean modules work with actual Mathlib groups and number fields.
+They do not replace these objects by numerical labels or by an abstract
+predicate called ERH. The arithmetic and analytic interfaces have explicit
+boundaries, so the formalization can be extended without hiding a missing
+number-theoretic input.
+
+\begin{description}
+\item[\texttt{DihedralFamily}]
+An explicit homomorphism from \texttt{DihedralGroup n} to permutations
+of \texttt{ZMod n} is constructed. For odd $n>1$, its fixed-point
+counts at the identity, a nonidentity rotation and a reflection are
+$n,0,1$. The corresponding augmentation traces are $n-1,-1,0$.
+Prime-power trace formulas and the obstruction to expressing this
+character through the orientation quotient are proved. Centralizing a
+reflection in an odd dihedral quotient forces its rotations to vanish.
+
+\item[\texttt{AffineFamily}]
+The group is Mathlib's \texttt{AffineEquiv K K K} over a finite field
+$K$, with $q=|K|$. The code proves its order $q(q-1)$ and the
+fixed-point counts for translations and for maps with slope different
+from one. The augmentation character cannot be any function of the
+linear part alone, even after multiplication by a nonzero rational.
+This includes the obstruction to a linear combination of characters
+inflated from $K^\times$.
+
+\item[\texttt{PureField}]
+The field is the actual quotient
+\texttt{AdjoinRoot (X\^{}p - 2)} over $\Q$. Irreducibility,
+degree $p$, its defining equation, and an explicit embedding into $\R$
+are proved. For odd primes, uniqueness of the real root gives the
+signature $(1,(p-1)/2)$, using Mathlib's infinite places and its actual
+totally-real and CM predicates. Concrete degree and signature results
+for $p=101,1009$ are included. Euclid's theorem gives fields of
+arbitrarily large degree in this family, with the non-CM conclusion
+proved for the constructed fields.
+
+\item[\texttt{CyclotomicKummerField}]
+The base is \texttt{CyclotomicField p Q}, and the extension is obtained
+by adjoining a root of $X^p-2$ over that base. A norm argument proves
+that $2$ cannot be a $p$th power in any number field whose degree is
+not divisible by $p$: applying the rational $2$-adic valuation to a
+hypothetical equality of norms would give
+$p\,v_2(\mathrm N(b))=[K:\Q]$. This proves relative degree $p$
+and absolute degree $p(p-1)$ in the cyclotomic case, including the
+degrees $10\,100$ and $1\,017\,072$. The field is proved to be a
+splitting field of $X^p-2$ over $\Q$, hence Galois, and its actual
+automorphism group has order $p(p-1)$. For $p>2$ its signature is
+$(0,p(p-1)/2)$ and it is non-CM. This last assertion is obtained from
+the actual CM conjugation: if $\alpha^p=2$ in a CM field and
+$p=2k+1$, then $\beta=\alpha\overline\alpha$ lies in its maximal
+totally real subfield, and $\beta^{k+1}/2$ would be a $p$th root
+of $2$ there. That would embed the proved mixed-signature pure field
+into a totally real field, a contradiction.
+
+\item[\texttt{SignedKernel}]
+Six comparison theorems cover the real and complex lower-envelope
+argument, positivity and nonvanishing of the resulting Bochner
+integrals, and the hyperbolic-cosine weight bounds. Integrability and
+the strictly positive integral of the lower envelope are hypotheses.
+They are not claimed to follow automatically from a finite sample.
+
+\item[\texttt{FiniteHeight}]
+Eight theorems formalize the closing argument for an actual complex
+function. An imaginary-part identity
+$\operatorname{Im}F(1/2+\eta+iv)=\eta v Q(\eta,v)$,
+strict positivity of $Q$, and separate real-axis nonvanishing force
+every zero in the rectangle onto the critical line. Actual
+\texttt{HasDerivAt} hypotheses with derivative $-vQ(0,v)$ imply
+strict decrease of the real critical value. The intermediate value
+theorem and opposite endpoint signs then give a unique actual
+critical-line zero; a positive final value gives nonvanishing on
+the whole segment. The identity, derivative, and certified bounds
+remain hypotheses. Complex analytic multiplicity one, and the
+identification of this interface with the specific Hecke functions,
+are not formalized in this module.
+\end{description}
+
+The four field and group modules have $85$ audited theorem declarations;
+\texttt{SignedKernel} adds six and \texttt{FiniteHeight} adds eight,
+for $99$ in this continuation. These
+counts include supporting lemmas and concrete specializations, not
+$99$ independent number-theoretic advances. Together with the previously
+checked $47$ declarations, the additions have $146$ audited declarations.
+Their audit roots are accompanied by reproducible checkers, which verify
+Lean~4.36.0 and the pinned Mathlib commit
+\[
+ \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+\]
+They compile the relevant sources and reject axiom reports containing anything beyond
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The completed logs list each audited theorem. No new literature axiom,
+admitted proof, or ERH assumption is introduced in these modules.
+
+The following identifications remain mathematical arguments in the note:
+the degree-$101$ Hilbert class field and its Galois action, its class-group
+and theta coefficient certificates, the Artin--Hecke factorizations,
+and the identification of the Mellin integrals with those factors.
+The Python interval checkers and their analytic error estimates are
+not a complete Lean proof of Theorems~\ref{thm:large-certified-rectangle}
+and~\ref{thm:large-finite-rh}.
+Likewise the affine group module does not identify the full Galois
+action of the constructed Kummer field with that group.
+
+The previously checked \texttt{ConditionalLandau} module supplies the
+abstract analytic closing step with polar data and prime-remainder
+bounds as explicit hypotheses. It has not been instantiated with
+verified bounds for any of the three families. The complete original ERH
+development and its literature assumptions have not been independently
+certified by these additions.
+
+\subsection{The outstanding mathematical task}
+
+There are now explicit non-CM fields in unbounded degrees, precise
+entire factors, exact finite certificates, an applicable arithmetic
+unit construction, and a conditional analytic criterion. None of
+these by itself establishes \eqref{eq:large-missing-bound}. A further
+proof must control the prime remainder uniformly as $x\to\infty$,
+with the square-root exponent and the stated sign. That is the
+remaining global claim, rather than an unverified step concealed in
+the field construction or the formal code.

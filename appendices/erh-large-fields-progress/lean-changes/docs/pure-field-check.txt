@@ -1,0 +1,26 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib revision: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Checking lean/New/GeneralNumberFields/PureField.lean
+Checking independent axiom audit
+'GeneralNumberFields.PureField.rat_pow_ne_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.PureField.definingPolynomial_irreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.PureField.root_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.PureField.field_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.PureField.is_number_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.PureField.positiveRealRoot_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.PureField.realEmbedding_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.PureField.nrRealPlaces_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.PureField.nrComplexPlaces_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.PureField.not_totally_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.PureField.not_totally_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.PureField.not_cm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.PureField.field_degree_101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.PureField.signature_101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.PureField.field_degree_1009' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.PureField.signature_1009' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.PureField.arbitrarily_large_nonCM_fields' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Verified 17 audited declarations; unexpected axioms: none.

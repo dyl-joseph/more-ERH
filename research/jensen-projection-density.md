@@ -1,0 +1,45 @@
+# What zero density supplies to the Jensen projection argument
+
+Let \(G(z)=\Lambda(1/2+\sqrt z)\) for a centered even real completion, with a pole-removing factor if appropriate. Use the genus-zero hypotheses and notation of the companion saddle proof. The saddle argument makes essential use of the gamma factors and a Dirichlet series uniformly close to one on the far right. The following density computation describes what can already be deduced from the source zeros as projected points, and where that method stops. The counting convention is positive ordinates, with multiplicities.
+
+## Fixed-character concentration at the critical line
+
+Let \(L=L_F(s,\chi)\) for a fixed primitive finite-order character of an imaginary quadratic field, noninvariant under conjugation, so its induction is cuspidal. The arithmetic conductor is \(|d_F|N\mathfrak f_\chi\); the analytic conductor at \(t\asymp T\) is \(\asymp_\chi T^2\). The local roots have absolute value at most one, giving \(|a_m|\le d(m)\). The same bound holds for the coefficients of \(1/L\).
+
+On the critical line \(\int_T^{2T}|L(1/2+it)|^2dt\ll_{\epsilon,\chi}T^{1+\epsilon}\). For details use the Mellin-smoothed approximate functional equation with test \(e^{w^2}\). Its two sums can be cut at \(T^{1+\eta}\) with \(O(T^{-10})\) error by moving the weight contour sufficiently far right. On \(\Re w=\eta\), the gamma ratio times \(e^{w^2}/w\) is \(O_{\chi,\eta}(T^\eta e^{-(\Im w)^2/2})\), by Stirling, uniformly for the dyadic heights. On this line the length cut is already in place. Minkowski, followed by the Dirichlet-polynomial mean-value theorem for the fixed-\(\Im w\) polynomials, bounds each \(L^2\) norm by
+\[
+ O_{\chi,\eta}\left(T^\eta(T+T^{1+\eta})^{1/2}
+    \big(\sum_{m\ge1}d(m)^2m^{-1-2\eta}\big)^{1/2}\right).
+\]
+The dual prefactor has modulus one. This separates the \(t\)-dependent weights, and \(\eta\) is arbitrarily small. [Harcos, approximate functional equations](https://doi.org/10.1155/S1073792802111184) · [Montgomery–Vaughan, mean values of Dirichlet polynomials](https://doi.org/10.1112/jlms/s2-8.1.73)
+
+For completeness one can get the requested \(o(T\log T)\) just by Littlewood's rectangle lemma. Fix \(1/2<\sigma_0<\sigma\). A smooth length-\(T\) cutoff \(P_T\) of the original Dirichlet series equals \(L\) plus an \(L^2[T,2T]\) error of norm \(O_{\epsilon,\chi,\sigma_0}(T^{(1+\epsilon)/2}T^{1/2-\sigma_0})\). To see this, take a smooth cutoff identically one up to 1, zero above 2, and move its Mellin contour to real part \(1/2-\sigma_0\), crossing just the pole at 0. The rapidly decreasing Mellin transform, the critical-line mean square and polynomial growth control the shifted integral, including the tails beyond the dyadic interval. The mean-value theorem for \(P_T\) then gives \(\int_T^{2T}|L(\sigma_0+it)|^2\,dt\ll_{\chi,\sigma_0}T\), since the Dirichlet coefficients are square summable with that weight. Littlewood's lemma on \([\sigma_0,2]\) bounds \(\sum(\Re\rho-\sigma_0)_+\) by \(O_{\chi,\sigma_0}(T)\) there, using Jensen's inequality for \(\int\log|L|\), a bounded Euler logarithm at 2, and the standard \(O_\chi(\log T)\) horizontal arguments. The latter follows by applying Jensen's disk formula to the real part of the normalized horizontal restriction, starting at a fixed right point where the Dirichlet series is within \(1/2\) of 1; polynomial growth on a larger disk bounds the number of crossings by \(O_\chi(\log T)\). Pick nearby boundary heights avoiding zeros and use the local \(O_\chi(\log T)\) zero count. Hence \(N(\sigma;T,2T)\ll_{\chi,\sigma}T\), which proves the desired density statement on summing dyadic intervals. Real self-dual symmetry gives the two-sided version around \(1/2\).
+
+The level-23 unramified order-three class character satisfies a stronger published estimate. Rezvyakova's Lemma 2 gives \(N_\chi(\sigma;T,2T)\ll T^{1-c(\sigma-1/2)}\log T\), with \(c>0\) absolute, in her ordinary ideal-class setting. This permits the cutoff \(\sigma=1/2+\phi(T)/\log T\), with \(\phi\to\infty\). The general ray conductor statement above only uses the fixed-character mean square. [Rezvyakova, Lemma 2](https://doi.org/10.4213/im9664e)
+
+## The leading constant of the full projection barrier
+
+Write \(L_h(z)=h\Re z+\Im z\), \(U(h)=\sup_\rho L_h(\rho)\), and \(\Phi_h(B)=\sum_\rho (B-L_h(\rho))^{-1}\). Let \(\Delta\) be a bound for \(|\Re\rho_s-1/2|\) in the original \(s\)-plane. For \(B=h\Delta^2+\kappa\Delta^2/h\), fixed \(\kappa>1\), every denominator is positive, including at the exceptional roots. If \(N_{\rm exc}(\delta,T)=o(T\log T)\) for every fixed \(\delta>0\), then
+\[
+ B\Phi_h(B)\sim \frac{D\Delta\sqrt\kappa}{4h}\log(1/h).
+\]
+Indeed rescale the positive ordinates by \(y=h\gamma/\Delta\). The on-axis kernel tends to \(\kappa/(\kappa+y^2)\) of integral \(\pi\sqrt\kappa/2\); partial summation gives the stated main term. All kernels at bounded displacement are majorized by \(C_\kappa/(1+y^2)\). Discarding the exceptional ordinates on a compact range of \(y\) costs \(o(h^{-1}\log(1/h))\). The tails are uniformly integrable by the zero count, and then \(\delta\downarrow0\) gives the on-axis profile. Thus \(h=(D\Delta/4+\epsilon)\log n/n\) works in the projected derivative barrier, giving degree coefficient \(16/(D^2\Delta^2)\) as a strict supremum guaranteed by this argument. This is 16 at \(D=2,\Delta=1/2\).
+
+There is an exact way to state the role of outliers. Put \(E=\limsup_{\gamma\to\infty}|e|\) for centered source zeros \(e+i\gamma\). Then, under the same central density hypothesis,
+\[
+ \limsup_{h\downarrow0}\frac{h}{\log(1/h)}
+        \inf_{B>U(h),\,B>0} B\Phi_h(B)=DE/4 .
+\]
+For the upper bound use any positive displacement bound strictly bigger than \(E\), remove the finite initial exceptions from the strip estimate, then retain their \(O(1)\) contribution in the sum once \(B\asymp 1/h\). Let \(\kappa\downarrow1\) and the new displacement bound decrease to \(E\). For the lower bound when \(E>0\), along zeros with \(|e_j|\to E,\ \gamma_j\to\infty\), take \(h_j=|e_j|/\gamma_j\) and the sign of \(e_j\) giving the upper projection. Then \(U(h_j)\ge e_j^2/h_j+h_je_j^2\). The paired mean of \(B/(B-L_h)\) is always at least \(B/(B+h\gamma^2)\), by convexity and \(-he^2\) in the denominator. Its positive-ordinate sum is increasing in \(B\), so evaluate it at \(e_j^2/h_j\). Partial summation gives \((D|e_j|/(4h_j))\log(1/h_j)(1+o(1))\). This proves the lower bound, including every permissible choice of barrier point. It explains how infinitely sparse exceptional pairs can set the projected constant. A model obtained by adding one fixed-displacement pair at each of an arbitrarily sparse sequence of heights has central density while \(E>0\). The lower bound applies to the source barrier; it gives no lower bound on the sector angle of the actual complex derivative. The latter is much smaller in the arithmetic case by the saddle proof.
+
+## Finitely many off-line pairs
+
+If there are only finitely many off-axis pairs, fix \(B\) strictly greater than zero and than the maximum of their \(|\Im z|\) in the squared variable. For all small \(h\) it is a valid barrier. The finite exceptions contribute \(O(1)\). Partial summation of the on-axis count with the kernel \(B/(B+h\gamma^2)\) gives
+\[
+ B\Phi_h(B)=\frac{D\sqrt B}{8\sqrt h}\log(1/h)+O_{K,B}(h^{-1/2}).
+\]
+Hence a choice \(h=C(\log n/n)^2\), with \(\sqrt C>D\sqrt B/4\), puts the derivative zeros in that sector and gives degrees of order \(n^4/\log^4n\).
+
+In this special case the classical Pólya–Wiman theorem is stronger. The squared completion is real entire of genus zero with at most finitely many nonreal zeros. All sufficiently high derivatives are in the Laguerre–Pólya class. The inherited parabolic bound and the horizontal projection barrier place their real zeros on the negative real axis for large \(n\). Thus **all Jensen degrees** are hyperbolic at every sufficiently large shift. This also explains why even assertion of *all* degrees at every sufficiently large shift would allow finitely many exceptions in the source. A concrete example is \((1-z/z_0)(1-z/\bar z_0)\prod_{j\ge1}(1+z/j^2)\) with \(z_0=(1/4+10i)^2\). [Craven–Csordas–Smith](https://annals.math.princeton.edu/1987/125-2/p06) · [Kim–Kim, statement of the Pólya–Wiman theorem](https://doi.org/10.1016/j.jmaa.2015.09.056)
+
+There is also an exact detection threshold for a single conjugate pair in isolation. If a reciprocal root has modulus \(r>0\) and angle \(\theta\) from the negative real axis, the normalized quadratic factor is \(E(z)=1+2r\cos\theta\,z+r^2z^2\). Its unshifted Jensen polynomial is \(1+2dr\cos\theta\,X+d(d-1)r^2 X^2\); for \(d\ge2\) its discriminant is \(4d r^2(1-d\sin^2\theta)\). Its first failing degree is precisely \(\lfloor\sin^{-2}\theta\rfloor+1\). For an off-line pair from \(e+i\gamma\), this threshold uses \(\sin^{-2}\theta=(\gamma^2+e^2)^2/(4e^2\gamma^2)\). Other factors change the coefficients, so this is not a detection formula for the full arithmetic function.

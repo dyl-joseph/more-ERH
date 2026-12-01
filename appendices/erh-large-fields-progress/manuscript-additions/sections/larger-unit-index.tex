@@ -1,0 +1,49 @@
+\begin{corollary}[The exact index of the constructed units]
+\label{cor:large-unit-index}
+Under the hypotheses of Proposition~\ref{prop:large-unit-cofactor}, let
+$U=\langle v_0,\ldots,v_{h-2}\rangle\subset\mathcal O_H^\times$.
+Then
+\[
+ [\mathcal O_H^\times:\mu_H U]=24^{h-1}h_H,
+\]
+where $\mu_H$ is the group of roots of unity and $h_H$ the class number
+of $H$.  For the degree-$202$ field this index is $24^{100}h_H$.
+\end{corollary}
+
+\begin{proof}
+Since $h$ is odd, the commutator subgroup of
+$\operatorname{Gal}(H/\Q)=\operatorname{Cl}(k)\rtimes\langle c\rangle$
+is $\operatorname{Cl}(k)$: the commutators with $c$ are the squares, and
+squaring is an automorphism of the finite abelian group $\Cl(k)$
+of odd order. Thus $k$ is
+the maximal abelian subfield of $H/\Q$.  Every cyclotomic subfield of $H$
+is contained in $k$, so $\mu_H=\mu_k=\{1,-1\}$ because $D<-4$.
+
+The usual regulator uses $2\log|\cdot|$ at a complex place
+\cite[p.~94]{MilneANT}.  There are
+$h$ such places of $H$, represented by the $h$ embeddings fixing $k$.
+Proposition~\ref{prop:large-unit-cofactor} therefore gives the regulator
+of the subgroup $U$ as
+\[
+ R_U=2^{h-1}\det C^{(r)}
+     =h\,24^{h-1}(h_E R_E)^2.
+\]
+The leading-term class number formula at zero (equivalently the
+residue formula \cite[Theorem~V.2.4]{MilneCFT} and the functional
+equation), applied to
+$\zeta_H=\zeta_k\bigl(\prod_{j=1}^{(h-1)/2}L_j\bigr)^2$, gives
+\[
+ -\frac{h_H R_H}{2}
+   =-\frac h2(h_E R_E)^2.
+\]
+Consequently $R_U/R_H=24^{h-1}h_H$.  The quotient of regulators is
+the index modulo roots of unity, because the logarithmic embedding
+identifies the full unit group modulo torsion with a lattice and $U$
+with a sublattice of full rank.
+\end{proof}
+
+This produces an explicit arithmetic index as well as a nonzero real
+determinant.  For a fixed $H$ it is still a fixed integer.  Replacing
+each generator by its $N$th power only multiplies the index by
+$N^{h-1}$; it does not produce the Frobenius-dependent prime powers
+required by a prime-remainder estimate.

@@ -1,0 +1,117 @@
+% Standalone: pdflatex signature-filter.tex
+% To insert into an article loading amsmath, amssymb and hyperref:
+% \def\SignatureFilterIncluded{1}\input{signature-filter.tex}
+\ifdefined\SignatureFilterIncluded
+  \def\SFstart{}\def\SFfinish{}\def\SFbreak{\par}
+\else
+  \documentclass[11pt]{article}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern,amsmath,amssymb}
+  \usepackage[letterpaper,margin=0.94in,top=0.85in,bottom=0.9in]{geometry}
+  \usepackage[hidelinks]{hyperref}
+\renewcommand*{\HyperDestNameFilter}[1]{SignatureFilter-#1}
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+  \def\SFbreak{\newpage}
+  \def\SFstart{\begin{document}}\def\SFfinish{\end{document}}
+\fi
+\SFstart
+\setcounter{page}{42}
+\begingroup
+\def\QQ{\mathbb Q}\def\CC{\mathbb C}
+\def\Ind{\operatorname{Ind}}\def\Gal{\operatorname{Gal}}
+\def\sgn{\operatorname{sgn}}\def\Std{\operatorname{Std}}
+\def\ord{\operatorname{ord}}
+\section*{Which signatures detect zeros of Dedekind zeta functions?}
+
+A signature is recorded as $(d,r)=([E:\QQ],r_1(E))$, where $r_1$ counts real embeddings. Throughout,
+$1\le r\le d$ and $r\equiv d\pmod 2$. For a set $\mathcal T$ of such pairs consider the condition
+\begin{equation}
+ \forall m\ge1,\ \forall\delta>0,\quad
+ \exists(d,r)\in\mathcal T\quad m\mid d,\qquad r/d\le\delta .
+ \tag{C}\label{sf-condition}
+\end{equation}
+The divisibility and the real proportion must hold for the \emph{same} pair.
+
+\textbf{Signature-filter theorem.}
+If \eqref{sf-condition} holds, every number field $K$ having a real embedding has an extension $E$ of signature in $\mathcal T$ such that $\zeta_E/\zeta_K$ is entire. Thus RH for the fields in the filter implies RH for every field with a real embedding.
+
+If \eqref{sf-condition} fails, there are a finite Galois extension $L/\QQ$ and a genuine rational irreducible representation $W$ of its Galois group with the following properties. Its formal order functional
+$P\mapsto\langle W,P\rangle$ vanishes on the permutation character of every field in the filter, even in arbitrary common Galois overfields. The same holds for totally real fields, CM fields, and fields with solvable normal closure. Nevertheless $W$ occurs once in the permutation character of an explicit field having exactly two real embeddings.
+
+\textbf{Proof of sufficiency.}
+Write $k=[K:\QQ]$ and $u=r_1(K)>0$. Apply \eqref{sf-condition} with $m=2k$ and $\delta=u/k$. Put $h=d/(2k)$ and choose a totally real cyclic field $A/\QQ$ of degree $h$ disjoint from the normal closure of $K$. For $h>1$, take the degree-$h$ subfield of a cyclotomic field of prime conductor $\ell\equiv1\bmod 2h$ unramified in the normal closure. Every nontrivial subfield of $A$ ramifies at $\ell$, proving disjointness. For $h=1$ take $A=\QQ$.
+
+The compositum $P=KA$ is cyclic over $K$ of degree $h$ and has $hu$ real embeddings. The embedding count follows by pairing embeddings of the linearly disjoint fields $K$ and $A$. Since $d$ is even, $r$ is even, and
+\[
+                         1\le r/2\le du/(2k)=hu.
+\]
+Choose $a\in P^\times$ positive at $r/2$ real places and negative at the others. Weak approximation also allows valuation one at a finite prime. Then $E=P(\sqrt a)$ has degree $d$ and exactly $r$ real embeddings. On each of $P/K$ and $E/P$ the relative zeta quotient is a product of entire nontrivial finite-order Hecke $L$-functions. Multiplication proves the assertion pointwise at every height. For zeta divisibility in Galois extensions see \href{https://doi.org/10.2307/2371849}{Brauer, \emph{On the zeta-functions of algebraic number fields} (1947)}.
+
+For example, the pairs $((2j)!,2)$ for $j\ge1$ suffice. Every fixed degree divisor eventually divides $(2j)!$, while $2/(2j)!\to0$. Signatures having exactly one real embedding all have odd degree and fail the test already at $m=2$.
+
+\SFbreak
+\section*{An unavoidable two-real subfield}
+For a prime $n\ge5$, let $L$ be the splitting field of
+\[
+                  f_n(X)=(X^2+16)\prod_{j=1}^{n-2}(X-4j)+2.
+\]
+This polynomial is Eisenstein at $2$. Its unperturbed roots are $4i,-4i$ and $4,8,\ldots,4(n-2)$. On the unit circle about each root the product before adding $2$ has modulus at least $3^{n-1}$. The disks are disjoint, so Rouché's theorem puts one root of $f_n$ in each disk. A disk centered on the real axis has a real root by conjugation. Thus complex conjugation acts as a transposition $c=(12)$. Irreducibility and prime degree give a primitive group. The graph whose edges are the conjugates of $(12)$ is connected, since its components form a block system. Its transpositions generate $S_n$, proving $\Gal(L/\QQ)=S_n$.
+
+Let $W=\sgn\otimes\Std$, where $\Std$ is the sum-zero subspace of the natural permutation representation. The $c$-fixed subspace of $W$ is the line spanned by $v=e_1-e_2$. A permutation fixing $v$ in $W$ preserves $\{1,2\}$. On this line its action is the sign of the permutation induced on the other $n-2$ letters. Hence
+\[
+ J=\operatorname{Stab}_{S_n}(v)=\langle(12)\rangle\times A_{\{3,\ldots,n\}},
+ \qquad F=L^J,\qquad [F:\QQ]=n(n-1).
+\]
+Only one transposition belongs to $J$. The number of $c$-fixed cosets is consequently $|C_{S_n}(c)|/|J|=2$. Also $\dim W^J=1$.
+
+For any real-embeddable $E$, choose a real placement and set $H=\Gal(L/(E\cap L))$, the image of the absolute Galois group of $E$ in $S_n$. Then $c\in H$, so $W^H\ne0$ precisely when $H\le J$. Frobenius reciprocity now gives, allowing conjugate placements,
+\[
+ W\text{ occurs in the permutation character of }E
+ \quad\Longleftrightarrow\quad E\text{ contains a conjugate of }F.
+\]
+Every detecting $E$ therefore has $n(n-1)\mid[E:\QQ]$ and
+$r_1(E)/[E:\QQ]\le 2/[n(n-1)]$, since each real embedding of $F$ has at most $[E:F]$ real extensions. If \eqref{sf-condition} fails at $(m,\delta)$, take a prime $n\equiv1\bmod m$ with $2/[n(n-1)]<\delta$. No field in the filter detects $W$.
+
+These two numerical constraints describe \emph{exactly} the possible detecting signatures for this $W$. Indeed, put $d=q[F:\QQ]$. Every positive even $r\le2q$ is $t_1+t_2$ with each $0\le t_i\le q$ and $t_i\equiv q\bmod2$. For $q>1$, choose at each of the two real places of $F$ a separable real polynomial of degree $q$ with $t_i$ real roots. Weak approximation on the coefficients of monic polynomials preserves these root counts and permits an Eisenstein condition at a finite prime. Adjoining one root produces a degree-$q$ extension of $F$ with exactly $r$ real embeddings. For $q=1$ use $F$ itself.
+
+For a totally real, CM, or solvable-normal-closure field $E$, put $N=L\cap E^{\rm gal}$. In the totally real or CM cases conjugation is central on $N$, so $\Gal(L/N)$ contains the normal subgroup generated by the commutators of $(12)$, namely $A_n$. In the solvable case it contains $A_n$ by perfection. Since $W^{A_n}=0$, these tests also vanish. Inflation of the genuine $W$ to any auxiliary group still has nonnegative multiplicity against every induced linear character. This proves the obstruction within the permutation and Heilbronn-positivity method. The functional is formal zero-order data. Arithmetic zero-freeness for a failing filter could have a different proof.
+
+\SFbreak
+\section*{A zero-count test for the signed factor}
+Write $V=W$, let $K$ be a root field of $f_n$, let $k=L^{A_n}$ be the imaginary quadratic discriminant field, and let $\epsilon$ denote its character. The identity $\Ind_{S_{n-1}}^{S_n}(\epsilon|_{S_{n-1}})=\epsilon+V$ gives
+\[
+ L(s,V)=\frac{L_K(s,\epsilon\circ N_{K/\QQ})}{L_{\QQ}(s,\epsilon)}
+       =\frac{\zeta_{Kk}(s)\zeta_{\QQ}(s)}{\zeta_K(s)\zeta_k(s)} .
+\]
+The numerator Hecke function is entire. For $T\ge1$, let $N_Y(T)$ count zeros of $\zeta_Y$ in the open critical strip with $|\Im s|\le T$, including multiplicities. For the meromorphic $L(s,V)$ use $N_V^+$ and $N_V^-$ for zeros and poles after cancellation. Put $d_Y=|\operatorname{disc}(Y)|$ and $q_V=d_{Kk}/(d_Kd_k)$. Subtracting the four Dedekind zero counts yields unconditionally
+\[
+ N_V^+(T)-N_V^-(T)
+  =\frac{T}{\pi}\log\!\left(q_V
+       (T/(2\pi e))^{n-1}\right)
+    +O\!\left(\log(d_{Kk}d_Kd_k)+(3n+3)\log(2T)\right).
+\]
+The constant is absolute by \href{https://doi.org/10.1090/mcom/3665}{Hasanalizade--Shen--Wong (2022), Theorem 1.1}. There is also an off-line estimate. Fix $K$, $\eta>0$ and $0<\delta\le1/10$. In $\Re s\ge1-\delta$, $|\Im s|\le T$, the zero and pole counts are respectively $O_{K,\eta}(T^{n\delta+\eta})$ and $O_{K,\eta}(T^{2\delta+\eta})$. Indeed, the two Hecke functions in the quotient belong to the Selberg class of degrees $n$ and $1$. Apply \href{https://arxiv.org/html/2408.00617v1}{Pintz, \emph{On the Density Hypothesis for the Selberg class} (2024), (1.8)} to each.
+
+\textbf{An additional constraint for $n=5$.}
+Let $X=L^{\langle(123)\rangle}$, of degree $40$. Take $A_4\le S_5$ fixing a letter, a nontrivial linear character $\lambda$ of $A_4/V_4$, $P=N_{S_5}(\langle(12345)\rangle)$ and a faithful linear character $\mu$ of $P/C_5\simeq C_4$. Put $H=S_2\times S_3$ preserving $\{1,2\}$ and let $\nu$ be the sign of its $S_2$ factor. With induction to $S_5$ understood, one has
+\[
+ \Ind_{C_3}1=2V+1+\epsilon+\Ind_{A_4}\lambda+2\Ind_H\nu .
+\]
+For an exact check use $|C_G(g)|\,|H'|^{-1}\sum_{x\in H'\cap g^G}\chi(x)$ to induce $\chi$ from $H'$. On cycle types $1,2,2^2,3,3\cdot2,4,5$ both sides have values $40,0,0,4,0,0,0$. Each induced nontrivial linear character gives an entire Hecke function. Hence in every bounded subregion $\mathcal R$ of the open strip, $2N_V^+(\mathcal R)\le N_X(\mathcal R)$.
+
+The original degree-$20$ field also gives a count. Put $B=L^H$ and $Z=\Ind_P\mu$. The same class calculation gives
+\[
+ \Ind_J1-\Ind_H1=V+Z.
+\]
+Both sides have values $10,-2,-2,1,1,0,0$ in the order above. Thus the entire quadratic Hecke function $\zeta_F/\zeta_B$ equals $L(s,V)L(s,Z)$, with $L(s,Z)$ entire. For $Y=L^{C_5}$, the seven class values $24,0,0,0,0,0,4$ give a third identity,
+$\Ind_{C_5}^{S_5}1=1+\epsilon+\Ind_{A_4}^{S_5}\lambda+2Z$.
+At a pole of $L(s,V)$ of order $b$, both $L(s,Z)$ and $L(s,\epsilon)$ have zeros of order at least $b$ by the two Hecke quotients. Thus
+\[
+  N_V^+(\mathcal R)\le N_F(\mathcal R)-N_B(\mathcal R),
+  \qquad 3N_V^-(\mathcal R)\le N_Y(\mathcal R).
+\]
+
+For instance, set $D=\max(d_X,d_Y)$ and $a=1/(2\log D)$. In $1-a<\Re s<1$, $|\Im s|<a$, each of $\zeta_X,\zeta_Y$ has at most one zero and it is simple, by \href{https://doi.org/10.1016/j.jnt.2014.06.008}{Ahn--Kwon, \emph{Some explicit zero-free regions for Hecke $L$-functions} (2014), Theorem~1}. The two multiplicity inequalities exclude both zeros and poles of $L(s,V)$ there. At other heights the counting inequalities still apply.
+\endgroup
+\SFfinish

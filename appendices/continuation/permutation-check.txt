@@ -1,0 +1,1 @@
+Passed through n=16: 28 even types, 21 odd types with k >= 3, 120 cycle decompositions.

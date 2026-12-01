@@ -1,0 +1,61 @@
+{
+  "mapping": [
+    {
+      "source": "tmp/large_dihedral_exact.py",
+      "packaged": "certificates/arithmetic.py",
+      "source_sha256": "e76d77ce70ecdfc8f4400986f504fa3493eb54e3c8c454d65191b70dc36581f4",
+      "packaged_sha256": "c07472748cc43c50afd3beb50573e4c76b8cce7a2610e50038b3d48ca472d326",
+      "changes": "Module imports, generated artifact filenames, and dependency/provenance strings only."
+    },
+    {
+      "source": "tmp/large_dihedral_theta_certificate.py",
+      "packaged": "certificates/intervals.py",
+      "source_sha256": "e9e9a1a0d24fb6e233f5d7a6c0264aa3429dde533b080452353c54b0481a118f",
+      "packaged_sha256": "6503b3025b34fc12ecbc33d95482be5111d1f448c26b6e2bd272de2b901de526",
+      "changes": "Module imports, generated artifact filenames, and dependency/provenance strings only."
+    },
+    {
+      "source": "tmp/analytic_methods_real_axis_certificate.py",
+      "packaged": "certificates/real_axis.py",
+      "source_sha256": "5aa448c4bb0130647b380db6159c46c3730175eeb8b00e3caa3ba341b171e42b",
+      "packaged_sha256": "0ebebcad074a434e4808ea0c58c8db3b11dc29ed540757373cea0dd8e51752da",
+      "changes": "Module imports, generated artifact filenames, and dependency/provenance strings only."
+    },
+    {
+      "source": "tmp/analytic_methods_rectangle_certificate.py",
+      "packaged": "certificates/rectangle.py",
+      "source_sha256": "39e16e91dd370b5afe98422dcb6b38382a7b28db0a7589844bac30a677786fea",
+      "packaged_sha256": "3828bd2fd389545c5fa0031204821f194f7ea67b1be05d0bf78530f80a0b31f9",
+      "changes": "Module imports, generated artifact filenames, and dependency/provenance strings only."
+    },
+    {
+      "source": "tmp/analytic_methods_quadratic_certificate.py",
+      "packaged": "certificates/quadratic.py",
+      "source_sha256": "6975b606cf8ee004f4068cb50c1dea4fb4089a78a9eaaeb39642588a2ce2c7b0",
+      "packaged_sha256": "54b5622acb7af7f791ab9f3633a1b105a00be0e9f963c0da09e1e9ae950b04e5",
+      "changes": "Module imports, generated artifact filenames, and dependency/provenance strings only."
+    },
+    {
+      "source": "tmp/analytic_methods_finite_rh_certificate.py",
+      "packaged": "certificates/finite_height.py",
+      "source_sha256": "47fdcc8f6af41e890b89a8da113ead2f7d3dfd5b2a40ff0f735edec529ae018b",
+      "packaged_sha256": "e58751825d8c61c8e134179d0bedfb9edff234b4d88c43918154a0a27cfc5938",
+      "changes": "Module imports, generated artifact filenames, and dependency/provenance strings only."
+    },
+    {
+      "source": "tmp/analytic_methods_quadratic_half_certificate.py",
+      "packaged": "certificates/quadratic_half.py",
+      "source_sha256": "cf9a80c9e39092dac3828cfa4b2fd55b3ccec5c3734e099da91e4091d7d08342",
+      "packaged_sha256": "66c801a29b3a4ee657de9f0207c94851da5bf96f61a4b8ddc978fc4997658f89",
+      "changes": "Module imports, generated artifact filenames, and dependency/provenance strings only."
+    },
+    {
+      "source": "tmp/analytic_methods_zero_brackets_certificate.py",
+      "packaged": "certificates/zero_brackets.py",
+      "source_sha256": "17e0f775cda92ac83b13151d9dab83d4b2331d72806873b213e929c58c068894",
+      "packaged_sha256": "acf113bf8a5f70f4c0f1207c2fd4cf982327a36aae68102884b2c8573d3213ad",
+      "changes": "Module imports, generated artifact filenames, and dependency/provenance strings only."
+    }
+  ],
+  "mathematical_parameters_unchanged": true
+}

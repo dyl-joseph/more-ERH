@@ -1,0 +1,72 @@
+\subsection{Additional regulator methods and the missing comparison}
+\label{subsec:large-regulator-methods}
+
+Zhang's compatibility theorem
+\cite[Theorem~1]{ZhangUnified2024} identifies a single rational
+Stark unit whose real regulator is the Petersson norm of an imaginary
+dihedral weight-one form and whose finite regulators give the
+derived-Hecke quantities at sufficiently large primes.  His
+two-variable Siegel--Weil formula also describes Laurent coefficients
+of Eisenstein series \cite[Theorem~4]{ZhangUnified2024}.  Thus the
+real and finite constructions can use a common unit.  The identity
+does not make the higher Laurent coefficients algebraic integers or
+give a uniform upper bound for a growing determinant.
+
+There is an additional limitation for the cubic cyclotomic tower.
+For any representation $\rho$ and one-dimensional character $\chi$,
+\[
+ \operatorname{Ad}(\rho\otimes\chi)=\operatorname{Ad}(\rho),
+\]
+because the scalars $\chi(g)$ cancel in
+$(\chi(g)\rho(g))X(\chi(g)\rho(g))^{-1}$.
+For the Hecke characters of \eqref{eq:large-cubic-tower-factors}, this
+is the equality
+\[
+ \frac{\psi(\chi\circ\N)}{(\psi(\chi\circ\N))^c}=\psi^2.
+\]
+Thus applying the adjoint theorem to those twists gives the same
+adjoint representation and unit space; it does not separate the new
+$B_\chi$ factors.  This differs from varying $\psi$ through the
+order-$101$ class characters, where squaring retains all fifty factors.
+
+Rivero's Gross--Stark special-value formula
+\cite[Theorem~1.1]{Rivero2023} gives a $p$-adic regulator expression
+under hypotheses (H1)--(H4), including residual irreducibility,
+$p$-distinguishedness, an exclusion of a real-dihedral case, and
+nonvanishing of a specified $p$-adic $L$-value. The equality holds
+up to multiplication by a nonzero scalar in the coefficient field.
+The derivatives used in its proof are taken in $p$-adic families.
+This formula cannot be substituted for the complex
+derivative in \eqref{eq:large-rank-two-next-coefficient}; an additional
+comparison theorem and its normalizations would be needed.
+
+There are three specific differences between the available Stark
+results and the determinant estimates used in the original paper.
+First, integral units and exterior powers of their groups are not
+the algebraic Taylor coefficients of an ample theta section.
+A global unit has valuation zero at every finite prime.  Its
+integrality therefore supplies no positive prime-divisibility
+exponent, and no local coefficient attaining the required exponent.
+Such a coefficient is the purpose of the original lower-witness
+construction.
+
+Second, norm compatibility in a cyclotomic tower does not provide a
+positive polarization compatible with the non-CM field action.
+Complex conjugation remains noncentral in
+$\operatorname{Gal}(H_n/\Q)=S_3\times C_{101^n}$.  Thus enlarging
+the cubic by these abelian fields leaves the original compatibility
+obstruction intact.  One needs a different geometric construction
+and an exact archimedean height calculation for it.
+
+Third, an Iwasawa characteristic-ideal identity does not by itself
+give the simultaneous finite-level length estimate required for all
+coefficient primes and all Tate twists in a growing interval.
+For instance, if $\Lambda=O[[T]]$ and $\varpi$ is a uniformizer,
+the finite module $\Lambda/(\varpi,T)$ has trivial characteristic
+ideal, but nonzero length over $O$.  Arbitrarily many such summands
+are invisible to the characteristic ideal.  A control theorem with
+explicit bounds for these finite contributions, and a comparison
+with the relevant twisted Selmer modules, remain necessary.
+Theorem~E of \cite{ZhangCubic2026} is a serious candidate for part
+of that arithmetic input; it supplies neither the theta coefficients
+nor the matched archimedean and finite-prime estimates on its own.

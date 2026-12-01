@@ -1,0 +1,19 @@
+import New.GeneralNumberFields.PureField
+
+#print axioms GeneralNumberFields.PureField.rat_pow_ne_two
+#print axioms GeneralNumberFields.PureField.definingPolynomial_irreducible
+#print axioms GeneralNumberFields.PureField.root_pow
+#print axioms GeneralNumberFields.PureField.field_degree
+#print axioms GeneralNumberFields.PureField.is_number_field
+#print axioms GeneralNumberFields.PureField.positiveRealRoot_pow
+#print axioms GeneralNumberFields.PureField.realEmbedding_unique
+#print axioms GeneralNumberFields.PureField.nrRealPlaces_eq_one
+#print axioms GeneralNumberFields.PureField.nrComplexPlaces_eq
+#print axioms GeneralNumberFields.PureField.not_totally_real
+#print axioms GeneralNumberFields.PureField.not_totally_complex
+#print axioms GeneralNumberFields.PureField.not_cm
+#print axioms GeneralNumberFields.PureField.field_degree_101
+#print axioms GeneralNumberFields.PureField.signature_101
+#print axioms GeneralNumberFields.PureField.field_degree_1009
+#print axioms GeneralNumberFields.PureField.signature_1009
+#print axioms GeneralNumberFields.PureField.arbitrarily_large_nonCM_fields

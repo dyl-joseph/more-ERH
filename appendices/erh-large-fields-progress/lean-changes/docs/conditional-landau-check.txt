@@ -1,0 +1,99 @@
+Conditional Landau verification record
+=====================================
+
+This record combines two completed stages: compilation of the 11 unmodified
+local dependency modules, followed by recompilation of ConditionalLandau and
+an independent axiom audit. It is not a full build of the original ERH project.
+An additional isolated rebuild was interrupted and is not used as evidence.
+
+The reproduction script defaults to compiling all 12 modules into a separate
+output directory. Its explicit --audit-only mode was used for the final audit
+against the successfully compiled dependency closure shown below.
+
+Stage 1: completed dependency-source compilation
+------------------------------------------------
+Compiling Lib.Speed
+Completed Lib.Speed in 30.2s
+Compiling Lib.Base
+Completed Lib.Base in 27.3s
+Compiling Lib.Adelic.Adeles.Basic
+erh-totally-real/lean/Lib/Adelic/Adeles/Basic.lean:655:5: warning: `Ideal.finite_setOfPred_absNorm_eq` has been deprecated: Use `Ring.HasFiniteQuotients.finite_absNorm_eq` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.finite_setOfPred_absNorm_eq` to `Ring.HasFiniteQuotients.finite_absNorm_eq x`).
+
+Hint: Replace the deprecated name:
+  I̵d̵e̵a̵l̵.̵f̵i̵n̵i̵t̵e̵_̵s̵e̵t̵O̵f̵P̵r̵e̵d̵_̵a̵b̵s̵N̵o̵r̵m̵_̵e̵q̵R̲i̲n̲g̲.̲H̲a̲s̲F̲i̲n̲i̲t̲e̲Q̲u̲o̲t̲i̲e̲n̲t̲s̲.̲f̲i̲n̲i̲t̲e̲_̲a̲b̲s̲N̲o̲r̲m̲_̲e̲q̲
+Completed Lib.Adelic.Adeles.Basic in 31.9s
+Compiling Lib.General.Measure.IdempotentKernel
+Completed Lib.General.Measure.IdempotentKernel in 5.9s
+Compiling Lib.Adelic.QuotientMeasure.Basic
+erh-totally-real/lean/Lib/Adelic/QuotientMeasure/Basic.lean:329:34: warning: `ENNReal.ne_top_of_tsum_ne_top` has been deprecated: Use `ne_top_of_tsum_ne_top` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    ∑' (a : ι), f a ≠ ⊤ → ∀ (i : ι), f i ≠ ⊤
+instead of
+  ∀ {α : Type u_1} {f : α → ℝ≥0∞}, ∑' (a : α), f a ≠ ∞ → ∀ (a : α), f a ≠ ∞
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.ne_top_of_tsum_ne_top` to `ne_top_of_tsum_ne_top x`).
+erh-totally-real/lean/Lib/Adelic/QuotientMeasure/Basic.lean:634:11: warning: `ENNReal.le_tsum` has been deprecated: Use `le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] [IsOrderedAddMonoid α] [OrderClosedTopology α] (f : ι → α)
+    (a : ι), f a ≤ ∑' (a : ι), f a
+instead of
+  ∀ {α : Type u_1} {f : α → ENNReal} (a : α), f a ≤ ∑' (a : α), f a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.le_tsum` to `le_tsum x`).
+erh-totally-real/lean/Lib/Adelic/QuotientMeasure/Basic.lean:692:44: warning: Try this:
+  ∀ᵉ̵ (̵γ ∈ B₀)̵,̲ (̵∀̲ ̲x : B)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+Completed Lib.Adelic.QuotientMeasure.Basic in 11.0s
+Compiling Lib.General.Groups.CongruenceSubgroups
+Completed Lib.General.Groups.CongruenceSubgroups in 8.0s
+Compiling Lib.Adelic.Adeles.AdditiveCharacter
+Completed Lib.Adelic.Adeles.AdditiveCharacter in 7.2s
+Compiling Lib.General.NumberTheory.EmbeddingsAndDifferent
+Try these:
+  [apply] [grind .] for pattern: [@star (RingHom #3 `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+  [apply] [grind
+    =>] for pattern: [IsTotallyComplex #3 #2, @star (RingHom _ `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+Completed Lib.General.NumberTheory.EmbeddingsAndDifferent in 4.3s
+Compiling Lib.General.NumberTheory.ImaginaryQuadraticField
+erh-totally-real/lean/Lib/General/NumberTheory/ImaginaryQuadraticField.lean:118:11: warning: `X_pow_sub_C_irreducible_of_prime` has been deprecated: Use `irreducible_X_pow_sub_C_of_prime` instead
+
+Hint: Replace the deprecated name:
+  X̵_̵p̵o̵w̵_̵s̵u̵b̵_̵C̵_̵i̵r̵r̵e̵d̵u̵c̵i̵b̵l̵e̵_̵o̵f̵_̵p̵r̵i̵m̵e̵i̲r̲r̲e̲d̲u̲c̲i̲b̲l̲e̲_̲X̲_̲p̲o̲w̲_̲s̲u̲b̲_̲C̲_̲o̲f̲_̲p̲r̲i̲m̲e̲
+erh-totally-real/lean/Lib/General/NumberTheory/ImaginaryQuadraticField.lean:438:11: warning: `ZMod.coe_int_isUnit_iff_isCoprime` has been deprecated: Use `ZMod.isUnit_intCast_iff_isCoprime` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵e̵_̵i̵n̵t̵_̵i̵s̵U̵n̵i̵t̵_̵i̵f̵f̵_̵i̵s̵C̵o̵p̵r̵i̵m̵e̵i̲s̲U̲n̲i̲t̲_̲i̲n̲t̲C̲a̲s̲t̲_̲i̲f̲f̲_̲i̲s̲C̲o̲p̲r̲i̲m̲e̲
+Completed Lib.General.NumberTheory.ImaginaryQuadraticField in 10.0s
+Compiling Lib.Analytic.EntireLFunction
+Completed Lib.Analytic.EntireLFunction in 4.0s
+Compiling Lib.Analytic.Landau
+Completed Lib.Analytic.Landau in 4.3s
+Landau 11-module closure compile passed
+
+Stage 2: completed new-source compilation and axiom audit
+-------------------------------------------------------
+Recompiling latest ConditionalLandau against the successfully built 11-module closure
+ConditionalLandau source compile passed
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib revision: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Audit-only: using previously compiled local modules
+Checking Landau and conditional theorem axiom reports
+'New.IsPolar.landau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralNumberFields.ConditionalLandau.zero_count_eq_zero_of_polar_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.ConditionalLandau.nonvanishing_of_polar_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralNumberFields.ConditionalLandau.nonvanishing_right_half_of_polar_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Verified 4 audited declarations; unexpected axioms: none.

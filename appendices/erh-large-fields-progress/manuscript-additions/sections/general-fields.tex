@@ -1,0 +1,386 @@
+\section{General fields: critical values and a conditional reduction}
+\label{sec:general-fields}
+
+\noindent\textbf{Status of this section.}
+This added analysis establishes the propositions below, including a reduction
+of general ERH to a class of totally imaginary fields. It does not prove ERH
+for that class. The original ERH theorem and its three literature assumptions
+are used only with their original scope. In particular, neither an
+Eisenstein--Kronecker integrality theorem nor a desired zero-free assertion is
+introduced as a new axiom.
+
+\subsection{What the two additional articles contribute}
+
+Kings--Sprang \cite{KingsSprang2025} prove integrality of suitably regularized,
+period-normalized critical values of algebraic Hecke characters over
+extensions of CM fields, and ordinary $p$-adic interpolation. Theorem~4.10
+of their revised preprint \cite{KingsSprangPreprint} includes conductor and
+smoothing localizations; Theorem~5.27 has an ordinary CM-type hypothesis.
+These are not statements that unnormalized special values are rational
+integers, nor statements about their complex zeros.
+
+Fl\'orez \cite{Florez2026} treats Eisenstein--Kronecker cocycles over an
+imaginary quadratic field and critical Hecke values over its finite
+extensions. In the preprint \cite{FlorezPreprint}, Theorem~4.7 and
+Corollary~4.10 give $\mathfrak p$-integrality after the specified smoothing,
+period and factorial normalizations. Theorem~5.3 gives interpolation.
+Its setup includes $p>3$, splitting of $p$ in the imaginary quadratic
+base, and coprimality conditions. None of these hypotheses is discarded here.
+
+\begin{remark}[Source editions]
+The theorem numbers just given refer to arXiv:1912.03657v4, printed
+pp.~51 and~74, and arXiv:2412.11332v1, printed pp.~30, 34 and~39,
+respectively. The published articles have different pagination. The
+ScienceDirect landing page was not accessible in full during this review;
+the mathematical statements were checked in the author's preprint.
+\end{remark}
+
+The important enlargement is from CM fields to some \emph{extensions} of CM
+fields. The two classes differ. Nevertheless, a critical algebraic twist of
+a finite-order character is a different $L$-function, so a further argument
+is needed to learn the zeros of the finite-order $L$-function from it.
+
+\subsection{Criticality at the infinite places}
+
+For a finite-order Hecke character $\chi$ of a number field $F$, an integer
+$m$ is called critical here if the archimedean factors of $L_F(s,\chi)$
+and its functional-equation dual are both regular at $s=m$. We use
+\[
+ \Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2),\qquad
+ \Gamma_{\C}(s)=2(2\pi)^{-s}\Gamma(s).
+\]
+Thus $\Gamma_{\R}$ has poles at the nonpositive even integers and
+$\Gamma_{\C}$ at every nonpositive integer. This is the standard
+gamma-factor definition of criticality; see also
+\cite[Chapter~II, \S2.0]{SchappacherPeriods}.
+
+\begin{proposition}[A complex place excludes finite-order critical integers]
+\label{prop:complex-no-critical}
+Suppose that $F$ has at least one complex place and that $\chi$ has finite
+order. Then $L_F(s,\chi)$ has no critical integer. The same assertion holds
+after an integral power of the absolute norm is used to twist $\chi$.
+\end{proposition}
+
+\begin{proof}
+A continuous finite-order character of $\C^\times$ is trivial: its image
+is finite, whereas $\C^\times$ is connected. At a complex place the
+archimedean factors therefore contain $\Gamma_{\C}(s)$ on one side
+and $\Gamma_{\C}(1-s)$ on the other. At an integer $m\le0$ the first
+has a pole, and at an integer $m\ge1$ the second has a pole. Every
+integer is in one of these two cases. The other gamma factors have no
+zeros that could remove the obstruction to criticality.
+
+For $t\in\Z$, twisting by $\N_{F/\Q}^{t}$ replaces $L_F(s,\chi)$
+by $L_F(s-t,\chi)$, using the ideal norm convention. Its two gamma
+arguments are translated accordingly. An integral translate of an empty
+set of critical integers is still empty.
+\end{proof}
+
+In particular this proposition applies to the trivial character and hence
+to the Dedekind zeta function of every field with a complex place. It does
+not say that special values, leading terms at trivial zeros, or critical
+values of nonparallel algebraic twists are useless. It says that the
+critical-value theorems cannot be specialized directly to the finite-order
+character while retaining their criticality hypothesis.
+
+\begin{proposition}[The real-place parity criterion]
+\label{prop:real-critical-parity}
+Let $F$ be totally real and let $\chi$ have finite order. For each real
+place $v$, write $\epsilon_v\in\{0,1\}$ for the exponent of its sign
+character. The critical integers are exactly those satisfying
+\[
+\begin{cases}
+ m\le0\quad\text{and}\quad \epsilon_v\not\equiv m\pmod2
+       &\text{for every }v,\\
+ \text{or}\quad m\ge1\quad\text{and}\quad \epsilon_v\equiv m\pmod2
+       &\text{for every }v.
+\end{cases}
+\]
+Consequently a character of mixed real signature has no critical integer.
+For uniform parity $0$ the critical integers are the positive even and
+negative odd integers. For uniform parity $1$ they are the positive odd
+and nonpositive even integers.
+\end{proposition}
+
+\begin{proof}
+The local factors in question are
+$\Gamma_{\R}(m+\epsilon_v)$ and
+$\Gamma_{\R}(1-m+\epsilon_v)$. If $m\le0$, the second argument is
+positive and the first gives a pole exactly when
+$\epsilon_v\equiv m\pmod2$; the exceptional possibility
+$m=0,\epsilon_v=1$ is positive and already belongs to the opposite
+parity case. If $m\ge1$, the first argument is positive. The second
+gives a pole exactly when $\epsilon_v\not\equiv m\pmod2$;
+$m=1,\epsilon_v=1$ is again positive and agrees with the stated rule.
+Intersect these conditions over the real places. Opposite parities at two
+places cannot satisfy either intersection.
+\end{proof}
+
+For the complex-field applications in Fl\'orez, the relevant algebraic
+infinity types have unequal exponents at conjugate embeddings. A pure norm
+power has equal exponents there. Multiplying by a nonparallel algebraic
+character therefore does not just translate the complex variable of a
+finite-order $L$-function. Taking a $p$-adic limit of such twists also
+requires an additional comparison theorem: $p^n$ tends to zero
+$p$-adically while its ordinary absolute value tends to infinity.
+The complex identity theorem cannot be applied on the basis of
+$p$-adic convergence alone.
+
+\subsection{The correct lower bound from algebraic integrality}
+
+Localized integrality allows arbitrarily small complex values, as
+$2^{-n}\in\Z[1/2]$ shows. Even an algebraic integer can be small at a
+chosen embedding: the powers of $u=\sqrt2-1$ are algebraic integral
+units and tend to zero at the positive real embedding. The conjugate
+$-\sqrt2-1$ accounts for the compensating growth. The useful lower
+bound is a statement about all embeddings together.
+
+\begin{proposition}[Denominators and the norm]
+\label{prop:cleared-norm-bound}
+Let $B$ be a number field of degree $d$, let $a\in B^\times$, and let
+$D\ge1$ be an integer such that $Da\in\OO_B$. Then
+\begin{equation}\label{eq:cleared-norm-bound}
+ \prod_{\sigma:B\hookrightarrow\C}|\sigma(a)|\ge D^{-d},
+ \qquad
+ \sum_{\sigma:B\hookrightarrow\C}\log|\sigma(a)|\ge-d\log D.
+\end{equation}
+Complex conjugate embeddings are counted separately.
+\end{proposition}
+
+\begin{proof}
+The algebraic norm $N_{B/\Q}(Da)$ is a nonzero rational integer, so its
+absolute value is at least $1$. Multiplicativity gives
+\[
+ 1\le |N_{B/\Q}(Da)|
+     =D^d\prod_{\sigma:B\hookrightarrow\C}|\sigma(a)|.
+\]
+Every factor is positive because $a\ne0$. Dividing and taking logarithms
+proves both statements.
+\end{proof}
+
+Applied to a determinant, this argument requires the determinant to be
+nonzero, a common denominator for its entries, and bounds on every conjugate
+of the period-normalized determinant. The coefficient field and the
+denominator may vary with the scale. Their degree and size must be included
+in the error estimate; they cannot be omitted after asserting integrality.
+For an $r\times r$ matrix whose entries have common denominator $D$,
+it is $D^r\det(A)$ that is integral, so the lower bound for the product
+of its determinant's conjugates is $D^{-rd}$.
+
+\subsection{Descent through an imaginary quadratic compositum}
+
+Write $\mathcal Z_F(s)$ for the entire continuation of
+$(s-1)\zeta_F(s)$, so that
+$\mathcal Z_F(1)=\operatorname{Res}_{s=1}\zeta_F(s)>0$.
+For a nonprincipal Hecke character the entire normalization is $L_F(s,\chi)$
+itself; only a principal character requires multiplication by $s-1$ and
+continuation at that point.
+We first record the purely algebraic implication used in descent.
+
+\begin{lemma}[Nonvanishing descends through a finite-valued factor]
+\label{lem:factor-descent}
+Let $f,g,h:U\longrightarrow\C$ be functions on a set $U$, and suppose
+$g(z)=f(z)h(z)$ for every $z\in U$. If $g$ is nonzero everywhere on
+$U$, then $f$ and $h$ are nonzero everywhere on $U$.
+More generally, from
+\[
+ f(z)b(z)=\prod_{j\in J}g_j(z),
+ \qquad g_j(z)\ne0\quad(j\in J),
+\]
+with $J$ finite, one obtains $f(z)\ne0$.
+\end{lemma}
+
+\begin{proof}
+If a factor were zero, the product would be zero. A finite product of
+nonzero complex numbers is nonzero.
+\end{proof}
+
+The functions in this lemma have actual complex values at the point in
+question. A merely meromorphic quotient is insufficient: a zero can be
+cancelled by a pole of the other factor. In the following application,
+Hecke's holomorphy theorem rules this out.
+
+\Needspace{13\baselineskip}
+\begin{theorem}[Reduction to extensions of one imaginary quadratic field]
+\label{thm:imaginary-quadratic-reduction}
+Fix an imaginary quadratic field $K_0$. The following assertions are
+equivalent.
+\begin{enumerate}
+\item For every number field $E$ containing $K_0$, $\mathcal Z_E(s)\ne0$
+      whenever $\Rea s>1/2$.
+\item For every number field $F$, $\mathcal Z_F(s)\ne0$ whenever
+      $\Rea s>1/2$.
+\item For every number field $F$ and every finite-order Hecke character
+      $\chi$, its entire pole-removed $L$-function is nonzero whenever
+      $\Rea s>1/2$.
+\end{enumerate}
+The same equivalence holds if the assertions are expressed as ERH for zeros
+in the open critical strip.
+\end{theorem}
+
+\begin{proof}
+For $(1)\Rightarrow(2)$, form the compositum $E=FK_0$ in an algebraic
+closure. If $K_0\subseteq F$, assertion~(1) already applies. Otherwise
+$E/F$ is quadratic. Let $\eta$ be its nontrivial quadratic Hecke
+character. Artin formalism, or the Euler-factor computation below, gives
+\begin{equation}\label{eq:quadratic-zeta-descent}
+ \zeta_E(s)=\zeta_F(s)L_F(s,\eta),\qquad
+ \mathcal Z_E(s)=\mathcal Z_F(s)L_F(s,\eta).
+\end{equation}
+The nontrivial finite-order Hecke $L$-function $L_F(s,\eta)$ is entire.
+The second identity is an identity of entire functions, including at
+$s=1$. Assertion~(1) and Lemma~\ref{lem:factor-descent} imply~(2).
+The standard factorization and holomorphy facts can also be found in
+\cite[Chapter~VII]{Neukirch}, \cite[p.~10]{MilneCFT}, and \cite{TateThesis}.
+
+For completeness, at a finite prime $\mathfrak p$ of $F$ put
+$T=(\N\mathfrak p)^{-s}$. If $\mathfrak p$ splits, the local factors
+on both sides of the first identity are $(1-T)^{-2}$. If it is inert,
+they are $(1-T^2)^{-1}=(1-T)^{-1}(1+T)^{-1}$. If it ramifies, they
+are $(1-T)^{-1}$, since the local factor for $\eta$ is $1$.
+Equality first holds for $\Rea s>1$ and then by continuation.
+
+For $(2)\Rightarrow(3)$, first take a primitive character $\chi$ and
+let $H/F$ be the cyclic class field cut out by its kernel. Its character
+group contains $\chi$, and
+\[
+ \zeta_H(s)=\prod_{\psi\in\widehat{\Gal(H/F)}}L_F(s,\psi).
+\]
+After multiplying by $s-1$, precisely the trivial factor is
+pole-removed. Thus
+\[
+ \mathcal Z_H(s)=\mathcal Z_F(s)
+       \prod_{\substack{\psi\in\widehat{\Gal(H/F)}\\\psi\ne1}}
+                    L_F(s,\psi)
+\]
+is an identity of entire functions. Its left side is nonzero by~(2),
+so every factor is nonzero by Lemma~\ref{lem:factor-descent}.
+An imprimitive character adds finitely many factors
+$1-u(\N\mathfrak p)^{-s}$ with $|u|\le1$; these are nonzero for
+$\Rea s>0$, because the absolute value of the second term is less
+than~$1$. The case of a principal character is already covered by~(2).
+Finally $(3)\Rightarrow(2)\Rightarrow(1)$ follows by taking trivial
+characters and restricting the fields.
+
+For the critical-strip formulation the same factorizations apply away
+from $s=1$. The usual nonvanishing for $\Rea s\ge1$, with the pole
+removed, and the functional equation for the dual character identify
+that formulation with the stated half-plane formulation.
+\end{proof}
+
+Taking $K_0=\Q(i)$ makes the relevance of the two articles precise:
+their field setting includes a class sufficient for a reduction of general
+ERH. The premise of assertion~(1), however, is an analytic zero-free theorem;
+the articles do not prove that premise. This reduction is a standard
+consequence of quadratic and abelian factorization, not a new solution of
+ERH.
+
+\begin{proposition}[The reduction really leaves the CM class]
+\label{prop:non-cm-example}
+Let $\alpha=\sqrt[3]{2}$ be the real root and put
+$F=\Q(\alpha)$ and $E=F(i)$. Then $F$ has signature $(1,1)$,
+and $E$ is a degree-six totally imaginary field containing $\Q(i)$
+which is not a CM field.
+\end{proposition}
+
+\begin{proof}
+The polynomial $X^3-2$ is Eisenstein at $2$, so $[F:\Q]=3$.
+It has one real and two nonreal roots, giving the asserted signature.
+As $F\subset\R$, $i\notin F$, so $[E:F]=2$. Every complex
+embedding of $E$ takes $i$ to $i$ or $-i$, so no embedding is real.
+In the given embedding each element of $E$ has a unique expression
+$a+bi$ with $a,b\in F\subset\R$. Therefore
+$E\cap\R=F$ and ordinary complex conjugation fixes exactly~$F$.
+If $E$ were CM, its fixed field under complex conjugation would be its
+totally real subfield of index two. That would make $F$ totally real,
+contrary to its signature.
+\end{proof}
+
+\subsection{The exact estimate still required}
+
+An integrality theorem can help construct entries of a proposed determinant.
+It does not automatically construct a nonzero determinant or evaluate its
+height. To state the needed comparison without hiding those issues, suppose
+that at a scale $y$ a proposed construction gives a nonzero rational integer
+$A_y$, for example the norm of a denominator-cleared algebraic determinant.
+Let $S_y$ be a finite set of rational primes and let
+$b_{p,y}\ge0$ be integers for which
+$\prod_{p\in S_y}p^{b_{p,y}}$ divides $A_y$. Then
+\[
+ B_y:=\sum_{p\in S_y}b_{p,y}\log p\le H_y:=\log|A_y|.
+\]
+The comparison needed for a particular prime remainder $R_F(y)$ has the
+following transparent form.
+
+\begin{lemma}[An error budget with matching main terms]
+\label{lem:general-field-budget}
+Let $c>0$ and let $B,H,M,U,V,R$ be real numbers satisfying
+\[
+ B\le H,\qquad H\le M+U,\qquad M+cR-V\le B.
+\]
+Then $R\le(U+V)/c$.
+\end{lemma}
+
+\begin{proof}
+Chaining the inequalities gives $M+cR-V\le M+U$, hence
+$cR\le U+V$. Division by the positive number $c$ gives the result.
+\end{proof}
+
+To recover the one-sided bound used by the original argument, these
+quantities would have to be constructed for the appropriate family of
+twists, with $(U_y+V_y)/c_y\ll_{F,\varepsilon}y^{-1/2+\varepsilon}$.
+The same main term $M_y$ must occur in both estimates. A missing fixed
+fraction of it cannot be absorbed into this error. The following steps
+are not proved in this revision:
+\begin{enumerate}
+\item A family of nonzero determinants over the new fields, with all
+      smoothing factors and all denominator growth controlled uniformly
+      as the scale varies.
+\item An archimedean height calculation for all conjugates producing the
+      exact constant required by the prime sum of the larger field.
+\item Sufficient prime-divisibility estimates, together with the lower
+      witnesses and arithmetic bounds needed for the other determinant
+      estimate; split-prime $p$-integrality by itself does not give these.
+\item A general-field version of the analytic criterion and its auxiliary
+      twist selection, with its residue signs and noncancellation
+      hypotheses verified for the constructed remainder.
+\end{enumerate}
+The two new articles provide candidates for part of the first arithmetic
+step. They do not assert the remaining estimates. Adding these desired
+estimates as axioms and then deriving ERH would not establish the requested
+extension.
+
+\subsection{Scope of the accompanying formal additions}
+\label{subsec:general-fields-formal}
+
+The accompanying Lean changes separate the elementary logical and arithmetic
+steps from their unproved number-theoretic applications. The independent
+modules prove product and factorization transfer rules, the integer
+obstruction behind Proposition~\ref{prop:complex-no-critical}, the even and
+odd parity tests, and the error comparison in
+Lemma~\ref{lem:general-field-budget}. They also formalize
+Proposition~\ref{prop:cleared-norm-bound} for actual number fields using
+Mathlib's algebraic norm, integrality, and complex embeddings, including
+the product and logarithmic forms. A separate
+adapter states transfer for the repository's actual
+\texttt{entireRayHeckeL}, with the required factorization and source
+nonvanishing supplied explicitly as hypotheses.
+
+This is not a formalization of Kings--Sprang, Fl\'orez, the gamma-factor
+dictionary, the construction of $F(i)$, or the class-field factorization
+in Theorem~\ref{thm:imaginary-quadratic-reduction}. The latter theorem has
+the mathematical proof given above; its full formalization would additionally
+need those constructions and identifications. The accompanying verification
+report specifies exactly
+which modules were compiled in the present environment. Its status is
+separate from the original repository's certificate.
+
+The fresh check used Lean~4.36.0 and the pinned Mathlib revision
+\texttt{fc4f59e577fe}. The four independent modules
+\texttt{Criticality}, \texttt{Transfer}, \texttt{ErrorBudget}, and
+\texttt{NormBound} were compiled, and their twenty audited declarations passed
+an axiom audit allowing only \texttt{propext}, \texttt{Classical.choice},
+and \texttt{Quot.sound}. No external literature axiom or admitted proof
+occurs in those dependencies. The optional \texttt{HeckeTransfer} adapter
+and the full original development were not rebuilt in this review and are
+excluded from that verification claim.

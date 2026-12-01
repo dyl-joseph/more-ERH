@@ -1,0 +1,8 @@
+import New.GeneralNumberFields.SignedKernel
+
+#print axioms GeneralNumberFields.SignedKernel.min_mul_le_mul
+#print axioms GeneralNumberFields.SignedKernel.min_mul_le_re_mul
+#print axioms GeneralNumberFields.SignedKernel.integral_pos_of_envelope
+#print axioms GeneralNumberFields.SignedKernel.integral_ne_zero_of_re_lower
+#print axioms GeneralNumberFields.SignedKernel.cosh_strip_bounds
+#print axioms GeneralNumberFields.SignedKernel.real_kernel_envelope
