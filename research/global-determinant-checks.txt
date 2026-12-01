@@ -1,0 +1,44 @@
+Global determinant exact checks — 1 December 2026
+Python and SymPy; exact algebra only. Written analytic proofs are not certified by these runs.
+
+$ python -B research/global-frame-check.py
+{
+  "status": "passed exact symbolic checks",
+  "relative_trace_gram": "I_3",
+  "embedding_determinant": 1,
+  "hermitian_gram_determinant": 1,
+  "embedding_characteristic_polynomial": "(z-1)(z^2+(3a^2-2)z+1)",
+  "gram_characteristic_polynomial": "(z-1)(z^2-((3a^2-2)^2-2)z+1)",
+  "absolute_discriminant": -12167,
+  "relative_frobenius_traces": [
+    3,
+    0,
+    0
+  ],
+  "relative_frobenius_determinants": [
+    1,
+    1,
+    1
+  ],
+  "scope": "Algebraic identities only; no prime cancellation or RH conclusion"
+}
+Exit code: 0
+
+$ python -B research/global-metric-transport-check.py
+PASS: nonorthogonal complementary identity; D_H / D_0 = 14/3
+PASS: O_F Gram determinant = 49 + 23 + 12 = 84
+PASS: denominator scaling is q^(-2k), giving 84/625 for q=5, k=2
+PASS: det H = 1 on dimension 2, but restriction to C e_1 has ratio 4
+PASS: maximal-minor ideal of norm 2 gives a valid same-determinant lower bound
+All exact convention checks passed. No RH or prime estimate was tested.
+Exit code: 0
+
+$ python -B research/global-determinant-prime-gap-check.py
+PASS: discriminant −23 and explicit unit inverse
+PASS: exact ramified factorization at 23
+PASS: the n=6 ideal inclusion has determinant −5
+PASS: S3 first/squared-Frobenius means are 1 and 2
+PASS: first-Riesz square-bias coefficient is exactly 4/3
+Scope: finite algebra only; no analytic prime estimate is certified.
+Exit code: 0
+
