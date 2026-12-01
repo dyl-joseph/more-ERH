@@ -1,0 +1,39 @@
+Coupled theta row continuation — 1 December 2026
+Base repository commit: 73968f7a7fb3c9ba9bc363618d4accc27a792658
+
+Scope: exact symbolic and finite representation checks only. No rational-prime sweep,
+zero survey, or target prime-cancellation assumption was used. The all-degree rank,
+CM integrality, and analytic size statements are proved in the accompanying notes;
+these checks are not a Lean formalization or a final matched determinant estimate.
+
+$ python -B research/coupled-theta-character-lattice-check.py
+PASS: detector trace-zero lattice has relative determinant delta and index 23
+PASS: degree 0: ambient rank 1, saturated W rank 0, projector index 1
+PASS: degree 1: ambient rank 3, saturated W rank 2, projector index 9
+PASS: degree 2: ambient rank 6, saturated W rank 4, projector index 81
+PASS: degree 3: ambient rank 10, saturated W rank 6, projector index 729
+PASS: degree 5: ambient rank 21, saturated W rank 14, projector index 4782969
+PASS: degree 6: ambient rank 28, saturated W rank 18, projector index 387420489
+PASS: factorial Gram blocks, saturated unit minor, and projector denominator 3
+PASS: scalar-axis invariant row kills W; transverse orbit-difference rows have unit maximal minors
+Scope: exact algebraic convention checks; no analytic estimate or RH claim.
+
+$ python -B research/coupled-theta-geometry-check.py
+PASS: each labelled polarization has spectrum 1,2,2,3 and determinant 12
+PASS: a corrected-diagonal difference has degree -2 on the stated elliptic curve
+PASS: selected first-jet matrices are identity for symmetric degrees 1,2,3
+PASS: corresponding coefficient norms are bounded by 16^degree
+PASS: the formal x-coordinate unit has integral displayed coefficients
+Scope: exact convention checks only; general rank and norm proofs are in the note.
+
+$ python -B research/coupled-theta-minors-check.py
+PASS: degree-40 theta pivots are I_3 and intermediate derivative pivots are 6 I_3
+PASS: trace-zero coefficient minors are exactly (-delta, delta, -delta), delta^2=-23
+PASS: all six S_3 elements give exact coupled maximal-minor powers u^r(g)
+PASS: the integral symmetric coupling has the exact dyadic ideal (4)
+Scope: finite polynomial and representation calculations only; no prime cancellation or RH test.
+
+$ python -B research/coupled-theta-scalar-rows-check.py
+PASS: generic scalar three-minor is 4 det(V)^3.
+PASS: exact Frobenius block models have maximal-minor valuations 3, 1, 0.
+

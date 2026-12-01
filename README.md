@@ -5,6 +5,7 @@ Working research archive on extending Dedekind-zeta Riemann hypothesis results f
 ## Start here
 
 - [Research guide and status](RESEARCH.md): exact statements, dependencies, and next proof obligations.
+- [Actual prime-sensitive theta rows](research/coupled-theta-row-map.md): scalar coupled sections with exact root-count minor valuations, a common-degree global family, and independent size and denominator bounds; the final matched estimate remains open.
 - [Global determinant bounds without prime cancellation](research/global-determinant-bounds.md): exact cubic frame volumes, a codimension bound for metric transport, and the remaining prime-sensitive estimate.
 - [Main 52-page manuscript](manuscripts/frontiers/erh-extension-prime-sign-and-sparse-tests.pdf): earlier results, algebraic reductions, finite certificates, and prime-sign criteria.
 - [Formula-first falsification route](research/hankel-inertia.md) and [theta-pairing route](research/theta-orientation.md).

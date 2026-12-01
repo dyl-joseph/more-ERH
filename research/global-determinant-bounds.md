@@ -3,6 +3,8 @@
 **1 December 2026. Research continuation from repository commit
 `061c7804b3613b60936ba972bd4e8c2cd522fad2`.**
 
+**Subsequent result:** [The coupled-theta continuation from `73968f7`](coupled-theta-row-map.md) constructs actual scalar rows, proves exact root-count maximal-minor valuations at ordinary CM primes, and assembles one growing global family with independent rank, size, and denominator bounds. It also validates the determinant-one restriction to the saturated nontrivial character lattice. The final weighted, matched estimate remains open. Statements below about the unconstructed row map describe the earlier stage.
+
 There are unconditional global determinant bounds for the mixed cubic, and
 an exact bound for the cost of transporting the same rows between metrics.
 The growing theta determinant needed for the original prime comparison is

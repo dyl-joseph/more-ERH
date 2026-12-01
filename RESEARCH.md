@@ -7,11 +7,22 @@ The question is whether every nontrivial zero of every Dedekind zeta function is
 | Algebraic reduction | [Real-place transfer](appendices/real-place/real-cm-transfer.md), [exactly two real embeddings](appendices/real-place/exact-two-real-places.md), and [prime-discriminant lifts](appendices/next/prime-lifts.md). These concern the fields sufficient for a proof, under the specified baseline when used. | Prove the necessary analytic statement for the remaining family. |
 | Large-degree compression | [Independent compression proofs](research/quadratic-compression-referee.md), [unitary cases](research/quadratic-compression-unitary.md), [rank-one detectors](research/rank-one-prime-detectors.md). In a concrete example degree 40,320 and degree 10,080 fields share the same strip-zero set. | Locate the shared zeros; multiplicities need not agree. |
 | Fixed-field prime criterion | [Riesz sign](research/fixed-prime-first-riesz-sign.md), [sparse grids](research/sparse-prime-sign.md), [moving Gaussian](research/moving-gaussian.md), [sliding variance](research/sliding-variance.md). The exact eventual sign is equivalent to RH in the specified field. | An estimate giving the sign at arbitrarily large scales, not a finite certificate or field average. |
-| Theta and cocycles | [Oriented local/global pairing](research/theta-orientation.md). Local trace frames and the seven-place tensor trace are exact. [Unconditional determinant bounds](research/global-determinant-bounds.md) now give an integral normal basis, exact global frame volumes, and a codimension estimate for metric transport on the same rows. | Construct the actual coupled row map, identify its full ambient metric, and prove its norm, denominator, and Frobenius-divisibility bounds with matching main terms. |
+| Theta and cocycles | [Actual coupled theta rows](research/coupled-theta-row-map.md) now give scalar sections whose maximal-minor valuations are exactly the cubic root counts at ordinary CM primes. A common-degree global family has proved rank, divisibility, integrality, and absolute size bounds. The saturated character lattice and its factorial metric are explicit. | Obtain the required weighted prime multiplicities after multiplication relations and saturation, cover the other CM branch, and prove a final matched size estimate. |
 | Falsification | [Hankel negative inertia](research/hankel-inertia.md), [Li via cumulants](research/li-cumulants.md). A rigorously negative form for the actual factor or field would disprove RH. | No negative witness for an actual field is known here. Synthetic Euler factors only delimit possible proofs. |
 | Finite certification and deformation | [Full cubic through height 512.9375](research/height-513-cubic.md), [positive heat bound](research/level23-heat-contraction.md), [conductor-descent obstruction](research/level23-conductor-limit.md), [finite prime estimate](research/fixed-prime-650-decades.md). | Neither a finite height nor positive heat establishes the unheated result at every height. |
 
-## Global determinant continuation: 1 December 2026
+## Coupled theta row continuation: 1 December 2026
+
+The [integrated theta-row note](research/coupled-theta-row-map.md) continues from commit `73968f7` with actual section-to-jet maps. For each prime congruent to 1 modulo 4, an explicit scalar 18-by-3 matrix has maximal-minor valuation exactly 3, 1, or 0 for the three cubic Frobenius types. Its entries are algebraic integers, and an independent cubical-metric/Cauchy argument bounds the same minors. Homogenizing all prime blocks gives one growing scalar theta family with full characteristic-zero rank and simultaneous divisibility.
+
+- [Saturated character lattice](research/coupled-theta-character-lattice.md): determinant one holds on the nontrivial character space; the projector's denominator 3, factorial Gram, and the separate index-23 trace-zero sublattice are accounted for.
+- [Geometry and exact formal sections](research/coupled-theta-geometry.md): common-bundle sections, primitive growing jets, integral CM multipliers, and independent absolute norm bounds.
+- [Commutator and determinantal ideal](research/coupled-theta-minors.md): the decisive middle-jet coefficient is exactly 6 times the trace-zero matrix modulo the uniformizer; the vector-valued version also has an exact global ideal up to a bounded factor at 23.
+- [Scalar coupled rows](research/coupled-theta-scalar-rows.md): exact scalar rows, local Smith exponents, and the common-degree global construction.
+
+The global size bound is still too coarse and initially supplies unweighted prime multiplicities. The integrated note proves an explicit multiplication relation that prevents counting all prolongation columns as independent. The next task is a quotient by those relations with controlled saturation, rank, and matched norms. These are written mathematical results with exact structural checks, not a new Lean formalization or an RH proof. No prime sweep was used.
+
+## Earlier global determinant continuation: 1 December 2026
 
 The [integrated determinant note](research/global-determinant-bounds.md) separates three objects: the determinant-one global frame, the squared volume of a specified growing row family, and an ideal-inclusion determinant whose logarithm is exactly the target prime sum. Its proofs use no RH hypothesis or target prime-cancellation estimate.
 
@@ -19,7 +30,7 @@ The [integrated determinant note](research/global-determinant-bounds.md) separat
 - [Metric transport](research/global-metric-transport.md): the log-volume change is bounded by the smaller of rank and codimension times the log spectral bound. Near-full rank must refer to the actual determinant-one ambient metric, not an arbitrary proper theta subspace.
 - [Prime-sensitive determinant and scale gap](research/global-determinant-prime-gap.md): an unconditional size estimate has the correct leading term, but its error does not determine the eventual sign. The exact prime-square contribution is separated from the unresolved prime-ideal error.
 
-These results bound an isolated geometric part of the proposed argument. They do not construct the mixed-cubic theta determinant or prove the remaining prime inequality. The new notes contain written proofs and exact symbolic checks; no new Lean formalization is claimed.
+These earlier results bound an isolated geometric part of the proposed argument. The later coupled-theta continuation above supplies actual prime-sensitive rows, while the final matched weighted estimate and prime inequality remain open.
 
 ## Navigation and provenance
 

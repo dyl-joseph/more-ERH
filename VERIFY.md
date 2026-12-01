@@ -1,5 +1,18 @@
 # Reproducing checks
 
+## Actual coupled theta row continuation
+
+The [theta-row notes](research/coupled-theta-row-map.md) contain written proofs of the scalar and vector-valued constructions, their CM integrality, exact local valuations, and independent absolute bounds. With Python 3 and SymPy installed, run:
+
+```sh
+python -B research/coupled-theta-character-lattice-check.py
+python -B research/coupled-theta-geometry-check.py
+python -B research/coupled-theta-minors-check.py
+python -B research/coupled-theta-scalar-rows-check.py
+```
+
+These verify exact orbit lattices and projector indices, the trace-zero index at 23, primitive monomial pivots, the middle-row factor 6, the symmetric-coupling determinant identities, and the finite Frobenius permutation models. [Recorded output](research/coupled-theta-checks.txt) states their scope. They do not sweep primes, certify the all-degree analytic arguments by numerical sampling, or prove the final matched estimate. No new Lean theorem is claimed.
+
 ## Global determinant continuation
 
 The 1 December 2026 [determinant notes](research/global-determinant-bounds.md) include three exact algebraic checks. From the repository root, with Python 3 and SymPy installed:
@@ -12,7 +25,7 @@ python -B research/global-determinant-prime-gap-check.py
 
 The first checks the integral normal frame, determinant, spectrum, discriminant, and relative Frobenius matrices. The second checks squared-volume conventions, a nonorthogonal complementary determinant identity, imaginary-quadratic minor norms, and denominator factors. The third checks the cubic's arithmetic data, a concrete ideal inclusion, finite character averages, and the coefficient of the prime-square term. [Recorded output](research/global-determinant-checks.txt) accompanies the written proofs.
 
-These checks perform no prime or zero survey. They do not certify the analytic asymptotic estimates, construct the missing theta row map, prove the prime inequality, or provide new Lean theorems.
+These earlier checks perform no prime or zero survey. They do not certify the analytic asymptotic estimates or prove the prime inequality. The later theta-row continuation above supplies the actual section maps; neither set of checks provides new Lean theorems.
 
 ## Earlier checks
 
