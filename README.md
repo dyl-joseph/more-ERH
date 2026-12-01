@@ -1,0 +1,13 @@
+# more-ERH
+
+Working research archive on extending Dedekind-zeta Riemann hypothesis results from totally real and CM fields to mixed-signature fields, and on rigorous ways to detect a counterexample. **No new mixed-signature field is proved to satisfy RH at all heights, and no counterexample is known here.** This is an annotated research snapshot, not a paper announcing a solution.
+
+## Start here
+
+- [Research guide and status](RESEARCH.md): exact statements, dependencies, and next proof obligations.
+- [Main 52-page manuscript](manuscripts/frontiers/erh-extension-prime-sign-and-sparse-tests.pdf): earlier results, algebraic reductions, finite certificates, and prime-sign criteria.
+- [Formula-first falsification route](research/hankel-inertia.md) and [theta-pairing route](research/theta-orientation.md).
+- [Verification](VERIFY.md): reproducible checks and their exact scope.
+- [Original Lean additions and provenance](appendices/erh-large-fields-progress/lean-changes/README.md).
+
+Contributions and references are attributed in the source notes, manuscript, and upstream notices. The archive preserves intermediate and negative results where useful; later indexed results supersede older notes. Full mathematical arguments are separate from mechanically verified Lean abstractions and finite certificates.
