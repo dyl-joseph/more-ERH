@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\title{Dedekind ERH beyond the totally real case\\[3pt]\large Status and technical addendum}
+\author{AI-assisted research archive}
+\date{6 December 2026}
+\begin{document}
+\renewcommand{\thepage}{A-\arabic{page}}
+\maketitle
+\begin{abstract}
+The project has not established a new number field satisfying Dedekind
+RH at all heights. The new results are all-height \emph{conditional
+reductions}, exact group and local-factor identities, and estimates for
+specified parts of a fixed-field signed prime sum. They do not resolve
+the remaining prime estimate. This addendum distinguishes the
+external baseline, finite certificates, and conditional implications.
+\end{abstract}
+
+\section{Exactly which fields are covered?}
+\paragraph{By this project, unconditionally at all heights.}
+No new field. In particular this archive proves neither the all-height
+claim for the discriminant $-23$ cubic nor for every field with a real
+embedding. A conditional theorem is not counted as a field proved.
+
+\paragraph{External reported all-height results.}
+Axiom Math's \href{https://hexagonmath.org/2611.01389v1}{version 1
+report} claims Dedekind RH for every totally real field and every CM
+field. Its \href{https://github.com/AxiomMath/erh-totally-real}{Lean
+repository} formalizes deductions from three imported literature
+inputs, not a new formal proof by this project of those inputs.
+This scope includes $\Q$ and \emph{every quadratic field}: real
+quadratics are totally real; imaginary quadratics are CM. A CM
+field here means a totally imaginary quadratic extension of a totally
+real field, not just any field with no real embeddings. This archive
+uses the external claim as a labelled premise where needed.
+
+\paragraph{Finite certificates in the archive.}
+Restrictions below are on the open critical strip $0<\Re s<1$.
+Write $H_D$ for the Hilbert class field of $\Q(\sqrt D)$ and $E_D$
+for its fixed field under one complex conjugation.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+Field or fields & Result within the stated window & $|\Im s|\le$\\
+\midrule
+$\Q[x]/(x^3-x-1)$ & All zeros on the line; 1,091 positive zeros & $8207/16$\\
+$E_{-39}$ (reflection quartic) & No zeros in the window & $5/2$\\
+$E_D,H_D$, the six $D$ below & All zeros on the line & $3/5$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The six $D$ are $-39,-87,-95,-335,-3863,-5879$. The respective
+degrees of $E_D$ are $4,6,8,18,61,101$; those of $H_D$ are twice
+as large. The first certificate's exact height is $512.9375$.
+See the \href{https://github.com/dyl-joseph/more-ERH/blob/main/VERIFY.md}{verification guide}
+for existing reproducibility material. These checks were not rerun
+for this update. Other small windows, including quartic benchmarks
+and constructions where the field varies with the window, do not
+amount to an all-height theorem for a new fixed field.
+
+\section{One odd test for symmetric Galois envelopes}
+Let $M/\Q$ be Galois, $c$ physical complex conjugation and
+$R=M^{\langle c\rangle}$. Write $H_R(s)$ for the quadratic Hecke
+factor in $\zeta_M=\zeta_R H_R$. At a point $s_0$ strictly between
+$\Re s=1/2$ and $1$, use the virtual order character
+\[
+ \Theta=\sum_{\rho\in\operatorname{Irr}G}
+       \ord_{s_0} L_{\Q}(s,\rho)\,\rho.
+\]
+Here negative coefficients represent poles. Restrictions are genuine
+on monomial subgroups by Artin induction and Hecke holomorphy.
+In particular $a=\Theta(1)\ge0$ and $|\Theta(g)|\le a$ on cyclic
+restrictions. If $H_R(s_0)\ne0$, the negative eigenspace in any such
+restriction for a conjugate of $c$ is zero.
+
+\begin{theorem}[Conditional]
+Suppose $G=S_n$ and $c$ is a product of $k\ge1$ disjoint
+transpositions, with $f=n-2k$ fixed points. Assuming the totally
+real baseline, $H_R(s_0)\ne0$ forces every Artin order at $s_0$ to
+vanish for $f=1,2,3$, and whenever $2\le f\le n/21$. When $k$ is
+odd, the latter range widens to $2\le f\le n/10$.
+\end{theorem}
+This applies to every intermediate zeta function in such an
+envelope. The point field has precisely $f$ real embeddings.
+The hypothesis concerns one specified $H_R$ for each fixed envelope;
+it does not give one Hecke function for all fields.
+
+\paragraph{Reflection surgery when $f\ge2$.}
+An odd cycle of length $d\le2k+1$ can be deleted from $g$ without
+changing $\Theta(g)$: reflect the cycle and complete to $k$ swaps
+on its complement. The reflection acts trivially in the genuine
+restriction to the cyclic rotation group extended by the reflection.
+Inversion then kills the odd rotation. The same cyclic rotation
+acts trivially in the genuine restriction generated by it and $g$,
+so it can be removed. A pair of even cycles of total size at most
+$2k+2$ can likewise be deleted. Use a reflection with two fixed
+points on one and none on the other. Multiplying by the product of
+the two rotations flips these reflection types, preserving the
+total number of swaps. The two marked involutions act trivially,
+so their product does too. An isolated even cycle of length at most
+$2k$ thus has the trace of a spare disjoint transposition.
+
+For $f=2$ every even permutation has trace $a$; every odd
+permutation except an $n$-cycle has one common trace $b$. For $f=3$
+the only possible exceptions are an $n$-cycle and an $(n-1)$-cycle.
+If $k$ is even, both the trivial and sign orders vanish by the
+totally real baseline, so the average trace on even permutations is
+zero. If $k$ is odd, $\Theta(c)=a$ forces $b=a$ and the average
+trace over the whole group is zero. The exceptional mass and
+$|\Theta(g)|\le a$ then force $a=0$.
+For growing $f$, put $L=2k$. The bad permutations (a cycle longer
+than $L$ or a pair of cycles with total size greater than $L+2$)
+have proportion at most
+\[
+ \frac{f}{L+1}\bigl(2+\log(L/f)\bigr)\qquad(f\le L).
+\]
+Count one cycle by $1/d$ and an ordered pair by $1/(d_1d_2)$,
+then sum by total length. The thresholds $1/4$ for even $k$ and
+$1/2$ for odd $k$ give the displayed sufficient ranges.
+
+\paragraph{One real place ($f=1$).}
+All odd cycles can be deleted, so the odd-order part of $g$ acts
+trivially in $\Theta|_{\langle g\rangle}$. Reduce to a Sylow
+$2$-subgroup, a product of binary wreath blocks $P_d$, with
+$d$ a power of two, and one singleton. The genuine restriction
+kills every tuple of fixed-point-free involutions on the nonsingleton
+blocks. Holding other blocks fixed kills differences of any two
+matchings within each block. For $d\ge4$ the quotient by those
+differences is just the block sign: top-swap differences identify
+the two half-block groups and make the quotient abelian, and the
+images of bottom matching pairs and the top swap span the sign
+kernel in its elementary abelian abelianization. This follows
+recursively from $P_d=P_{d/2}\wr C_2$; identical lower matchings
+give zero in the abelianization. The optional block of size two
+is killed by a full marked tuple. Finally, any two disjoint
+transpositions can be removed together: they are the product of
+two fixed-point-free matchings on their four letters, each extended
+by the same maximal matching on the odd complement. Applying this
+in the separate local restrictions shows that the trace depends
+only on the original sign (only on dimension if $k$ is odd).
+The totally real baseline finishes the argument.
+
+\section{Other transfer and arithmetic results}
+\paragraph{Odd Hecke normalization.}
+The condition $H_Y(s_0)\ne0$ for every mixed field $Y$ with exactly
+two real embeddings and $\sqrt{-3}\in Y_v$ for every $v\mid3$,
+where $H_Y=L_Y(s,\chi_{-3}\circ N_{Y/\Q})$, suffices to transfer
+nonvanishing to every finite-order Hecke character odd at at least
+one real place. First restrict to the cyclic extension cut out by
+the square of the character. At a chosen odd real place that
+extension stays real, and the restricted character is quadratic.
+Adjoin the quadratic extension cut out by the product with the
+norm pullback of $\chi_{-3}$; it too stays real at that place.
+One more quadratic extension, by weak approximation, gives the
+required real-place and local conditions. The original Hecke
+factor divides the normalized comparison through holomorphic
+cyclic and quadratic companions. No analytic nonvanishing is
+obtained by this construction.
+
+\paragraph{Solvable marked subgroup.}
+If $D=\langle c^G\rangle$ is solvable (the whole group need not be),
+write $m=\ord_{s_0}H_R$ and
+$d_D=\ord_{s_0}\zeta_M-\ord_{s_0}\zeta_{M^D}$.
+Then $0\le d_D\le 2m\log_2|D|$, and the squared sum of the Artin
+orders outside $G/D$ is at most $d_D^2$. The residual obtained by
+subtracting the inflated quotient order character of a solvable
+normal subgroup is genuine on cyclic subgroups. This follows from
+the positive linear-induction expansion of a solvable permutation
+character minus its trivial term: decompose a normal abelian
+layer into Fourier lines and pass to the quotient. For the bound,
+peel the commutator subgroup generated between the Fitting subgroup
+and the marked involutions. In genuine dihedral restrictions each
+generator has displacement rank at most $2m$, and each such layer
+can be generated by at most the base-two logarithm of its order.
+Solvable Fitting self-centralization handles the terminal layer;
+the logarithms telescope.
+
+\paragraph{Fixed-field prime squares.}
+For fixed $F$, in a Galois envelope containing $\Q(\sqrt{-3})$,
+let $r_F$ count fixed points on embeddings and $\epsilon$ be the
+quadratic character. For a smooth compact multiplicative weight
+$w$ with Mellin transform $W$, the signed von Mangoldt sum is
+\[
+ P_F(X)=\sum_{p\ {\rm unram.}}\epsilon(g_p)r_F(g_p)\log p\,w(p/X)
+       +\frac{\nu_F}{2}W(1/2)\sqrt X+o_{F,w}(\sqrt X),
+ \qquad \nu_F=\mathbb{E}_g r_F(g^2).
+\]
+Indeed the $p^j$ coefficient is
+$\epsilon(g_p)^j r_F(g_p^j)\log p$; apply fixed-field Chebotarev
+and partial summation for $j=2$, and a direct count for $j\ge3$.
+The integer $\nu_F$ counts ordered-pair orbits of embeddings fixed
+by reversal; it is two in the two-transitive case and one for
+$\Q$. This isolates the square term exactly at the relevant
+scale, but gives no bound for the first-power sum.
+
+\paragraph{First missing estimate.}
+For the signed first-power sum, a one-sided lower bound at size
+$X^{1/2+\varepsilon}$, for each $\varepsilon>0$ and every sufficiently
+large $X$ in the \emph{same fixed field}, suffices with a
+Mellin-zero-free weight. The full negative-part bound is not
+proved. The inverse method independently removes repeated prime
+powers and pays selected smooth or sparse blocks, but the actual
+balanced distinct-prime and squarefree correlations remain
+uncontrolled. Localized Mellin weights and exact regroupings do
+not supply this cancellation.
+
+\paragraph{Sources and archived proofs.}
+See the \href{https://github.com/dyl-joseph/more-ERH/tree/main/research/2026-12-06-final}{updated research index}
+for detailed scope, derivations and a bibliography. In addition
+to the external Axiom Math report, the present arguments use
+standard Artin formalism (Rohrlich, \emph{Motivic L-Functions},
+Lecture~3), the Sylow block construction (Law--Okitani,
+\href{https://doi.org/10.5802/alco.262}{Algebraic Combinatorics
+6 (2023), 321--357}), and fixed-field Chebotarev
+(Lagarias--Odlyzko, \emph{Effective Versions of the Chebotarev Density
+Theorem}, 1977). None of these references is invoked as a proof of
+the missing mixed-field Hecke nonvanishing.
+\end{document}

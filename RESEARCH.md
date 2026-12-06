@@ -1,6 +1,6 @@
 # Research guide
 
-**Latest: [6 December checkpoint](research/2026-12-06/README.md).** The active target is every real-embeddable number field. The cubic emphasis below records an earlier research line; it is not the current scope.
+**Latest: [final 6 December update](research/2026-12-06-final/README.md).** See [which fields are covered](research/2026-12-06-final/field-status.md) and the [earlier 6 December checkpoint](research/2026-12-06/README.md). The project’s target is every real-embeddable number field. The cubic emphasis below records an earlier research line; it is not the current scope.
 
 The question is whether every nontrivial zero of every Dedekind zeta function is on the critical line. The working frontier here is **mixed signature**, especially the cubic defined by (x^3-x-1). Read “all heights” carefully: an equality of zero sets or an equivalent test does not prove the zeros lie on the line. For the baseline scope see [Axiom, §6.4](https://hexagonmath.org/pdf/2611.01389v1#page=68) and [Lean's ordinary RH verification](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).
 

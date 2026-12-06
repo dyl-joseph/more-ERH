@@ -1,5 +1,7 @@
 # Mixed-signature ERH: research checkpoint, 6 December 2026
 
+**Later update:** [Final December checkpoint](../2026-12-06-final/README.md), with the revised paper and an exact list of the fields and finite windows.
+
 **Status: no new mixed-signature number field has been proved to satisfy Dedekind RH at all heights. There is no verified counterexample.** An exact reduction, an estimate on part of a sum, and a finite-height certificate are not interchangeable with an all-height theorem.
 
 The target is every number field with **at least one real embedding**, including fields that also have complex embeddings. “Fix a field” means pick an arbitrary field and hold it fixed while the height or prime scale goes to infinity. Field-dependent constants are allowed. An average over fields or a different field at each finite cutoff would not meet this target.
