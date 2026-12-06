@@ -1,5 +1,7 @@
 # Research guide
 
+**Latest: [6 December checkpoint](research/2026-12-06/README.md).** The active target is every real-embeddable number field. The cubic emphasis below records an earlier research line; it is not the current scope.
+
 The question is whether every nontrivial zero of every Dedekind zeta function is on the critical line. The working frontier here is **mixed signature**, especially the cubic defined by (x^3-x-1). Read “all heights” carefully: an equality of zero sets or an equivalent test does not prove the zeros lie on the line. For the baseline scope see [Axiom, §6.4](https://hexagonmath.org/pdf/2611.01389v1#page=68) and [Lean's ordinary RH verification](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).
 
 | Track | Result in this archive | Proof obligation remaining |
@@ -38,4 +40,3 @@ These earlier results bound an isolated geometric part of the proposed argument.
 - `appendices/` preserves source layouts, Lean modules, and certificate instructions from earlier passes. The Lean packages include attribution and upstream licensing. New written analytic arguments are not represented as formalized.
 - `research/` contains deeper formula-first notes, independent checks, discarded shortcuts, and the directly related scripts. Some notes are exploratory and explicitly flag hypotheses.
 - Original public background: [Axiom preprint and source](https://github.com/AxiomMath/erh-totally-real), [Jaswal](https://hexagonmath.org/2611.01307v1), [Kings–Sprang](https://annals.math.princeton.edu/2025/202-1/p01), [Flórez](https://arxiv.org/abs/2412.11332), [Grenié–Molteni](https://arxiv.org/abs/1312.4465), [Bombieri–Lagarias](https://websites.umich.edu/lagarias/doc/bombieri.pdf). External papers remain attributed to their authors; the archive does not suggest endorsement or joint authorship. This repository preserves a research snapshot; ongoing passes can be added separately.
-
